@@ -1,0 +1,31 @@
+{
+  "id": "unreal-development",
+  "category": "game-development",
+  "tags": [
+    "unreal",
+    "ue5",
+    "cpp",
+    "blueprints"
+  ],
+  "capabilities": [
+    "unreal",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Unreal gameplay framework usage, C++/Blueprint split, reflection and GC rules, replication and build validation.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/unreal-development"
+  }
+}

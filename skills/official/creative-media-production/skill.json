@@ -1,0 +1,31 @@
+{
+  "id": "creative-media-production",
+  "category": "creative-production",
+  "tags": [
+    "video",
+    "animation",
+    "remotion",
+    "ffmpeg",
+    "sprites"
+  ],
+  "capabilities": [
+    "creative-media"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Spec-first programmatic media production with reproducible renders, previews and ffprobe validation.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/creative-media-production"
+  }
+}

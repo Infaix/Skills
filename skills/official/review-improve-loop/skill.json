@@ -1,0 +1,31 @@
+{
+  "id": "review-improve-loop",
+  "category": "loops",
+  "tags": [
+    "review",
+    "loop",
+    "polish"
+  ],
+  "capabilities": [
+    "review-improve-loop"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [
+    "code-review"
+  ],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Up to three rounds of independent review and targeted fixes, stopping when no blocking findings remain.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/review-improve-loop"
+  }
+}

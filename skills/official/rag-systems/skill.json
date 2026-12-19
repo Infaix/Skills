@@ -1,0 +1,30 @@
+{
+  "id": "rag-systems",
+  "category": "ai-ml",
+  "tags": [
+    "rag",
+    "embeddings",
+    "vector-db",
+    "reranking"
+  ],
+  "capabilities": [
+    "rag"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Eval-first RAG: structured chunking, hybrid retrieval with reranking, cited grounded answers and stage-wise metrics.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/rag-systems"
+  }
+}

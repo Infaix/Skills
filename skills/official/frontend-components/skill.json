@@ -1,0 +1,32 @@
+{
+  "id": "frontend-components",
+  "category": "ui",
+  "tags": [
+    "react",
+    "vue",
+    "svelte",
+    "components",
+    "forms",
+    "css"
+  ],
+  "capabilities": [
+    "frontend-development"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Component API design, explicit UI states, forms and responsive layout following existing frontend conventions.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/frontend-components"
+  }
+}

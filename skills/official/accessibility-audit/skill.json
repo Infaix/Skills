@@ -1,0 +1,36 @@
+{
+  "id": "accessibility-audit",
+  "category": "ux",
+  "tags": [
+    "a11y",
+    "wcag",
+    "aria",
+    "keyboard",
+    "contrast"
+  ],
+  "capabilities": [
+    "accessibility"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Automated plus manual WCAG 2.2 audit: keyboard, semantics, ARIA patterns, screen reader and contrast checks.",
+  "references": {
+    "wcag-checklist": {
+      "file": "references/wcag-checklist.md",
+      "when": "checking specific WCAG criteria or ARIA patterns"
+    }
+  },
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/accessibility-audit"
+  }
+}

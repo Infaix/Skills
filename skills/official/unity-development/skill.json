@@ -1,0 +1,31 @@
+{
+  "id": "unity-development",
+  "category": "game-development",
+  "tags": [
+    "unity",
+    "csharp",
+    "game-engine",
+    "scriptableobject"
+  ],
+  "capabilities": [
+    "unity",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Unity architecture with small MonoBehaviours, ScriptableObject data, allocation-free hot paths and test runner checks.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/unity-development"
+  }
+}

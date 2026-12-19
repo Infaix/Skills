@@ -1,0 +1,29 @@
+{
+  "id": "research-refine-loop",
+  "category": "loops",
+  "tags": [
+    "research",
+    "citations",
+    "loop"
+  ],
+  "capabilities": [
+    "research-refine-loop"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Gather, draft, critique and refine with primary-source citations until acceptance questions are answered.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/research-refine-loop"
+  }
+}

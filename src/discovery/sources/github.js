@@ -1,0 +1,134 @@
+import path from 'node:path';
+import { parseFrontmatter } from '../../core/frontmatter.js';
+import { tokensFromBytes } from '../../core/tokens.js';
+import { inferCapabilities, inferCategory } from '../../router/capabilities.js';
+
+const API = 'https://api.github.com';
+const RAW = 'https://raw.githubusercontent.com';
+const FRONTMATTER_BYTES = 4096;
+
+// Identifies what kinds of agent resources a repository contains from its file
+// tree alone. Repositories are never cloned to answer this.
+export function classifyTree(paths) {
+  const has = (re) => paths.filter((p) => re.test(p));
+  const kinds = {
+    skill: has(/(^|\/)SKILL\.md$/),
+    plugin: has(/(^|\/)(plugin|marketplace)\.json$|^\.opencode\/plugins?\/|(^|\/)gemini-extension\.json$/),
+    agent: has(/\.agent\.md$|(^|\/)agents\/[^/]+\.md$/),
+    prompt: has(/\.prompt\.md$|(^|\/)prompts\/[^/]+\.md$/),
+    instructions: has(/\.instructions\.md$|(^|\/)(AGENTS|CLAUDE|GEMINI)\.md$|^\.cursor\/rules\/|\.mdc$/),
+    workflow: has(/(^|\/)workflows?\/[^/]+\.(md|json|ya?ml)$/).filter((p) => !p.startsWith('.github/workflows/')),
+    tool: has(/(^|\/)mcp\.json$|(^|\/)\.mcp\.json$|(^|\/)hooks\/[^/]+\.(json|js|sh)$/),
+    command: has(/(^|\/)commands?\/[^/]+\.md$/),
+  };
+  return Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, { count: v.length, sample: v.slice(0, 5) }]));
+}
+
+export class GitHubSource {
+  constructor({ http }) {
+    this.http = http;
+  }
+
+  repoMeta(repo) {
+    return this.http.get(`${API}/repos/${repo}`, { json: true });
+  }
+
+  async tree(repo, ref) {
+    const branch = ref || (await this.repoMeta(repo)).default_branch;
+    const t = await this.http.get(`${API}/repos/${repo}/git/trees/${branch}?recursive=1`, { json: true });
+    return { ref: branch, sha: t.sha, truncated: t.truncated, entries: t.tree || [] };
+  }
+
+  raw(repo, ref, file, { range } = {}) {
+    return this.http.get(`${RAW}/${repo}/${ref}/${file.split('/').map(encodeURIComponent).join('/')}`, { range });
+  }
+
+  // Metadata for one SKILL.md fetched with a byte range: only the frontmatter.
+  async skillMeta(repo, ref, file, { size, license, kindHint = 'skill' } = {}) {
+    const head = await this.raw(repo, ref, file, { range: FRONTMATTER_BYTES });
+    const { data } = parseFrontmatter(head);
+    const dir = path.posix.dirname(file);
+    const name = String(data.name || path.posix.basename(dir));
+    const meta = {
+      id: `${repo}/${name}`,
+      name,
+      description: String(data.description || '').trim(),
+      tags: [],
+      platforms: ['generic'],
+      kind: kindHint,
+      source: { type: 'github', repo, ref, path: dir, url: `https://github.com/${repo}/tree/${ref}/${dir}`, license: data.license || license || null },
+      license: data.license || license || null,
+      version: data.metadata?.version || data.version || null,
+      trust: 'untrusted',
+      installed: false,
+      contextTokens: { full: tokensFromBytes(size) },
+    };
+    meta.capabilities = inferCapabilities(meta);
+    meta.category = inferCategory(meta);
+    return meta;
+  }
+
+  // Harvests Level 0 metadata for every skill in a repository: one tree call
+  // plus one small ranged request per SKILL.md.
+  async harvest(repo, { ref, include, exclude, concurrency = 8 } = {}) {
+    const meta = await this.repoMeta(repo);
+    const tree = await this.tree(repo, ref || meta.default_branch);
+    const paths = tree.entries.map((e) => e.path);
+    const sizes = Object.fromEntries(tree.entries.map((e) => [e.path, e.size]));
+    let skillFiles = paths.filter((p) => /(^|\/)SKILL\.md$/.test(p));
+    if (include) skillFiles = skillFiles.filter((p) => new RegExp(include).test(p));
+    if (exclude) skillFiles = skillFiles.filter((p) => !new RegExp(exclude).test(p));
+
+    const results = [];
+    for (let i = 0; i < skillFiles.length; i += concurrency) {
+      const batch = skillFiles.slice(i, i + concurrency);
+      const metas = await Promise.all(
+        batch.map((f) =>
+          this.skillMeta(repo, tree.ref, f, { size: sizes[f], license: meta.license?.spdx_id }).catch((err) => ({ error: String(err.message || err), path: f })),
+        ),
+      );
+      results.push(...metas);
+    }
+    return {
+      repo,
+      ref: tree.ref,
+      treeSha: tree.sha,
+      license: meta.license?.spdx_id || null,
+      pushedAt: meta.pushed_at,
+      stars: meta.stargazers_count,
+      description: meta.description,
+      resources: classifyTree(paths),
+      skills: results.filter((r) => !r.error),
+      errors: results.filter((r) => r.error),
+    };
+  }
+
+  // Repository-level search: returns repositories, not skills. Their contents are
+  // only classified (one tree call) if the caller shortlists them.
+  async searchRepos(query, { limit = 5 } = {}) {
+    const q = encodeURIComponent(`${query} in:name,description,readme (topic:agent-skills OR topic:claude-skills OR "SKILL.md")`);
+    const res = await this.http.get(`${API}/search/repositories?q=${q}&sort=updated&per_page=${limit}`, { json: true, ttl: 6 * 60 * 60 * 1000 });
+    return (res.items || []).map((r) => ({
+      id: `github:${r.full_name}`,
+      name: r.name,
+      description: r.description || '',
+      kind: 'repository',
+      source: { type: 'github', repo: r.full_name, ref: r.default_branch, url: r.html_url, license: r.license?.spdx_id || null },
+      license: r.license?.spdx_id || null,
+      pushedAt: r.pushed_at,
+      stars: r.stargazers_count,
+      trust: 'untrusted',
+      installed: false,
+    }));
+  }
+
+  // Fetches every file of one skill directory for inspection (never execution).
+  async fetchSkillFiles(repo, ref, dir, { maxFiles = 40, maxBytes = 512 * 1024 } = {}) {
+    const tree = await this.tree(repo, ref);
+    const prefix = dir.endsWith('/') ? dir : `${dir}/`;
+    const blobs = tree.entries.filter((e) => e.type === 'blob' && e.path.startsWith(prefix) && e.size <= maxBytes).slice(0, maxFiles);
+    const files = {};
+    for (const b of blobs) files[b.path.slice(prefix.length)] = await this.raw(repo, tree.ref, b.path);
+    return { files, ref: tree.ref, treeSha: tree.sha };
+  }
+}

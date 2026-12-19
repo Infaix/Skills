@@ -1,0 +1,31 @@
+{
+  "id": "gameplay-systems",
+  "category": "game-development",
+  "tags": [
+    "gameplay",
+    "state-machine",
+    "inventory",
+    "combat",
+    "save"
+  ],
+  "capabilities": [
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Engine-agnostic mechanics as data plus state machines and events, with transactional inventories and versioned saves.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/gameplay-systems"
+  }
+}

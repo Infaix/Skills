@@ -1,0 +1,31 @@
+{
+  "id": "roblox-development",
+  "category": "game-development",
+  "tags": [
+    "roblox",
+    "luau",
+    "rojo",
+    "datastore"
+  ],
+  "capabilities": [
+    "roblox",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Roblox client/server boundaries, remote validation, strict Luau, safe DataStore usage and Rojo tooling.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/roblox-development"
+  }
+}

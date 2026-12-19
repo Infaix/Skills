@@ -1,0 +1,31 @@
+{
+  "id": "secure-code-review",
+  "category": "security",
+  "tags": [
+    "security",
+    "owasp",
+    "injection",
+    "auth",
+    "secrets"
+  ],
+  "capabilities": [
+    "security-review"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Attack-surface mapping and source-to-sink tracing for injection, auth, secrets, crypto and dependency risks.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/secure-code-review"
+  }
+}

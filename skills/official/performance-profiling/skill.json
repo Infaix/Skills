@@ -1,0 +1,30 @@
+{
+  "id": "performance-profiling",
+  "category": "debugging",
+  "tags": [
+    "profiling",
+    "performance",
+    "flame-graph",
+    "memory"
+  ],
+  "capabilities": [
+    "performance-profiling"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Target-driven, profile-first optimisation with baseline benchmarks and before/after numbers.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/performance-profiling"
+  }
+}

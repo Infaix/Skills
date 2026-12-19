@@ -1,0 +1,29 @@
+{
+  "id": "integration-testing",
+  "category": "testing",
+  "tags": [
+    "integration",
+    "testcontainers",
+    "contract-tests"
+  ],
+  "capabilities": [
+    "integration-testing"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Real-boundary tests with reproducible dependencies, per-test isolation and contract tests for third parties.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/integration-testing"
+  }
+}

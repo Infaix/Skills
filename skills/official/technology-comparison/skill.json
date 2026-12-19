@@ -1,0 +1,29 @@
+{
+  "id": "technology-comparison",
+  "category": "research",
+  "tags": [
+    "comparison",
+    "trade-offs",
+    "evaluation"
+  ],
+  "capabilities": [
+    "technology-comparison"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Weighted-criteria comparison of 2-4 options with cited evidence, optional spikes and a reversible recommendation.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/technology-comparison"
+  }
+}

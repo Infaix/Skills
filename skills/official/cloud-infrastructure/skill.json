@@ -1,0 +1,31 @@
+{
+  "id": "cloud-infrastructure",
+  "category": "infrastructure",
+  "tags": [
+    "terraform",
+    "iac",
+    "aws",
+    "azure",
+    "gcp"
+  ],
+  "capabilities": [
+    "cloud-infrastructure"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "IaC-only changes with pinned providers, remote locked state, least-privilege IAM and plan review before apply.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/cloud-infrastructure"
+  }
+}

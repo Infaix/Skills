@@ -1,0 +1,30 @@
+{
+  "id": "skill-authoring",
+  "category": "skill-ecosystem",
+  "tags": [
+    "skills",
+    "authoring",
+    "skill-md",
+    "meta"
+  ],
+  "capabilities": [
+    "skill-authoring"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Guidelines for writing SKILL.md files that route accurately, stay small and move detail into on-demand references.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/skill-authoring"
+  }
+}

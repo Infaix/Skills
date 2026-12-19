@@ -1,0 +1,30 @@
+{
+  "id": "model-training",
+  "category": "ai-ml",
+  "tags": [
+    "fine-tuning",
+    "lora",
+    "pytorch",
+    "datasets"
+  ],
+  "capabilities": [
+    "model-training"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Baseline-first fine-tuning with clean leak-free data, PEFT methods, tracked experiments and checkpoint selection by eval.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/model-training"
+  }
+}

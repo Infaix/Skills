@@ -1,0 +1,30 @@
+{
+  "id": "e2e-testing",
+  "category": "testing",
+  "tags": [
+    "playwright",
+    "cypress",
+    "e2e",
+    "browser"
+  ],
+  "capabilities": [
+    "e2e-testing"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Small, stable end-to-end suites using role-based locators, auto-waiting, API-based setup and failure traces.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/e2e-testing"
+  }
+}

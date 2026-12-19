@@ -1,0 +1,30 @@
+{
+  "id": "model-evaluation",
+  "category": "ai-ml",
+  "tags": [
+    "evals",
+    "metrics",
+    "llm-as-judge",
+    "benchmarks"
+  ],
+  "capabilities": [
+    "model-evaluation"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Versioned eval sets, task-appropriate metrics, calibrated LLM judges and confidence-aware comparisons as CI gates.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/model-evaluation"
+  }
+}

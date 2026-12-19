@@ -1,0 +1,151 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { readJson } from '../core/paths.js';
+import { extractCapabilities, loadTaxonomy } from '../router/capabilities.js';
+
+export function listWorkflows(root) {
+  const dir = path.join(root, 'workflows');
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => {
+      const w = readJson(path.join(dir, f), {});
+      return { id: w.id, description: w.description, roles: Object.keys(w.roles || {}) };
+    });
+}
+
+export function loadWorkflow(root, id) {
+  const w = readJson(path.join(root, 'workflows', `${id}.json`), null);
+  if (!w) throw new Error(`Unknown workflow "${id}"`);
+  validateWorkflow(w);
+  return w;
+}
+
+export function validateWorkflow(w) {
+  const errors = [];
+  if (!w.limits?.maxIterations) errors.push('limits.maxIterations is required: every workflow must terminate');
+  for (const loop of w.loops || []) {
+    if (!loop.maxIterations) errors.push(`loop "${loop.id}" needs maxIterations`);
+    if (!loop.stopWhen) errors.push(`loop "${loop.id}" needs a stopWhen validation criterion`);
+  }
+  for (const stage of w.stages || []) {
+    for (const role of stage.roles) if (!w.roles?.[role]) errors.push(`stage "${stage.id}" references unknown role "${role}"`);
+  }
+  if (errors.length) throw new Error(`Invalid workflow "${w.id}": ${errors.join('; ')}`);
+  return true;
+}
+
+/**
+ * Builds an execution plan where each role gets only the skills relevant to
+ * its responsibilities: its own capabilities plus task capabilities in the
+ * phases it owns.
+ */
+export async function planWorkflow(task, workflow, router, opts = {}) {
+  const taxonomy = loadTaxonomy();
+  const taskCaps = extractCapabilities(task, taxonomy);
+  const roles = {};
+  let totalSkillTokens = 0;
+  for (const [name, role] of Object.entries(workflow.roles)) {
+    const fromTask = taskCaps.filter((c) => (role.taskPhases || []).includes(c.phase)).map((c) => c.id);
+    const required = [...new Set([...(role.capabilities || []), ...fromTask])];
+    const routed = await router.route(`${task} (${name})`, { ...opts, requiredCapabilities: required, maxSkills: role.maxSkills || 2, external: 'never' });
+    const tokens = routed.selected.reduce((s, x) => s + x.tokens, 0);
+    totalSkillTokens += tokens;
+    roles[name] = {
+      responsibility: role.responsibility,
+      capabilities: required,
+      skills: routed.selected.map((s) => s.id),
+      uncovered: routed.uncovered,
+      skillTokens: tokens,
+      owns: role.owns || [],
+      readOnly: Boolean(role.readOnly),
+    };
+  }
+  return {
+    workflow: workflow.id,
+    task,
+    mode: workflow.mode,
+    stages: workflow.stages,
+    roles,
+    loops: workflow.loops || [],
+    limits: workflow.limits,
+    totalSkillTokens,
+    safeguards: [
+      'Each role may only modify files it has claimed; readOnly roles never write.',
+      `Global iteration cap: ${workflow.limits.maxIterations}; every loop has its own cap and stop criterion.`,
+      'A loop stops early when the same failure repeats without progress.',
+    ],
+  };
+}
+
+// Prevents two agents from editing the same files concurrently.
+export class FileOwnership {
+  constructor() {
+    this.claims = new Map();
+  }
+
+  static overlaps(a, b) {
+    const norm = (p) => p.replace(/\\/g, '/').replace(/\/\*\*$|\/\*$/, '').replace(/\/$/, '');
+    const x = norm(a);
+    const y = norm(b);
+    return x === y || x.startsWith(`${y}/`) || y.startsWith(`${x}/`);
+  }
+
+  claim(agent, paths) {
+    const conflicts = [];
+    for (const p of paths) {
+      for (const [owner, owned] of this.claims) {
+        if (owner === agent) continue;
+        for (const q of owned) if (FileOwnership.overlaps(p, q)) conflicts.push({ path: p, heldBy: owner, claim: q });
+      }
+    }
+    if (conflicts.length) return { granted: false, conflicts };
+    this.claims.set(agent, [...(this.claims.get(agent) || []), ...paths]);
+    return { granted: true };
+  }
+
+  release(agent) {
+    this.claims.delete(agent);
+  }
+
+  canWrite(agent, file) {
+    return (this.claims.get(agent) || []).some((p) => FileOwnership.overlaps(file, p));
+  }
+}
+
+/**
+ * Stopping logic for any iterative loop. Call next() after each iteration with
+ * { passed, failureSignature, tokens }.
+ */
+export class LoopController {
+  constructor({ maxIterations = 5, noProgressLimit = 2, budgetTokens = Infinity } = {}) {
+    if (!Number.isFinite(maxIterations) || maxIterations < 1) throw new Error('maxIterations must be a positive finite number');
+    this.maxIterations = maxIterations;
+    this.noProgressLimit = noProgressLimit;
+    this.budgetTokens = budgetTokens;
+    this.iteration = 0;
+    this.tokens = 0;
+    this.lastSignature = null;
+    this.repeats = 0;
+    this.history = [];
+  }
+
+  next({ passed = false, failureSignature = null, tokens = 0 } = {}) {
+    this.iteration++;
+    this.tokens += tokens;
+    this.history.push({ iteration: this.iteration, passed, failureSignature });
+    if (passed) return this.stop('validation passed', true);
+    if (failureSignature && failureSignature === this.lastSignature) this.repeats++;
+    else this.repeats = 0;
+    this.lastSignature = failureSignature;
+    if (this.repeats >= this.noProgressLimit) return this.stop(`no progress: "${failureSignature}" repeated ${this.repeats + 1} times`);
+    if (this.iteration >= this.maxIterations) return this.stop(`iteration limit ${this.maxIterations} reached`);
+    if (this.tokens >= this.budgetTokens) return this.stop(`token budget ${this.budgetTokens} exhausted`);
+    return { continue: true, iteration: this.iteration };
+  }
+
+  stop(reason, success = false) {
+    return { continue: false, success, reason, iteration: this.iteration };
+  }
+}

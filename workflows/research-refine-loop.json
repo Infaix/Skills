@@ -1,0 +1,27 @@
+{
+  "id": "research-refine-loop",
+  "description": "Research a question, draft findings, critique gaps, refine until the acceptance criteria are answered.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 4, "maxAgents": 2, "budgetTokens": 200000 },
+  "roles": {
+    "researcher": {
+      "responsibility": "Gather primary sources and draft cited findings.",
+      "capabilities": ["research-refine-loop"],
+      "taskPhases": ["research"],
+      "maxSkills": 2,
+      "readOnly": true
+    },
+    "critic": {
+      "responsibility": "Check claims against sources and list unanswered questions.",
+      "capabilities": [],
+      "taskPhases": ["review"],
+      "maxSkills": 1,
+      "readOnly": true
+    }
+  },
+  "stages": [
+    { "id": "draft", "roles": ["researcher"], "parallel": false },
+    { "id": "critique", "roles": ["critic"], "parallel": false }
+  ],
+  "loops": [{ "id": "refine", "between": ["researcher", "critic"], "maxIterations": 3, "noProgressLimit": 1, "stopWhen": "critic reports no unanswered acceptance criteria" }]
+}

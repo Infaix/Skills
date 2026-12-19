@@ -1,0 +1,30 @@
+{
+  "id": "ci-cd-pipelines",
+  "category": "devops",
+  "tags": [
+    "ci",
+    "github-actions",
+    "deploy",
+    "release"
+  ],
+  "capabilities": [
+    "ci-cd"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Fast, least-privilege pipelines with pinned actions, OIDC deploys, gated environments and release automation.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/ci-cd-pipelines"
+  }
+}

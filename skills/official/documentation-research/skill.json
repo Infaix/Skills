@@ -1,0 +1,30 @@
+{
+  "id": "documentation-research",
+  "category": "research",
+  "tags": [
+    "docs",
+    "api-reference",
+    "changelog",
+    "versions"
+  ],
+  "capabilities": [
+    "documentation-research"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Version-pinned lookup of official docs, changelogs and source to confirm APIs before coding against them.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/documentation-research"
+  }
+}

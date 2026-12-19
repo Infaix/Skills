@@ -1,0 +1,30 @@
+{
+  "id": "containerization",
+  "category": "infrastructure",
+  "tags": [
+    "docker",
+    "kubernetes",
+    "helm",
+    "compose"
+  ],
+  "capabilities": [
+    "containerization"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Small non-root multi-stage images, secret-free layers, real health checks and hardened Kubernetes manifests.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/containerization"
+  }
+}

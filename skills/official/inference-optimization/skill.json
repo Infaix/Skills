@@ -1,0 +1,31 @@
+{
+  "id": "inference-optimization",
+  "category": "ai-ml",
+  "tags": [
+    "inference",
+    "quantization",
+    "vllm",
+    "gpu",
+    "batching"
+  ],
+  "capabilities": [
+    "inference-optimization"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Measure-first serving optimisation: continuous batching, quantisation with quality checks and GPU right-sizing.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/inference-optimization"
+  }
+}

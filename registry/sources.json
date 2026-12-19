@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "localPaths": [
+    "~/.config/opencode/skills",
+    "~/.opencode/skills",
+    "~/.claude/skills",
+    "~/.agents/skills",
+    ".opencode/skills",
+    ".claude/skills",
+    ".agents/skills"
+  ],
+  "approved": [
+    {
+      "repo": "anthropics/skills",
+      "kind": "skill-collection",
+      "notes": "Anthropic reference skills. No repository-level licence; individual skills declare their own (several document skills are source-available, not open source)."
+    },
+    {
+      "repo": "obra/superpowers",
+      "kind": "skill-collection+plugin",
+      "notes": "Development methodology skills with a dual V1/V2 OpenCode plugin."
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "kind": "skill-collection",
+      "notes": "Vercel engineering skills; also published to skills.sh."
+    },
+    {
+      "repo": "DietrichGebert/ponytail",
+      "kind": "skill-collection+plugin+commands",
+      "notes": "Minimal-code philosophy skills; ships OpenCode commands and plugin. Includes per-platform copies of the same skills; only canonical paths are harvested.",
+      "include": "^skills/"
+    },
+    {
+      "repo": "github/awesome-copilot",
+      "kind": "mixed: skills, agents, instructions, prompts, plugins",
+      "notes": "Large community collection. Only skills/ is harvested; agents and instructions are classified but need adapters.",
+      "include": "^skills/"
+    }
+  ],
+  "external": {
+    "skillsSh": { "enabled": true, "searchUrl": "https://skills.sh/api/search?q={query}" },
+    "githubSearch": { "enabled": true }
+  }
+}

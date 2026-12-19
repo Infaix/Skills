@@ -1,0 +1,29 @@
+{
+  "id": "refactoring",
+  "category": "development",
+  "tags": [
+    "refactor",
+    "technical-debt",
+    "clean-code"
+  ],
+  "capabilities": [
+    "refactoring"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Behaviour-preserving restructuring in small tested steps, starting from characterisation tests.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/refactoring"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "software-architecture",
+  "category": "development",
+  "tags": [
+    "architecture",
+    "design",
+    "adr",
+    "modules"
+  ],
+  "capabilities": [
+    "architecture-design"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Requirements-driven option analysis, interface-first design and ADRs for features spanning several modules.",
+  "references": {
+    "adr-template": {
+      "file": "references/adr-template.md",
+      "when": "recording an architecture decision"
+    }
+  },
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/software-architecture"
+  }
+}

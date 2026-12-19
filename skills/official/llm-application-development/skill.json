@@ -1,0 +1,30 @@
+{
+  "id": "llm-application-development",
+  "category": "ai-ml",
+  "tags": [
+    "llm",
+    "prompts",
+    "tool-calling",
+    "agents"
+  ],
+  "capabilities": [
+    "llm-development"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Versioned prompts, validated structured output, bounded agents, retries and treating model output as untrusted.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/llm-application-development"
+  }
+}

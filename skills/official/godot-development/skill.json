@@ -1,0 +1,31 @@
+{
+  "id": "godot-development",
+  "category": "game-development",
+  "tags": [
+    "godot",
+    "gdscript",
+    "game-engine",
+    "scenes"
+  ],
+  "capabilities": [
+    "godot",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Godot 4 scene composition, signals, typed GDScript, resources and headless validation.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/godot-development"
+  }
+}

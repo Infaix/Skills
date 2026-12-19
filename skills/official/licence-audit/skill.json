@@ -1,0 +1,31 @@
+{
+  "id": "licence-audit",
+  "category": "research",
+  "tags": [
+    "licence",
+    "license",
+    "spdx",
+    "compliance",
+    "attribution"
+  ],
+  "capabilities": [
+    "licence-audit"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "SPDX inventory, copyleft classification and obligation list for dependencies, copied code and third-party skills.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/licence-audit"
+  }
+}

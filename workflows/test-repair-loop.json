@@ -1,0 +1,16 @@
+{
+  "id": "test-repair-loop",
+  "description": "Single-agent loop: run tests, diagnose the first failure, fix, repeat until green or limits hit.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 6, "maxAgents": 1, "budgetTokens": 150000 },
+  "roles": {
+    "developer": {
+      "responsibility": "Run the suite, fix one root cause per iteration, re-run.",
+      "capabilities": ["test-repair-loop", "root-cause-analysis"],
+      "taskPhases": ["implement", "test", "debug"],
+      "maxSkills": 2
+    }
+  },
+  "stages": [{ "id": "repair", "roles": ["developer"], "parallel": false }],
+  "loops": [{ "id": "repair", "between": ["developer"], "maxIterations": 6, "noProgressLimit": 2, "stopWhen": "test command exits 0" }]
+}

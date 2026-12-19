@@ -1,0 +1,30 @@
+{
+  "id": "code-review",
+  "category": "development",
+  "tags": [
+    "review",
+    "pull-request",
+    "diff",
+    "quality"
+  ],
+  "capabilities": [
+    "code-review"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Severity-ranked review of correctness, security, tests and design with evidence for each blocking finding.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/code-review"
+  }
+}

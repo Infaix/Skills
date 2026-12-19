@@ -1,0 +1,50 @@
+{
+  "name": "@infaix/skills",
+  "version": "0.1.0",
+  "description": "Intelligent skill ecosystem for AI coding agents: discovery, evaluation, routing, generation, management and lazy loading of agent skills.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./opencode": "./src/integrations/opencode/plugin.js"
+  },
+  "bin": {
+    "infaix-skills": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "skills/official",
+    "registry",
+    "workflows",
+    ".opencode/command"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "bench": "node bench/token-benchmark.js",
+    "index": "node src/cli.js index",
+    "catalog:refresh": "node src/cli.js catalog refresh",
+    "validate": "node src/cli.js validate"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode-ai/plugin": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Infaix/Skills.git"
+  },
+  "keywords": [
+    "agent-skills",
+    "opencode",
+    "skills",
+    "ai-agents",
+    "skill-router"
+  ]
+}

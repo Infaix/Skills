@@ -1,0 +1,30 @@
+{
+  "id": "infaix-router",
+  "category": "skill-ecosystem",
+  "tags": [
+    "routing",
+    "discovery",
+    "lazy-loading",
+    "meta"
+  ],
+  "capabilities": [
+    "skill-routing"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Explains how to ask the Infaix router for the minimal skill set, load selected skills once, and record feedback.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/infaix-router"
+  }
+}

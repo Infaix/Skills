@@ -1,0 +1,61 @@
+{
+  "id": "feature-swarm",
+  "description": "New software feature: research, design, implement, test, independent review, coordination.",
+  "mode": "hybrid",
+  "limits": { "maxIterations": 8, "maxAgents": 6, "budgetTokens": 400000 },
+  "roles": {
+    "researcher": {
+      "responsibility": "Find existing implementations, libraries and docs before anything is built.",
+      "capabilities": ["github-discovery"],
+      "taskPhases": ["research"],
+      "maxSkills": 2,
+      "readOnly": true
+    },
+    "architect": {
+      "responsibility": "Design the implementation, interfaces and file layout; split work into owned units.",
+      "capabilities": ["architecture-design"],
+      "taskPhases": ["design", "plan"],
+      "maxSkills": 2,
+      "readOnly": true
+    },
+    "developer": {
+      "responsibility": "Implement the design within the files assigned by the architect.",
+      "capabilities": [],
+      "taskPhases": ["implement"],
+      "maxSkills": 2,
+      "owns": ["src/**"]
+    },
+    "tester": {
+      "responsibility": "Write and run tests; report failures with reproducible signatures.",
+      "capabilities": ["unit-testing"],
+      "taskPhases": ["test"],
+      "maxSkills": 2,
+      "owns": ["tests/**"]
+    },
+    "reviewer": {
+      "responsibility": "Independently review the diff without having written it.",
+      "capabilities": ["code-review"],
+      "taskPhases": ["review"],
+      "maxSkills": 2,
+      "readOnly": true
+    },
+    "coordinator": {
+      "responsibility": "Resolve review findings and conflicts, decide when the feature is done.",
+      "capabilities": [],
+      "taskPhases": [],
+      "maxSkills": 1,
+      "readOnly": true
+    }
+  },
+  "stages": [
+    { "id": "research", "roles": ["researcher"], "parallel": false },
+    { "id": "design", "roles": ["architect"], "parallel": false },
+    { "id": "build", "roles": ["developer", "tester"], "parallel": true },
+    { "id": "review", "roles": ["reviewer"], "parallel": false },
+    { "id": "resolve", "roles": ["coordinator"], "parallel": false }
+  ],
+  "loops": [
+    { "id": "test-repair", "between": ["developer", "tester"], "maxIterations": 5, "noProgressLimit": 2, "stopWhen": "all tests pass" },
+    { "id": "review-fix", "between": ["reviewer", "developer"], "maxIterations": 2, "noProgressLimit": 1, "stopWhen": "no blocking review findings" }
+  ]
+}

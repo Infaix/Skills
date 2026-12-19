@@ -1,0 +1,30 @@
+{
+  "id": "project-planning",
+  "category": "project-management",
+  "tags": [
+    "planning",
+    "roadmap",
+    "milestones",
+    "backlog"
+  ],
+  "capabilities": [
+    "project-planning"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Milestones that each ship a usable slice, day-sized tasks with acceptance criteria, dependencies and risks.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/project-planning"
+  }
+}

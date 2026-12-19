@@ -1,0 +1,30 @@
+{
+  "id": "ux-analysis",
+  "category": "ux",
+  "tags": [
+    "usability",
+    "heuristics",
+    "user-flow",
+    "onboarding"
+  ],
+  "capabilities": [
+    "ux-analysis"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Heuristic walkthrough of a user flow with friction measurement and prioritised, implementable recommendations.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/ux-analysis"
+  }
+}

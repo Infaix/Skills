@@ -1,0 +1,31 @@
+{
+  "id": "database-development",
+  "category": "development",
+  "tags": [
+    "database",
+    "sql",
+    "migrations",
+    "orm",
+    "indexes"
+  ],
+  "capabilities": [
+    "database-development"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Schema design, live-safe migrations, parameterised queries and EXPLAIN-driven index tuning.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/database-development"
+  }
+}

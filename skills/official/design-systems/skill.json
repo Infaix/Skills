@@ -1,0 +1,29 @@
+{
+  "id": "design-systems",
+  "category": "ui",
+  "tags": [
+    "design-tokens",
+    "theming",
+    "component-library"
+  ],
+  "capabilities": [
+    "design-system"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Layered design tokens, theming by token swap, closed variant sets and documented shared components.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/design-systems"
+  }
+}

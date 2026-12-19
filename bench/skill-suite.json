@@ -1,0 +1,25 @@
+{
+  "id": "invoice-api",
+  "description": "Example A/B suite. Run with and without the api-design skill using an injected runner.",
+  "conditions": ["without-skill", "with-skill"],
+  "tasks": [
+    {
+      "id": "openapi-contract",
+      "prompt": "Design a REST API for invoices and write the OpenAPI contract to openapi.yaml.",
+      "checks": [
+        { "type": "file-exists", "path": "openapi.yaml" },
+        { "type": "file-contains", "path": "openapi.yaml", "text": "openapi:" }
+      ]
+    },
+    {
+      "id": "error-shape",
+      "prompt": "Add a consistent error response schema to the invoice API contract in openapi.yaml.",
+      "checks": [{ "type": "file-contains", "path": "openapi.yaml", "text": "Error" }]
+    },
+    {
+      "id": "pagination",
+      "prompt": "Add cursor pagination to the invoice list endpoint in openapi.yaml.",
+      "checks": [{ "type": "file-contains", "path": "openapi.yaml", "text": "cursor" }]
+    }
+  ]
+}

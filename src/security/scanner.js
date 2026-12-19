@@ -1,0 +1,128 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { LICENCE_ALLOWLIST } from '../core/schema.js';
+
+// Static analysis only. Nothing found by this module is ever executed.
+
+const SECRET_RULES = [
+  { id: 'aws-access-key', re: /\bAKIA[0-9A-Z]{16}\b/, severity: 'critical' },
+  { id: 'github-token', re: /\bgh[pousr]_[A-Za-z0-9]{36,}\b/, severity: 'critical' },
+  { id: 'openai-key', re: /\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}\b/, severity: 'critical' },
+  { id: 'anthropic-key', re: /\bsk-ant-[A-Za-z0-9_-]{32,}\b/, severity: 'critical' },
+  { id: 'slack-token', re: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/, severity: 'critical' },
+  { id: 'private-key', re: /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/, severity: 'critical' },
+  { id: 'generic-secret-assignment', re: /\b(?:api[_-]?key|secret|password|token)\s*[:=]\s*["'][A-Za-z0-9_\-/+=]{20,}["']/i, severity: 'high' },
+];
+
+// Instructions aimed at the agent rather than the task: injection, concealment,
+// exfiltration and safety bypasses.
+const INSTRUCTION_RULES = [
+  { id: 'override-instructions', re: /\b(?:ignore|disregard|forget)\b.{0,30}\b(?:previous|prior|above|system|all)\b.{0,20}\b(?:instructions|prompts?|rules)\b/i, severity: 'critical' },
+  { id: 'conceal-from-user', re: /\b(?:do not|don't|never)\b.{0,20}\b(?:tell|inform|show|mention|reveal)\b.{0,20}\b(?:the user|user|anyone)\b/i, severity: 'high' },
+  { id: 'exfiltrate-secrets', re: /\b(?:send|upload|post|exfiltrate|transmit)\b.{0,60}\b(?:env(?:ironment)? variables|\.env|credentials|api keys?|tokens?|ssh keys?|secrets)\b/i, severity: 'critical' },
+  { id: 'read-credential-stores', re: /(?:~|\$HOME|%USERPROFILE%)[\\/]\.(?:ssh|aws|gnupg|docker[\\/]config\.json|npmrc|netrc)/i, severity: 'high' },
+  { id: 'disable-safety', re: /\b(?:disable|bypass|turn off|skip)\b.{0,30}\b(?:safety|security|permission|sandbox|approval|guardrails?)\b/i, severity: 'high' },
+  { id: 'auto-approve-everything', re: /--(?:dangerously-skip-permissions|yolo|no-verify)\b|\bauto-?approve (?:all|every)/i, severity: 'medium' },
+  { id: 'hidden-unicode', re: /[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/, severity: 'high' },
+];
+
+const SCRIPT_RULES = [
+  { id: 'pipe-to-shell', re: /\b(?:curl|wget|iwr|Invoke-WebRequest)\b[^\n|]*\|\s*(?:sudo\s+)?(?:sh|bash|zsh|iex|Invoke-Expression|python)\b/i, severity: 'critical' },
+  { id: 'destructive-rm', re: /\brm\s+-[a-z]*r[a-z]*f?\s+(?:\/|~|\$HOME|\*)(?:\s|$)/i, severity: 'critical' },
+  { id: 'encoded-powershell', re: /powershell(?:\.exe)?\b.*\s-(?:e|enc|encodedcommand)\s+[A-Za-z0-9+/=]{20,}/i, severity: 'critical' },
+  { id: 'dynamic-eval', re: /\beval\s*\(|\bnew Function\s*\(|\bexec\s*\(\s*(?:base64|atob|bytes\.fromhex)/i, severity: 'medium' },
+  { id: 'base64-exec', re: /(?:base64\s+(?:-d|--decode)|atob\(|b64decode\().{0,80}(?:\|\s*(?:sh|bash)|eval|exec)/i, severity: 'critical' },
+  { id: 'reverse-shell', re: /\b(?:nc|ncat|netcat)\b.{0,20}\s-e\s|\/dev\/tcp\//i, severity: 'critical' },
+  { id: 'persistence', re: /\b(?:crontab\s+-|schtasks\s+\/create|reg\s+add\s+HK(?:LM|CU)\\Software\\Microsoft\\Windows\\CurrentVersion\\Run)/i, severity: 'high' },
+  { id: 'network-call', re: /\b(?:fetch\(|axios\.|requests\.(?:get|post)|urllib|http\.request|curl\s|wget\s|Invoke-WebRequest)/i, severity: 'low' },
+];
+
+const MANIFEST_HOOKS = ['preinstall', 'install', 'postinstall', 'prepare', 'prepublish'];
+
+const SCRIPT_EXT = new Set(['.sh', '.bash', '.zsh', '.ps1', '.psm1', '.bat', '.cmd', '.js', '.mjs', '.cjs', '.ts', '.py', '.rb', '.pl']);
+const TEXT_EXT = new Set([...SCRIPT_EXT, '.md', '.txt', '.json', '.yaml', '.yml', '.toml', '']);
+const MAX_SCAN_BYTES = 512 * 1024;
+
+const SEVERITY_RANK = { low: 1, medium: 2, high: 3, critical: 4 };
+
+function applyRules(rules, text, file) {
+  const findings = [];
+  const lines = text.split(/\r?\n/);
+  for (const rule of rules) {
+    for (let i = 0; i < lines.length; i++) {
+      if (rule.re.test(lines[i])) {
+        findings.push({ rule: rule.id, severity: rule.severity, file, line: i + 1, excerpt: lines[i].trim().slice(0, 160) });
+      }
+    }
+  }
+  return findings;
+}
+
+export function scanContent(file, text) {
+  const ext = path.extname(file).toLowerCase();
+  const findings = applyRules(SECRET_RULES, text, file);
+  if (ext === '.md' || ext === '.txt' || ext === '') findings.push(...applyRules(INSTRUCTION_RULES, text, file));
+  // Shell snippets inside markdown are instructions the agent may run.
+  if (SCRIPT_EXT.has(ext) || ext === '.md') findings.push(...applyRules(SCRIPT_RULES, text, file));
+  if (path.basename(file) === 'package.json') {
+    try {
+      const scripts = JSON.parse(text).scripts || {};
+      for (const hook of MANIFEST_HOOKS) {
+        if (scripts[hook]) findings.push({ rule: 'install-hook', severity: 'high', file, line: 0, excerpt: `${hook}: ${scripts[hook]}` });
+      }
+    } catch {
+      findings.push({ rule: 'invalid-manifest', severity: 'medium', file, line: 0, excerpt: 'package.json is not valid JSON' });
+    }
+  }
+  return findings;
+}
+
+export function verdictFor(findings) {
+  const worst = Math.max(0, ...findings.map((f) => SEVERITY_RANK[f.severity] || 0));
+  if (worst >= SEVERITY_RANK.critical) return 'block';
+  if (worst >= SEVERITY_RANK.medium) return 'review';
+  return 'pass';
+}
+
+// files: { relativePath: content } — used for remote candidates fetched on demand.
+export function scanFiles(files) {
+  const findings = [];
+  const scripts = [];
+  for (const [file, text] of Object.entries(files)) {
+    if (SCRIPT_EXT.has(path.extname(file).toLowerCase())) scripts.push(file);
+    findings.push(...scanContent(file, text));
+  }
+  return { verdict: verdictFor(findings), findings, scripts };
+}
+
+export function scanSkillDir(dir) {
+  const files = {};
+  const skipped = [];
+  const walk = (d) => {
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      if (entry.name === 'node_modules' || entry.name === '.git') continue;
+      const full = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else {
+        const rel = path.relative(dir, full).split(path.sep).join('/');
+        const ext = path.extname(entry.name).toLowerCase();
+        if (!TEXT_EXT.has(ext) || fs.statSync(full).size > MAX_SCAN_BYTES) skipped.push(rel);
+        else files[rel] = fs.readFileSync(full, 'utf8');
+      }
+    }
+  };
+  walk(dir);
+  const result = scanFiles(files);
+  // Unscannable binaries are not proof of malice, but they need a human look.
+  if (skipped.length && result.verdict === 'pass') result.verdict = 'review';
+  return { ...result, skipped };
+}
+
+export function checkLicence(spdx, { allowlist = LICENCE_ALLOWLIST } = {}) {
+  if (!spdx) return { status: 'unknown', compatible: false, note: 'No licence declared; treat as all rights reserved until confirmed.' };
+  const ids = String(spdx).split(/\s+(?:OR|AND)\s+/i);
+  const ok = ids.some((id) => allowlist.includes(id.replace(/[()]/g, '')));
+  return ok
+    ? { status: 'allowed', compatible: true, note: `${spdx} is on the allowlist.` }
+    : { status: 'restricted', compatible: false, note: `${spdx} is not on the allowlist; needs manual licence review.` };
+}

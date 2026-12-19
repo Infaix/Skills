@@ -1,0 +1,31 @@
+{
+  "id": "api-design",
+  "category": "development",
+  "tags": [
+    "api",
+    "rest",
+    "graphql",
+    "openapi",
+    "webhooks"
+  ],
+  "capabilities": [
+    "api-design"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Contract-first API design covering resources, errors, pagination, idempotency, versioning and webhook security.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/api-design"
+  }
+}

@@ -1,0 +1,2016 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-19T08:41:46.108Z",
+  "count": 44,
+  "skills": [
+    {
+      "id": "accessibility-audit",
+      "name": "accessibility-audit",
+      "description": "Use when auditing or fixing accessibility (a11y) of a web UI against WCAG 2.2, covering semantics, keyboard navigation, screen readers, ARIA, focus and colour contrast.",
+      "category": "ux",
+      "tags": [
+        "a11y",
+        "wcag",
+        "aria",
+        "keyboard",
+        "contrast"
+      ],
+      "capabilities": [
+        "accessibility"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Automated plus manual WCAG 2.2 audit: keyboard, semantics, ARIA patterns, screen reader and contrast checks.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/accessibility-audit"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:13:00.000Z",
+      "path": "skills/official/accessibility-audit",
+      "references": {
+        "wcag-checklist": {
+          "file": "references/wcag-checklist.md",
+          "when": "checking specific WCAG criteria or ARIA patterns",
+          "tokens": 357
+        }
+      },
+      "contextTokens": {
+        "level0": 52,
+        "summary": 27,
+        "full": 420,
+        "references": 357
+      }
+    },
+    {
+      "id": "api-design",
+      "name": "api-design",
+      "description": "Use when designing or changing an HTTP, GraphQL or gRPC API, including endpoints, request/response schemas, errors, pagination, versioning and webhooks.",
+      "category": "development",
+      "tags": [
+        "api",
+        "rest",
+        "graphql",
+        "openapi",
+        "webhooks"
+      ],
+      "capabilities": [
+        "api-design"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Contract-first API design covering resources, errors, pagination, idempotency, versioning and webhook security.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/api-design"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:12:26.000Z",
+      "path": "skills/official/api-design",
+      "references": {},
+      "contextTokens": {
+        "level0": 47,
+        "summary": 28,
+        "full": 426,
+        "references": 0
+      }
+    },
+    {
+      "id": "blender-pipeline",
+      "name": "blender-pipeline",
+      "description": "Use when automating Blender with Python (bpy), building 3D asset pipelines, or exporting models to game engines via glTF/FBX with correct scale, materials and naming.",
+      "category": "creative-production",
+      "tags": [
+        "blender",
+        "bpy",
+        "3d",
+        "gltf",
+        "fbx"
+      ],
+      "capabilities": [
+        "blender"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Headless bpy automation and engine-ready asset export with correct scale, axes, naming and materials.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/blender-pipeline"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:13:52.000Z",
+      "path": "skills/official/blender-pipeline",
+      "references": {},
+      "contextTokens": {
+        "level0": 53,
+        "summary": 26,
+        "full": 412,
+        "references": 0
+      }
+    },
+    {
+      "id": "ci-cd-pipelines",
+      "name": "ci-cd-pipelines",
+      "description": "Use when creating or fixing CI/CD pipelines such as GitHub Actions or GitLab CI, covering build, test, caching, secrets, release automation and deployments.",
+      "category": "devops",
+      "tags": [
+        "ci",
+        "github-actions",
+        "deploy",
+        "release"
+      ],
+      "capabilities": [
+        "ci-cd"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Fast, least-privilege pipelines with pinned actions, OIDC deploys, gated environments and release automation.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/ci-cd-pipelines"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:15:34.000Z",
+      "path": "skills/official/ci-cd-pipelines",
+      "references": {},
+      "contextTokens": {
+        "level0": 47,
+        "summary": 28,
+        "full": 400,
+        "references": 0
+      }
+    },
+    {
+      "id": "cloud-infrastructure",
+      "name": "cloud-infrastructure",
+      "description": "Use when defining or changing cloud infrastructure with infrastructure as code (Terraform, OpenTofu, Pulumi, CDK) on AWS, Azure, GCP or Cloudflare, including networking, IAM and state management.",
+      "category": "infrastructure",
+      "tags": [
+        "terraform",
+        "iac",
+        "aws",
+        "azure",
+        "gcp"
+      ],
+      "capabilities": [
+        "cloud-infrastructure"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "IaC-only changes with pinned providers, remote locked state, least-privilege IAM and plan review before apply.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/cloud-infrastructure"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:15:52.000Z",
+      "path": "skills/official/cloud-infrastructure",
+      "references": {},
+      "contextTokens": {
+        "level0": 63,
+        "summary": 28,
+        "full": 387,
+        "references": 0
+      }
+    },
+    {
+      "id": "code-review",
+      "name": "code-review",
+      "description": "Use when reviewing a diff, pull request or recently written code for correctness, design, test coverage and maintainability, reporting findings ranked by severity.",
+      "category": "development",
+      "tags": [
+        "review",
+        "pull-request",
+        "diff",
+        "quality"
+      ],
+      "capabilities": [
+        "code-review"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Severity-ranked review of correctness, security, tests and design with evidence for each blocking finding.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/code-review"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:12:36.000Z",
+      "path": "skills/official/code-review",
+      "references": {},
+      "contextTokens": {
+        "level0": 50,
+        "summary": 27,
+        "full": 413,
+        "references": 0
+      }
+    },
+    {
+      "id": "containerization",
+      "name": "containerization",
+      "description": "Use when writing Dockerfiles, docker compose setups or Kubernetes manifests and Helm charts, focusing on small secure images, reproducible builds and correct runtime configuration.",
+      "category": "infrastructure",
+      "tags": [
+        "docker",
+        "kubernetes",
+        "helm",
+        "compose"
+      ],
+      "capabilities": [
+        "containerization"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Small non-root multi-stage images, secret-free layers, real health checks and hardened Kubernetes manifests.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/containerization"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:15:46.000Z",
+      "path": "skills/official/containerization",
+      "references": {},
+      "contextTokens": {
+        "level0": 58,
+        "summary": 27,
+        "full": 454,
+        "references": 0
+      }
+    },
+    {
+      "id": "creative-media-production",
+      "name": "creative-media-production",
+      "description": "Use when producing creative media with code, such as programmatic video (Remotion, FFmpeg), motion graphics and animation, sprite sheets, or audio processing pipelines.",
+      "category": "creative-production",
+      "tags": [
+        "video",
+        "animation",
+        "remotion",
+        "ffmpeg",
+        "sprites"
+      ],
+      "capabilities": [
+        "creative-media"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Spec-first programmatic media production with reproducible renders, previews and ffprobe validation.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/creative-media-production"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:16:50.000Z",
+      "path": "skills/official/creative-media-production",
+      "references": {},
+      "contextTokens": {
+        "level0": 58,
+        "summary": 25,
+        "full": 410,
+        "references": 0
+      }
+    },
+    {
+      "id": "database-development",
+      "name": "database-development",
+      "description": "Use when designing database schemas, writing migrations, optimising SQL queries or indexes, or working with ORMs such as Prisma, SQLAlchemy or TypeORM.",
+      "category": "development",
+      "tags": [
+        "database",
+        "sql",
+        "migrations",
+        "orm",
+        "indexes"
+      ],
+      "capabilities": [
+        "database-development"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Schema design, live-safe migrations, parameterised queries and EXPLAIN-driven index tuning.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/database-development"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:12:28.000Z",
+      "path": "skills/official/database-development",
+      "references": {},
+      "contextTokens": {
+        "level0": 52,
+        "summary": 23,
+        "full": 410,
+        "references": 0
+      }
+    },
+    {
+      "id": "design-systems",
+      "name": "design-systems",
+      "description": "Use when creating or extending a design system, including design tokens, theming, a shared component library and usage guidelines.",
+      "category": "ui",
+      "tags": [
+        "design-tokens",
+        "theming",
+        "component-library"
+      ],
+      "capabilities": [
+        "design-system"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Layered design tokens, theming by token swap, closed variant sets and documented shared components.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/design-systems"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:12:54.000Z",
+      "path": "skills/official/design-systems",
+      "references": {},
+      "contextTokens": {
+        "level0": 41,
+        "summary": 25,
+        "full": 366,
+        "references": 0
+      }
+    },
+    {
+      "id": "documentation-research",
+      "name": "documentation-research",
+      "description": "Use when you need accurate, version-specific information from official documentation or API references of a library, framework or service before writing code against it.",
+      "category": "research",
+      "tags": [
+        "docs",
+        "api-reference",
+        "changelog",
+        "versions"
+      ],
+      "capabilities": [
+        "documentation-research"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Version-pinned lookup of official docs, changelogs and source to confirm APIs before coding against them.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/documentation-research"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:15:16.000Z",
+      "path": "skills/official/documentation-research",
+      "references": {},
+      "contextTokens": {
+        "level0": 56,
+        "summary": 27,
+        "full": 327,
+        "references": 0
+      }
+    },
+    {
+      "id": "e2e-testing",
+      "name": "e2e-testing",
+      "description": "Use when writing end-to-end browser tests with Playwright or Cypress that exercise complete user flows, including selectors, fixtures, auth setup and flake prevention.",
+      "category": "testing",
+      "tags": [
+        "playwright",
+        "cypress",
+        "e2e",
+        "browser"
+      ],
+      "capabilities": [
+        "e2e-testing"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Small, stable end-to-end suites using role-based locators, auto-waiting, API-based setup and failure traces.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/e2e-testing"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:14:22.000Z",
+      "path": "skills/official/e2e-testing",
+      "references": {},
+      "contextTokens": {
+        "level0": 50,
+        "summary": 27,
+        "full": 340,
+        "references": 0
+      }
+    },
+    {
+      "id": "frontend-components",
+      "name": "frontend-components",
+      "description": "Use when building or modifying frontend UI components and pages in React, Vue, Svelte or similar frameworks, including state, styling, forms and responsive layout.",
+      "category": "ui",
+      "tags": [
+        "react",
+        "vue",
+        "svelte",
+        "components",
+        "forms",
+        "css"
+      ],
+      "capabilities": [
+        "frontend-development"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Component API design, explicit UI states, forms and responsive layout following existing frontend conventions.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/frontend-components"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:12:48.000Z",
+      "path": "skills/official/frontend-components",
+      "references": {},
+      "contextTokens": {
+        "level0": 52,
+        "summary": 28,
+        "full": 412,
+        "references": 0
+      }
+    },
+    {
+      "id": "gameplay-systems",
+      "name": "gameplay-systems",
+      "description": "Use when designing engine-agnostic gameplay systems such as player controllers, combat, inventory, abilities, AI state machines, save systems and game loops.",
+      "category": "game-development",
+      "tags": [
+        "gameplay",
+        "state-machine",
+        "inventory",
+        "combat",
+        "save"
+      ],
+      "capabilities": [
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Engine-agnostic mechanics as data plus state machines and events, with transactional inventories and versioned saves.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/gameplay-systems"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:14:04.000Z",
+      "path": "skills/official/gameplay-systems",
+      "references": {},
+      "contextTokens": {
+        "level0": 52,
+        "summary": 30,
+        "full": 423,
+        "references": 0
+      }
+    },
+    {
+      "id": "github-discovery",
+      "name": "github-discovery",
+      "description": "Use when looking for existing libraries, repositories or implementations on GitHub before building something, and judging whether they are maintained, licensed and safe to adopt.",
+      "category": "research",
+      "tags": [
+        "github",
+        "libraries",
+        "dependencies",
+        "open-source"
+      ],
+      "capabilities": [
+        "github-discovery"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Metadata-first search for existing libraries with maintenance, licence and advisory checks before adoption.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/github-discovery"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:15:12.000Z",
+      "path": "skills/official/github-discovery",
+      "references": {},
+      "contextTokens": {
+        "level0": 56,
+        "summary": 27,
+        "full": 370,
+        "references": 0
+      }
+    },
+    {
+      "id": "godot-development",
+      "name": "godot-development",
+      "description": "Use when building games or tools in the Godot engine (4.x), including GDScript or C# scripts, scenes and nodes, signals, resources, physics and export settings.",
+      "category": "game-development",
+      "tags": [
+        "godot",
+        "gdscript",
+        "game-engine",
+        "scenes"
+      ],
+      "capabilities": [
+        "godot",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Godot 4 scene composition, signals, typed GDScript, resources and headless validation.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/godot-development"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:13:24.000Z",
+      "path": "skills/official/godot-development",
+      "references": {},
+      "contextTokens": {
+        "level0": 55,
+        "summary": 22,
+        "full": 434,
+        "references": 0
+      }
+    },
+    {
+      "id": "infaix-router",
+      "name": "infaix-router",
+      "description": "Use at the start of any non-trivial task to find out which Infaix skills (if any) apply, then load only those. Also use to search for, evaluate, generate or give feedback on skills.",
+      "category": "skill-ecosystem",
+      "tags": [
+        "routing",
+        "discovery",
+        "lazy-loading",
+        "meta"
+      ],
+      "capabilities": [
+        "skill-routing"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Explains how to ask the Infaix router for the minimal skill set, load selected skills once, and record feedback.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/infaix-router"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:12:02.000Z",
+      "path": "skills/official/infaix-router",
+      "references": {},
+      "contextTokens": {
+        "level0": 57,
+        "summary": 28,
+        "full": 596,
+        "references": 0
+      }
+    },
+    {
+      "id": "inference-optimization",
+      "name": "inference-optimization",
+      "description": "Use when making model inference faster or cheaper, including quantisation, batching, KV cache, serving with vLLM, TensorRT or ONNX Runtime, and improving GPU utilisation.",
+      "category": "ai-ml",
+      "tags": [
+        "inference",
+        "quantization",
+        "vllm",
+        "gpu",
+        "batching"
+      ],
+      "capabilities": [
+        "inference-optimization"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Measure-first serving optimisation: continuous batching, quantisation with quality checks and GPU right-sizing.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/inference-optimization"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:16:28.000Z",
+      "path": "skills/official/inference-optimization",
+      "references": {},
+      "contextTokens": {
+        "level0": 56,
+        "summary": 28,
+        "full": 412,
+        "references": 0
+      }
+    },
+    {
+      "id": "integration-testing",
+      "name": "integration-testing",
+      "description": "Use when testing how components work together across real boundaries such as databases, HTTP APIs, message queues or external services, including contract tests and Testcontainers.",
+      "category": "testing",
+      "tags": [
+        "integration",
+        "testcontainers",
+        "contract-tests"
+      ],
+      "capabilities": [
+        "integration-testing"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Real-boundary tests with reproducible dependencies, per-test isolation and contract tests for third parties.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/integration-testing"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:14:16.000Z",
+      "path": "skills/official/integration-testing",
+      "references": {},
+      "contextTokens": {
+        "level0": 57,
+        "summary": 27,
+        "full": 390,
+        "references": 0
+      }
+    },
+    {
+      "id": "licence-audit",
+      "name": "licence-audit",
+      "description": "Use when checking software licences of dependencies, copied code or third-party skills for compatibility, copyleft obligations and attribution requirements.",
+      "category": "research",
+      "tags": [
+        "licence",
+        "license",
+        "spdx",
+        "compliance",
+        "attribution"
+      ],
+      "capabilities": [
+        "licence-audit"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "SPDX inventory, copyleft classification and obligation list for dependencies, copied code and third-party skills.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/licence-audit"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:15:28.000Z",
+      "path": "skills/official/licence-audit",
+      "references": {},
+      "contextTokens": {
+        "level0": 49,
+        "summary": 29,
+        "full": 404,
+        "references": 0
+      }
+    },
+    {
+      "id": "llm-application-development",
+      "name": "llm-application-development",
+      "description": "Use when building applications on LLM APIs, including prompt design, tool or function calling, structured outputs, agents, streaming, cost control and failure handling.",
+      "category": "ai-ml",
+      "tags": [
+        "llm",
+        "prompts",
+        "tool-calling",
+        "agents"
+      ],
+      "capabilities": [
+        "llm-development"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Versioned prompts, validated structured output, bounded agents, retries and treating model output as untrusted.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/llm-application-development"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:16:24.000Z",
+      "path": "skills/official/llm-application-development",
+      "references": {},
+      "contextTokens": {
+        "level0": 55,
+        "summary": 28,
+        "full": 459,
+        "references": 0
+      }
+    },
+    {
+      "id": "model-evaluation",
+      "name": "model-evaluation",
+      "description": "Use when evaluating ML or LLM systems, building eval harnesses and datasets, choosing metrics, using LLM-as-judge carefully, and comparing models or prompts for regressions.",
+      "category": "ai-ml",
+      "tags": [
+        "evals",
+        "metrics",
+        "llm-as-judge",
+        "benchmarks"
+      ],
+      "capabilities": [
+        "model-evaluation"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Versioned eval sets, task-appropriate metrics, calibrated LLM judges and confidence-aware comparisons as CI gates.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/model-evaluation"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:16:24.000Z",
+      "path": "skills/official/model-evaluation",
+      "references": {},
+      "contextTokens": {
+        "level0": 54,
+        "summary": 29,
+        "full": 416,
+        "references": 0
+      }
+    },
+    {
+      "id": "model-training",
+      "name": "model-training",
+      "description": "Use when training or fine-tuning machine learning models, including LLM fine-tuning with LoRA or QLoRA, SFT and DPO, PyTorch training loops, dataset preparation and experiment tracking.",
+      "category": "ai-ml",
+      "tags": [
+        "fine-tuning",
+        "lora",
+        "pytorch",
+        "datasets"
+      ],
+      "capabilities": [
+        "model-training"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Baseline-first fine-tuning with clean leak-free data, PEFT methods, tracked experiments and checkpoint selection by eval.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/model-training"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:16:24.000Z",
+      "path": "skills/official/model-training",
+      "references": {},
+      "contextTokens": {
+        "level0": 56,
+        "summary": 31,
+        "full": 454,
+        "references": 0
+      }
+    },
+    {
+      "id": "performance-profiling",
+      "name": "performance-profiling",
+      "description": "Use when code is slow or uses too much memory or CPU, to profile, find the real bottleneck with flame graphs or tracing, optimise and verify with benchmarks.",
+      "category": "debugging",
+      "tags": [
+        "profiling",
+        "performance",
+        "flame-graph",
+        "memory"
+      ],
+      "capabilities": [
+        "performance-profiling"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Target-driven, profile-first optimisation with baseline benchmarks and before/after numbers.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/performance-profiling"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:14:38.000Z",
+      "path": "skills/official/performance-profiling",
+      "references": {},
+      "contextTokens": {
+        "level0": 53,
+        "summary": 23,
+        "full": 377,
+        "references": 0
+      }
+    },
+    {
+      "id": "procedural-generation",
+      "name": "procedural-generation",
+      "description": "Use when implementing procedural content generation such as terrain from noise, dungeons and levels, wave function collapse, loot tables or seeded randomness.",
+      "category": "game-development",
+      "tags": [
+        "procedural",
+        "noise",
+        "dungeon",
+        "wfc",
+        "seed"
+      ],
+      "capabilities": [
+        "procedural-generation"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Constraint-first, seed-deterministic content generation with in-generator validation and property tests.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/procedural-generation"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:13:58.000Z",
+      "path": "skills/official/procedural-generation",
+      "references": {},
+      "contextTokens": {
+        "level0": 55,
+        "summary": 26,
+        "full": 407,
+        "references": 0
+      }
+    },
+    {
+      "id": "project-planning",
+      "name": "project-planning",
+      "description": "Use when turning a goal into an implementation plan, roadmap or backlog, breaking work into milestones and tasks with dependencies, estimates, risks and acceptance criteria.",
+      "category": "project-management",
+      "tags": [
+        "planning",
+        "roadmap",
+        "milestones",
+        "backlog"
+      ],
+      "capabilities": [
+        "project-planning"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Milestones that each ship a usable slice, day-sized tasks with acceptance criteria, dependencies and risks.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/project-planning"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:16:48.000Z",
+      "path": "skills/official/project-planning",
+      "references": {},
+      "contextTokens": {
+        "level0": 57,
+        "summary": 27,
+        "full": 360,
+        "references": 0
+      }
+    },
+    {
+      "id": "rag-systems",
+      "name": "rag-systems",
+      "description": "Use when building or improving retrieval-augmented generation (RAG), including document ingestion, chunking, embeddings, vector databases, hybrid search, reranking and grounded answer generation.",
+      "category": "ai-ml",
+      "tags": [
+        "rag",
+        "embeddings",
+        "vector-db",
+        "reranking"
+      ],
+      "capabilities": [
+        "rag"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Eval-first RAG: structured chunking, hybrid retrieval with reranking, cited grounded answers and stage-wise metrics.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/rag-systems"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:16:00.000Z",
+      "path": "skills/official/rag-systems",
+      "references": {},
+      "contextTokens": {
+        "level0": 55,
+        "summary": 29,
+        "full": 458,
+        "references": 0
+      }
+    },
+    {
+      "id": "refactoring",
+      "name": "refactoring",
+      "description": "Use when restructuring existing code without changing behaviour, such as reducing technical debt, extracting functions or modules, removing duplication or decoupling components.",
+      "category": "development",
+      "tags": [
+        "refactor",
+        "technical-debt",
+        "clean-code"
+      ],
+      "capabilities": [
+        "refactoring"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Behaviour-preserving restructuring in small tested steps, starting from characterisation tests.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/refactoring"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:12:32.000Z",
+      "path": "skills/official/refactoring",
+      "references": {},
+      "contextTokens": {
+        "level0": 54,
+        "summary": 24,
+        "full": 351,
+        "references": 0
+      }
+    },
+    {
+      "id": "regression-testing",
+      "name": "regression-testing",
+      "description": "Use when a bug has been fixed or behaviour must be locked down, adding regression tests, snapshot or golden tests, and choosing which suites to run to prevent regressions.",
+      "category": "testing",
+      "tags": [
+        "regression",
+        "snapshot",
+        "golden-files"
+      ],
+      "capabilities": [
+        "regression-testing"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Fail-first regression tests for fixed bugs, reviewed snapshots and change-based test selection.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/regression-testing"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:14:26.000Z",
+      "path": "skills/official/regression-testing",
+      "references": {},
+      "contextTokens": {
+        "level0": 55,
+        "summary": 24,
+        "full": 335,
+        "references": 0
+      }
+    },
+    {
+      "id": "research-refine-loop",
+      "name": "research-refine-loop",
+      "description": "Use when a question needs thorough research; iterates gather, draft, critique and refine with cited primary sources until acceptance criteria are answered or the round limit is reached.",
+      "category": "loops",
+      "tags": [
+        "research",
+        "citations",
+        "loop"
+      ],
+      "capabilities": [
+        "research-refine-loop"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Gather, draft, critique and refine with primary-source citations until acceptance questions are answered.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/research-refine-loop"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:15:00.000Z",
+      "path": "skills/official/research-refine-loop",
+      "references": {},
+      "contextTokens": {
+        "level0": 59,
+        "summary": 27,
+        "full": 381,
+        "references": 0
+      }
+    },
+    {
+      "id": "review-improve-loop",
+      "name": "review-improve-loop",
+      "description": "Use when polishing finished work through bounded rounds of independent review followed by targeted fixes, until no blocking findings remain.",
+      "category": "loops",
+      "tags": [
+        "review",
+        "loop",
+        "polish"
+      ],
+      "capabilities": [
+        "review-improve-loop"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [
+        "code-review"
+      ],
+      "conflicts": [],
+      "summary": "Up to three rounds of independent review and targeted fixes, stopping when no blocking findings remain.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/review-improve-loop"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:14:52.000Z",
+      "path": "skills/official/review-improve-loop",
+      "references": {},
+      "contextTokens": {
+        "level0": 47,
+        "summary": 26,
+        "full": 327,
+        "references": 0
+      }
+    },
+    {
+      "id": "roblox-development",
+      "name": "roblox-development",
+      "description": "Use when building Roblox experiences in Luau, including client/server scripts, RemoteEvents, DataStores, Rojo project layout and anti-exploit design.",
+      "category": "game-development",
+      "tags": [
+        "roblox",
+        "luau",
+        "rojo",
+        "datastore"
+      ],
+      "capabilities": [
+        "roblox",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Roblox client/server boundaries, remote validation, strict Luau, safe DataStore usage and Rojo tooling.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/roblox-development"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:13:26.000Z",
+      "path": "skills/official/roblox-development",
+      "references": {},
+      "contextTokens": {
+        "level0": 53,
+        "summary": 26,
+        "full": 412,
+        "references": 0
+      }
+    },
+    {
+      "id": "root-cause-debugging",
+      "name": "root-cause-debugging",
+      "description": "Use when investigating a bug, crash, failing test, exception or flaky behaviour to find and verify the root cause before fixing it.",
+      "category": "debugging",
+      "tags": [
+        "debugging",
+        "bisect",
+        "stack-trace",
+        "flaky"
+      ],
+      "capabilities": [
+        "root-cause-analysis"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Reproduce, hypothesise, run one decisive experiment at a time, and fix the cause with a regression test.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/root-cause-debugging"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:14:32.000Z",
+      "path": "skills/official/root-cause-debugging",
+      "references": {},
+      "contextTokens": {
+        "level0": 46,
+        "summary": 26,
+        "full": 382,
+        "references": 0
+      }
+    },
+    {
+      "id": "secure-code-review",
+      "name": "secure-code-review",
+      "description": "Use when reviewing code for security vulnerabilities such as injection, XSS, broken authentication or authorisation, secrets exposure, unsafe deserialisation and dependency risks, mapped to OWASP categories.",
+      "category": "security",
+      "tags": [
+        "security",
+        "owasp",
+        "injection",
+        "auth",
+        "secrets"
+      ],
+      "capabilities": [
+        "security-review"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Attack-surface mapping and source-to-sink tracing for injection, auth, secrets, crypto and dependency risks.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/secure-code-review"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:16:38.000Z",
+      "path": "skills/official/secure-code-review",
+      "references": {},
+      "contextTokens": {
+        "level0": 63,
+        "summary": 27,
+        "full": 455,
+        "references": 0
+      }
+    },
+    {
+      "id": "skill-authoring",
+      "name": "skill-authoring",
+      "description": "Use when writing or improving an agent skill (SKILL.md) so it routes accurately, loads cheaply and gives the agent a verifiable procedure.",
+      "category": "skill-ecosystem",
+      "tags": [
+        "skills",
+        "authoring",
+        "skill-md",
+        "meta"
+      ],
+      "capabilities": [
+        "skill-authoring"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Guidelines for writing SKILL.md files that route accurately, stay small and move detail into on-demand references.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/skill-authoring"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:12:04.000Z",
+      "path": "skills/official/skill-authoring",
+      "references": {},
+      "contextTokens": {
+        "level0": 47,
+        "summary": 29,
+        "full": 426,
+        "references": 0
+      }
+    },
+    {
+      "id": "software-architecture",
+      "name": "software-architecture",
+      "description": "Use when designing a system or feature architecture, choosing module boundaries, or deciding between structural approaches (monolith vs services, layering, data flow) before implementation.",
+      "category": "development",
+      "tags": [
+        "architecture",
+        "design",
+        "adr",
+        "modules"
+      ],
+      "capabilities": [
+        "architecture-design"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Requirements-driven option analysis, interface-first design and ADRs for features spanning several modules.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/software-architecture"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:12:08.000Z",
+      "path": "skills/official/software-architecture",
+      "references": {
+        "adr-template": {
+          "file": "references/adr-template.md",
+          "when": "recording an architecture decision",
+          "tokens": 158
+        }
+      },
+      "contextTokens": {
+        "level0": 61,
+        "summary": 27,
+        "full": 426,
+        "references": 158
+      }
+    },
+    {
+      "id": "swarm-orchestration",
+      "name": "swarm-orchestration",
+      "description": "Use when work should be split across multiple agents or subagents, covering role assignment, per-role skill selection, file ownership, parallel versus sequential stages and loop limits.",
+      "category": "swarms",
+      "tags": [
+        "multi-agent",
+        "subagents",
+        "parallel",
+        "ownership"
+      ],
+      "capabilities": [
+        "multi-agent-orchestration",
+        "parallel-development"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Decides whether to split work, assigns roles with per-role skills and file ownership, and enforces loop limits.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/swarm-orchestration"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:15:08.000Z",
+      "path": "skills/official/swarm-orchestration",
+      "references": {},
+      "contextTokens": {
+        "level0": 65,
+        "summary": 28,
+        "full": 451,
+        "references": 0
+      }
+    },
+    {
+      "id": "technical-documentation",
+      "name": "technical-documentation",
+      "description": "Use when writing or updating technical documentation such as READMEs, API docs, docstrings, architecture decision records, changelogs and user or developer guides.",
+      "category": "documentation",
+      "tags": [
+        "readme",
+        "api-docs",
+        "changelog",
+        "docstrings"
+      ],
+      "capabilities": [
+        "technical-documentation"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Reader-task-driven docs with runnable quick starts, generated API references and user-facing changelogs.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/technical-documentation"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:16:42.000Z",
+      "path": "skills/official/technical-documentation",
+      "references": {},
+      "contextTokens": {
+        "level0": 57,
+        "summary": 26,
+        "full": 380,
+        "references": 0
+      }
+    },
+    {
+      "id": "technology-comparison",
+      "name": "technology-comparison",
+      "description": "Use when choosing between frameworks, libraries, databases, services or approaches and a structured, evidence-based comparison of trade-offs is needed.",
+      "category": "research",
+      "tags": [
+        "comparison",
+        "trade-offs",
+        "evaluation"
+      ],
+      "capabilities": [
+        "technology-comparison"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Weighted-criteria comparison of 2-4 options with cited evidence, optional spikes and a reversible recommendation.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/technology-comparison"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:15:24.000Z",
+      "path": "skills/official/technology-comparison",
+      "references": {},
+      "contextTokens": {
+        "level0": 51,
+        "summary": 29,
+        "full": 355,
+        "references": 0
+      }
+    },
+    {
+      "id": "test-repair-loop",
+      "name": "test-repair-loop",
+      "description": "Use when tests or the build are failing and need to be driven to green iteratively; runs, diagnoses and fixes one root cause per iteration with hard stopping conditions.",
+      "category": "loops",
+      "tags": [
+        "tests",
+        "loop",
+        "build",
+        "ci"
+      ],
+      "capabilities": [
+        "test-repair-loop",
+        "iterative-implementation"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [
+        "root-cause-debugging"
+      ],
+      "conflicts": [],
+      "summary": "Bounded loop (6 iterations, no-progress stop) that fixes one root cause per iteration until tests pass.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/test-repair-loop"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:14:48.000Z",
+      "path": "skills/official/test-repair-loop",
+      "references": {},
+      "contextTokens": {
+        "level0": 59,
+        "summary": 26,
+        "full": 386,
+        "references": 0
+      }
+    },
+    {
+      "id": "unit-testing",
+      "name": "unit-testing",
+      "description": "Use when writing or improving unit tests with frameworks like Jest, Vitest, pytest, Go test or xUnit, including TDD, mocking boundaries and coverage gaps.",
+      "category": "testing",
+      "tags": [
+        "unit-tests",
+        "tdd",
+        "jest",
+        "pytest",
+        "mocking"
+      ],
+      "capabilities": [
+        "unit-testing"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Behaviour-focused, deterministic unit tests covering boundaries and errors, mocking only at external boundaries.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/unit-testing"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:14:10.000Z",
+      "path": "skills/official/unit-testing",
+      "references": {},
+      "contextTokens": {
+        "level0": 47,
+        "summary": 28,
+        "full": 359,
+        "references": 0
+      }
+    },
+    {
+      "id": "unity-development",
+      "name": "unity-development",
+      "description": "Use when building games in Unity with C#, including MonoBehaviours, ScriptableObjects, prefabs, the new Input System, physics and editor tooling.",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "csharp",
+        "game-engine",
+        "scriptableobject"
+      ],
+      "capabilities": [
+        "unity",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unity architecture with small MonoBehaviours, ScriptableObject data, allocation-free hot paths and test runner checks.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/unity-development"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:13:32.000Z",
+      "path": "skills/official/unity-development",
+      "references": {},
+      "contextTokens": {
+        "level0": 51,
+        "summary": 30,
+        "full": 406,
+        "references": 0
+      }
+    },
+    {
+      "id": "unreal-development",
+      "name": "unreal-development",
+      "description": "Use when developing with Unreal Engine 5 in C++ or Blueprints, including actors and components, the gameplay framework, UPROPERTY/UFUNCTION reflection and build configuration.",
+      "category": "game-development",
+      "tags": [
+        "unreal",
+        "ue5",
+        "cpp",
+        "blueprints"
+      ],
+      "capabilities": [
+        "unreal",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unreal gameplay framework usage, C++/Blueprint split, reflection and GC rules, replication and build validation.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/unreal-development"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:13:38.000Z",
+      "path": "skills/official/unreal-development",
+      "references": {},
+      "contextTokens": {
+        "level0": 59,
+        "summary": 28,
+        "full": 433,
+        "references": 0
+      }
+    },
+    {
+      "id": "ux-analysis",
+      "name": "ux-analysis",
+      "description": "Use when analysing user experience of a product or flow, such as onboarding, checkout or settings, to find usability problems and propose prioritised improvements.",
+      "category": "ux",
+      "tags": [
+        "usability",
+        "heuristics",
+        "user-flow",
+        "onboarding"
+      ],
+      "capabilities": [
+        "ux-analysis"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Heuristic walkthrough of a user flow with friction measurement and prioritised, implementable recommendations.",
+      "version": "1.0.0",
+      "license": null,
+      "source": {
+        "type": "official",
+        "repo": "Infaix/Skills",
+        "path": "skills/official/ux-analysis"
+      },
+      "collection": "official",
+      "trust": "trusted",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T08:13:12.000Z",
+      "path": "skills/official/ux-analysis",
+      "references": {},
+      "contextTokens": {
+        "level0": 48,
+        "summary": 28,
+        "full": 398,
+        "references": 0
+      }
+    }
+  ]
+}

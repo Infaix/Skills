@@ -1,0 +1,27 @@
+{
+  "id": "review-improve-loop",
+  "description": "Independent review followed by targeted fixes, bounded to a small number of rounds.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 3, "maxAgents": 2, "budgetTokens": 120000 },
+  "roles": {
+    "reviewer": {
+      "responsibility": "Review the diff and rank findings by severity; never edits code.",
+      "capabilities": ["code-review"],
+      "taskPhases": ["review"],
+      "maxSkills": 2,
+      "readOnly": true
+    },
+    "developer": {
+      "responsibility": "Address blocking findings only; defer nits.",
+      "capabilities": ["review-improve-loop"],
+      "taskPhases": ["implement"],
+      "maxSkills": 2,
+      "owns": ["src/**"]
+    }
+  },
+  "stages": [
+    { "id": "review", "roles": ["reviewer"], "parallel": false },
+    { "id": "improve", "roles": ["developer"], "parallel": false }
+  ],
+  "loops": [{ "id": "review-improve", "between": ["reviewer", "developer"], "maxIterations": 3, "noProgressLimit": 1, "stopWhen": "no blocking findings remain" }]
+}

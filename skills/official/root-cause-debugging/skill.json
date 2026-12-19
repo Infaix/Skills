@@ -1,0 +1,30 @@
+{
+  "id": "root-cause-debugging",
+  "category": "debugging",
+  "tags": [
+    "debugging",
+    "bisect",
+    "stack-trace",
+    "flaky"
+  ],
+  "capabilities": [
+    "root-cause-analysis"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Reproduce, hypothesise, run one decisive experiment at a time, and fix the cause with a regression test.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/root-cause-debugging"
+  }
+}

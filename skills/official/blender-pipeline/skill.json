@@ -1,0 +1,31 @@
+{
+  "id": "blender-pipeline",
+  "category": "creative-production",
+  "tags": [
+    "blender",
+    "bpy",
+    "3d",
+    "gltf",
+    "fbx"
+  ],
+  "capabilities": [
+    "blender"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Headless bpy automation and engine-ready asset export with correct scale, axes, naming and materials.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/blender-pipeline"
+  }
+}

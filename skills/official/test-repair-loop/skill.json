@@ -1,0 +1,33 @@
+{
+  "id": "test-repair-loop",
+  "category": "loops",
+  "tags": [
+    "tests",
+    "loop",
+    "build",
+    "ci"
+  ],
+  "capabilities": [
+    "test-repair-loop",
+    "iterative-implementation"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [
+    "root-cause-debugging"
+  ],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Bounded loop (6 iterations, no-progress stop) that fixes one root cause per iteration until tests pass.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/test-repair-loop"
+  }
+}

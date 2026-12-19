@@ -1,0 +1,30 @@
+{
+  "id": "github-discovery",
+  "category": "research",
+  "tags": [
+    "github",
+    "libraries",
+    "dependencies",
+    "open-source"
+  ],
+  "capabilities": [
+    "github-discovery"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Metadata-first search for existing libraries with maintenance, licence and advisory checks before adoption.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/github-discovery"
+  }
+}

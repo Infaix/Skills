@@ -1,0 +1,30 @@
+{
+  "id": "technical-documentation",
+  "category": "documentation",
+  "tags": [
+    "readme",
+    "api-docs",
+    "changelog",
+    "docstrings"
+  ],
+  "capabilities": [
+    "technical-documentation"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Reader-task-driven docs with runnable quick starts, generated API references and user-facing changelogs.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/technical-documentation"
+  }
+}

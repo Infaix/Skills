@@ -1,0 +1,29 @@
+{
+  "id": "regression-testing",
+  "category": "testing",
+  "tags": [
+    "regression",
+    "snapshot",
+    "golden-files"
+  ],
+  "capabilities": [
+    "regression-testing"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "dependencies": [],
+  "conflicts": [],
+  "version": "1.0.0",
+  "summary": "Fail-first regression tests for fixed bugs, reviewed snapshots and change-based test selection.",
+  "references": {},
+  "source": {
+    "type": "official",
+    "repo": "Infaix/Skills",
+    "path": "skills/official/regression-testing"
+  }
+}
