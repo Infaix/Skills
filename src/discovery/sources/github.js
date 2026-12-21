@@ -55,13 +55,18 @@ export class GitHubSource {
   }
 
   async tree(repo, ref) {
-    const branch = ref || (await this.repoMeta(repo)).default_branch;
-    const t = await this.http.get(`${API}/repos/${repo}/git/trees/${branch}?recursive=1`, { json: true });
-    return { ref: branch, sha: t.sha, truncated: t.truncated, entries: t.tree || [] };
+    const requested = ref || (await this.repoMeta(repo)).default_branch;
+    if (!requested || String(requested).includes('..') || String(requested).includes('\\') || String(requested).startsWith('/')) {
+      throw new Error(`Invalid git ref "${requested}"`);
+    }
+    const commit = await this.resolveCommit(repo, requested);
+    const t = await this.http.get(`${API}/repos/${repo}/git/trees/${encodeURIComponent(commit)}?recursive=1`, { json: true });
+    return { ref: requested, commit, sha: t.sha, truncated: t.truncated, entries: t.tree || [] };
   }
 
   raw(repo, ref, file, { range, binary = false } = {}) {
-    return this.http.get(`${RAW}/${repo}/${ref}/${file.split('/').map(encodeURIComponent).join('/')}`, { range, binary });
+    const pinned = String(ref).split('/').map(encodeURIComponent).join('/');
+    return this.http.get(`${RAW}/${repo}/${pinned}/${file.split('/').map(encodeURIComponent).join('/')}`, { range, binary });
   }
 
   // Metadata for one SKILL.md fetched with a byte range: only the frontmatter.
@@ -115,7 +120,7 @@ export class GitHubSource {
       const batch = skillFiles.slice(i, i + concurrency);
       const metas = await Promise.all(
         batch.map((f) =>
-          this.skillMeta(repo, tree.ref, f, { size: sizes[f], license: meta.license?.spdx_id }).catch((err) => ({ error: String(err.message || err), path: f })),
+          this.skillMeta(repo, tree.commit || tree.ref, f, { size: sizes[f], license: meta.license?.spdx_id }).catch((err) => ({ error: String(err.message || err), path: f })),
         ),
       );
       results.push(...metas);
@@ -171,9 +176,8 @@ export class GitHubSource {
     const files = {};
     for (const b of blobs) {
       const rel = b.path.slice(prefix.length);
-      files[rel] = await this.raw(repo, tree.ref, b.path, { binary: !isTextFile(rel) });
+      files[rel] = await this.raw(repo, tree.commit || tree.ref, b.path, { binary: !isTextFile(rel) });
     }
-    const commit = await this.resolveCommit(repo, tree.ref).catch(() => null);
-    return { files, ref: tree.ref, treeSha: tree.sha, commit, omitted, truncated: Boolean(tree.truncated) };
+    return { files, ref: tree.ref, treeSha: tree.sha, commit: tree.commit || null, omitted, truncated: Boolean(tree.truncated) };
   }
 }

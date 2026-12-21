@@ -53,8 +53,11 @@ export function validateSkillMeta(meta) {
   }
   if (!meta.capabilities?.length) warnings.push('no capabilities declared');
   if (!meta.version) warnings.push('version missing');
-  // Official skills inherit the repository licence.
-  if ((!meta.license || meta.license === 'undeclared') && meta.collection !== 'official') warnings.push('license missing');
+  // Official skills inherit the repository licence. Quarantine may still be undeclared.
+  if ((!meta.license || meta.license === 'undeclared') && meta.collection && meta.collection !== 'official') {
+    if (meta.collection === 'quarantine') warnings.push('license missing');
+    else errors.push('license missing');
+  }
   if (meta.collection && !(meta.collection in COLLECTIONS)) errors.push(`unknown collection "${meta.collection}"`);
 
   return { valid: errors.length === 0, errors, warnings };

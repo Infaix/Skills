@@ -17,6 +17,15 @@ All notable changes to this project are recorded here. The format follows
   merely contains that string.
 - Licence checks evaluate SPDX expressions: `AND` needs every term on the
   allowlist, `OR` needs one.
+- Load and `route --load` refuse a skill whose live scan is `block`.
+- Reference reads stay inside the skill directory.
+- Evaluate scores use the live scan, and critical findings are not truncated
+  away by earlier low-severity hits.
+- The local UI escapes skill metadata and defaults approval to `third-party`.
+- GitHub fetches pin to a resolved commit and encode the ref.
+- `taste` is quarantined because upstream has no LICENSE file.
+- Scripts between 512 KB and 2 MB are scanned instead of skipped, so a large
+  helper such as `impeccable`'s `live-browser.js` does not become unloadable.
 
 ### Fixed
 
@@ -48,9 +57,10 @@ All notable changes to this project are recorded here. The format follows
   at 10,000 documents; cold catalogue search drops from about 185 ms to 45 ms.
   See ADR 0002.
 
-- 14 approved third-party skills with routing metadata: hallmark, last30days,
-  humanizer, impeccable, reverse-engineer-anything, taste, scrapling-official,
-  diagram-design and six ponytail sub-skills.
+- 13 approved third-party skills with routing metadata: hallmark, last30days,
+  humanizer, impeccable, reverse-engineer-anything, scrapling-official,
+  diagram-design and six ponytail sub-skills. `taste` is quarantined until a
+  LICENSE is confirmed.
 - MIT licence for the repository.
 - CI on Linux and Windows with Node 20 and 22: tests, routing gold set,
   metadata validation and a package-contents check.

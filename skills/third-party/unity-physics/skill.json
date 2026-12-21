@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "source": {
     "type": "local",
-    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-physics",
+    "path": "skills/unity/unity-physics",
     "fetchedAt": "2026-12-21T09:39:24.412Z",
     "originalName": "unity-physics"
   },

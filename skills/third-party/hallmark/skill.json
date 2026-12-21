@@ -4,7 +4,7 @@
   "license": "MIT",
   "source": {
     "type": "local",
-    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\Nutlope_hallmark\\skills\\hallmark",
+    "path": "skills/hallmark",
     "fetchedAt": "2026-12-21T07:31:39.360Z",
     "originalName": "hallmark"
   },

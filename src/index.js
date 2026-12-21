@@ -19,10 +19,10 @@ export function createEcosystem({ root, projectDir = process.cwd(), offline = fa
   const registry = new Registry({ root: resolved, ledger });
   const discovery = new DiscoveryEngine({ registry, projectDir, offline, semantic, http });
   const feedback = new FeedbackStore({ root: resolved });
-  const router = new SkillRouter({ registry, discovery, feedback });
+  const loader = new SkillLoader({ registry, projectDir });
+  const router = new SkillRouter({ registry, discovery, feedback, loader });
   const generator = new SkillGenerator({ registry, discovery, router });
   const manager = new SkillManager({ registry, github: discovery.github });
-  const loader = new SkillLoader({ registry, projectDir });
   const benchmark = new SkillBenchmark({ root: resolved });
   const health = new SkillHealth({ registry, feedback, benchmark });
   const evolution = new SkillEvolution({ registry, feedback, generator, manager });

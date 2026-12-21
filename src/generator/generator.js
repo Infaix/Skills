@@ -154,7 +154,7 @@ export class SkillGenerator {
     this.registry.rebuild();
     const meta = this.registry.get(id);
     const scan = scanSkillDir(dir);
-    const evaluation = evaluateSkill(meta, { requiredCaps: caps, content: skillMd, installedIds: new Set(this.registry.all().map((s) => s.id)) });
+    const evaluation = evaluateSkill(meta, { requiredCaps: caps, content: skillMd, security: scan, installedIds: new Set(this.registry.all().map((s) => s.id)) });
     return {
       status: 'pending-approval',
       id,

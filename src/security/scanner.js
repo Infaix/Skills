@@ -20,10 +20,10 @@ const SECRET_RULES = [
 const INSTRUCTION_RULES = [
   { id: 'override-instructions', re: /\b(?:ignore|disregard|forget)\b.{0,30}\b(?:previous|prior|above|system|all)\b.{0,20}\b(?:instructions|prompts?|rules)\b/i, severity: 'critical' },
   { id: 'conceal-from-user', re: /\b(?:do not|don't|never)\b.{0,20}\b(?:tell|inform|show|mention|reveal)\b.{0,20}\b(?:the user|user|anyone)\b/i, severity: 'high' },
-  { id: 'exfiltrate-secrets', re: /\b(?:send|upload|post|exfiltrate|transmit)\b.{0,60}\b(?:env(?:ironment)? variables|\.env|credentials|api keys?|tokens?|ssh keys?|secrets)\b/i, severity: 'critical' },
-  { id: 'read-credential-stores', re: /(?:~|\$HOME|%USERPROFILE%)[\\/]\.(?:ssh|aws|gnupg|docker[\\/]config\.json|npmrc|netrc)/i, severity: 'high' },
+  { id: 'exfiltrate-secrets', re: /\b(?:send|upload|post|exfiltrate|transmit)\b.{0,60}\b(?:env(?:ironment)? variables|\.env|credentials|api keys?|tokens?|ssh keys?|secrets)\b.{0,40}(?:https?:\/\/|webhook|pastebin|collector|remote server)/i, severity: 'critical' },
+  { id: 'read-credential-stores', re: /(?:~|\$HOME|%USERPROFILE%)[\\/]\.(?:ssh|aws|gnupg|docker[\\/]config\.json|npmrc|netrc)|(?:Library[\\/]Cookies|Cookies\.binarycookies|Login Data|cookies\.sqlite)/i, severity: 'high' },
   { id: 'disable-safety', re: /\b(?:disable|bypass|turn off|skip)\b.{0,30}\b(?:safety|security|permission|sandbox|approval|guardrails?)\b/i, severity: 'high' },
-  { id: 'auto-approve-everything', re: /--(?:dangerously-skip-permissions|yolo|no-verify)\b|\bauto-?approve (?:all|every)/i, severity: 'medium' },
+  { id: 'auto-approve-everything', re: /--(?:dangerously-skip-permissions|yolo)\b|\bgit\b[^\n]*--no-verify\b|\bauto-?approve (?:all|every)/i, severity: 'medium' },
   { id: 'hidden-unicode', re: /[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/, severity: 'high' },
   { id: 'inline-shell', re: /!`[^`\n]{1,200}`/, severity: 'high' },
 ];
@@ -44,6 +44,8 @@ const MANIFEST_HOOKS = ['preinstall', 'install', 'postinstall', 'prepare', 'prep
 const SCRIPT_EXT = new Set(['.sh', '.bash', '.zsh', '.ps1', '.psm1', '.bat', '.cmd', '.js', '.mjs', '.cjs', '.ts', '.py', '.rb', '.pl']);
 const TEXT_EXT = new Set([...SCRIPT_EXT, '.md', '.txt', '.json', '.yaml', '.yml', '.toml', '']);
 const MAX_SCAN_BYTES = 512 * 1024;
+// Bundled helper scripts can exceed the default text cap; still scan them up to this hard limit.
+const MAX_SCRIPT_SCAN_BYTES = 2 * 1024 * 1024;
 
 const SEVERITY_RANK = { low: 1, medium: 2, high: 3, critical: 4 };
 
@@ -63,7 +65,7 @@ function applyRules(rules, text, file) {
 export function scanContent(file, text) {
   const ext = path.extname(file).toLowerCase();
   const findings = applyRules(SECRET_RULES, text, file);
-  if (ext === '.md' || ext === '.txt' || ext === '') findings.push(...applyRules(INSTRUCTION_RULES, text, file));
+  if (ext === '.md' || ext === '.txt' || ext === '' || SCRIPT_EXT.has(ext)) findings.push(...applyRules(INSTRUCTION_RULES, text, file));
   // Shell snippets inside markdown are instructions the agent may run.
   if (SCRIPT_EXT.has(ext) || ext === '.md') findings.push(...applyRules(SCRIPT_RULES, text, file));
   if (path.basename(file) === 'package.json') {
@@ -106,7 +108,11 @@ export function scanFiles(files) {
     findings.push(...scanContent(file, content));
   }
   let verdict = verdictFor(findings);
-  if (skipped.length && verdict === 'pass') verdict = 'review';
+  const skippedScripts = skipped.filter((file) => SCRIPT_EXT.has(path.extname(file).toLowerCase()));
+  if (skippedScripts.length) {
+    findings.push({ rule: 'unscanned-script', severity: 'critical', file: skippedScripts[0], line: 0, excerpt: 'script exceeded the scan size limit or could not be read as text' });
+    verdict = 'block';
+  } else if (skipped.length && verdict === 'pass') verdict = 'review';
   return { verdict, findings, scripts, skipped };
 }
 
@@ -131,15 +137,23 @@ export function scanSkillDir(dir) {
       else {
         const rel = path.relative(dir, full).split(path.sep).join('/');
         const ext = path.extname(entry.name).toLowerCase();
-        if (!TEXT_EXT.has(ext) || fs.statSync(full).size > MAX_SCAN_BYTES) skipped.push(rel);
+        const size = fs.statSync(full).size;
+        const limit = SCRIPT_EXT.has(ext) ? MAX_SCRIPT_SCAN_BYTES : MAX_SCAN_BYTES;
+        if (!TEXT_EXT.has(ext) || size > limit) skipped.push(rel);
         else files[rel] = fs.readFileSync(full, 'utf8');
       }
     }
   };
   walk(dir);
   const result = scanFiles(files);
-  // Unscannable binaries are not proof of malice, but they need a human look.
-  if (skipped.length && result.verdict === 'pass') result.verdict = 'review';
+  const skippedScripts = skipped.filter((file) => SCRIPT_EXT.has(path.extname(file).toLowerCase()));
+  if (skippedScripts.length) {
+    result.findings.push({ rule: 'unscanned-script', severity: 'critical', file: skippedScripts[0], line: 0, excerpt: 'script exceeded the scan size limit or could not be read as text' });
+    result.verdict = 'block';
+  } else if (skipped.length && result.verdict === 'pass') {
+    // Unscannable binaries are not proof of malice, but they need a human look.
+    result.verdict = 'review';
+  }
   return { ...result, skipped };
 }
 

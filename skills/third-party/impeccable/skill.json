@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "source": {
     "type": "local",
-    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\pbakaus_impeccable\\.agents\\skills\\impeccable",
+    "path": ".agents/skills/impeccable",
     "fetchedAt": "2026-12-21T07:42:38.170Z",
     "originalName": "impeccable"
   },

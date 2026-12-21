@@ -4,7 +4,7 @@
   "license": "MIT",
   "source": {
     "type": "local",
-    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\mvanhorn_last30days-skill\\skills\\last30days",
+    "path": "skills/last30days",
     "fetchedAt": "2026-12-21T07:33:24.059Z",
     "originalName": "last30days"
   },

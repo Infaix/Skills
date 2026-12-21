@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "source": {
     "type": "local",
-    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-behavior-trees",
+    "path": "skills/unreal/unreal-behavior-trees",
     "fetchedAt": "2026-12-21T09:39:46.918Z",
     "originalName": "unreal-behavior-trees"
   },

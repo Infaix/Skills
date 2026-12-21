@@ -31,6 +31,19 @@ export function statePaths(root) {
   };
 }
 
+// Resolves a skill-relative path and refuses anything that escapes `baseDir`.
+export function resolveInside(baseDir, relativePath) {
+  if (relativePath == null || relativePath === '') return null;
+  const rel = String(relativePath);
+  if (path.isAbsolute(rel)) return null;
+  if (rel.split(/[\\/]/).includes('..')) return null;
+  const base = path.resolve(baseDir);
+  const resolved = path.resolve(base, rel);
+  const prefix = base.endsWith(path.sep) ? base : `${base}${path.sep}`;
+  if (resolved !== base && !resolved.startsWith(prefix)) return null;
+  return resolved;
+}
+
 export function readJson(file, fallback) {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8'));

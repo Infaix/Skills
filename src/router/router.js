@@ -94,10 +94,11 @@ function projectEngineCaps(task, project, taxonomy, already) {
 }
 
 export class SkillRouter {
-  constructor({ registry, discovery, feedback, taxonomy = loadTaxonomy() }) {
+  constructor({ registry, discovery, feedback, loader, taxonomy = loadTaxonomy() }) {
     this.registry = registry;
     this.discovery = discovery;
     this.feedback = feedback;
+    this.loader = loader;
     this.taxonomy = taxonomy;
   }
 
@@ -529,7 +530,11 @@ export class SkillRouter {
     if (result.uncovered.length || skillSearch) await this.suggest(result, task, external);
 
     result.plan = this.plan(finalSet, evaluations, depOrder);
-    if (load) result.loaded = finalSet.map((m) => this.registry.loadFull(m.id));
+    if (load) {
+      result.loaded = this.loader
+        ? finalSet.map((m) => this.loader.load(m.id))
+        : finalSet.map((m) => this.registry.loadFull(m.id));
+    }
     return finish();
   }
 

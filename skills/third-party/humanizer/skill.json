@@ -4,7 +4,7 @@
   "license": "MIT",
   "source": {
     "type": "local",
-    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\blader_humanizer\\skills\\humanizer",
+    "path": "skills/humanizer",
     "fetchedAt": "2026-12-21T07:42:19.857Z",
     "originalName": "humanizer"
   },

@@ -192,7 +192,6 @@ test('newly imported third-party skills route from plain task wording', async ()
     ['what are people saying about Bun in the last 30 days', 'last30days'],
     ['scrape product prices from this website', 'scrapling-official'],
     ['draw a sequence diagram of the login flow', 'diagram-design'],
-    ['extract design tokens from stripe.com', 'taste'],
     ['decompile this electron app', 'reverse-engineer-anything'],
     ['audit this codebase for bloat', 'ponytail-audit'],
   ];
@@ -201,6 +200,9 @@ test('newly imported third-party skills route from plain task wording', async ()
     const ids = result.selected.map((s) => s.id);
     assert.ok(ids.includes(id), `${task} -> ${result.outcome} ${ids.join(',')}`);
   }
+  const taste = await eco.router.route('use taste to extract design tokens from stripe.com', { external: 'never', cache: false, project: { traits: [] } });
+  assert.equal(taste.selected.some((s) => s.id === 'taste'), false);
+  assert.ok((taste.suggestions.approval || []).some((s) => s.id === 'taste'));
 });
 
 test('trivial tasks with no matching skill metadata still skip routing', async () => {

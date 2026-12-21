@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T09:43:51.583Z",
+  "generatedAt": "2026-12-21T10:52:34.358Z",
   "count": 86,
   "skills": [
     {
@@ -133,7 +133,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-19T09:34:32.000Z",
+      "updatedAt": "2026-12-21T10:28:32.000Z",
       "path": "skills/third-party/accessibility-engineering",
       "references": {},
       "aliases": [
@@ -183,12 +183,12 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "f9509a3af8750330e56729275dc924ad7ae0094c623d874d123a24524db852a1",
+      "fingerprint": "c8be5d318684e69307f97526064d6c79b7302a41d7b3f53ad51d15d1297e4975",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 77,
         "summary": 17,
-        "full": 1962,
+        "full": 1935,
         "references": 0
       }
     },
@@ -1087,7 +1087,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\cathrynlavery_diagram-design\\skills\\diagram-design",
+        "path": "skills/diagram-design",
         "fetchedAt": "2026-12-21T07:48:51.318Z",
         "originalName": "diagram-design"
       },
@@ -1162,7 +1162,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "37601acc40cf43c8c5a692055eaadca0f3cf5967e4034820f398d6fc1c27d463",
+      "fingerprint": "c8b3ea8f09be05f30de78e092914331355ac6eaa7832df66a2fbded9558e89c2",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 269,
@@ -1913,7 +1913,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\Nutlope_hallmark\\skills\\hallmark",
+        "path": "skills/hallmark",
         "fetchedAt": "2026-12-21T07:31:39.360Z",
         "originalName": "hallmark"
       },
@@ -1979,7 +1979,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "3c85ea4502e6bcf0893f8d489634326d9e28191131c43ba78a019d351645ba81",
+      "fingerprint": "625cb51339ff407984252874570c4a746e1d8167e1f75eb131a137d1b17a4926",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 75,
@@ -2016,7 +2016,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\blader_humanizer\\skills\\humanizer",
+        "path": "skills/humanizer",
         "fetchedAt": "2026-12-21T07:42:19.857Z",
         "originalName": "humanizer"
       },
@@ -2092,7 +2092,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "1ac3827edbbb6cc804eff6b02da5edddc2744bd1e5b1ddd08036c2498612b0c6",
+      "fingerprint": "9c53ec124b20c2c94364fa6b64c6ef06c932f4b4f7ca5ac34bdb38e980025c43",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 87,
@@ -2135,7 +2135,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\pbakaus_impeccable\\.agents\\skills\\impeccable",
+        "path": ".agents/skills/impeccable",
         "fetchedAt": "2026-12-21T07:42:38.170Z",
         "originalName": "impeccable"
       },
@@ -2209,7 +2209,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "2e7d72fc6d6aedce6e731113641f60a27fc58e411ec64c179e258a3abd1399dd",
+      "fingerprint": "77c19487c992e00e1de8d140e32f9bac2e9eba714248c405ec1b4a14a447f9df",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 166,
@@ -2523,7 +2523,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\mvanhorn_last30days-skill\\skills\\last30days",
+        "path": "skills/last30days",
         "fetchedAt": "2026-12-21T07:33:24.059Z",
         "originalName": "last30days"
       },
@@ -2584,7 +2584,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "f1d19f6e935b346bfc35ca5255e4c785583228c3c62db8a24bcea198b01faf29",
+      "fingerprint": "6c31f387a2527860a1a1385f04a4198dfcfb411119e9faec4521f04673402180",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 31,
@@ -3244,7 +3244,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-audit",
+        "path": "skills/ponytail-audit",
         "fetchedAt": "2026-12-21T07:31:20.346Z",
         "originalName": "ponytail-audit"
       },
@@ -3314,7 +3314,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "3a585aeb045137a98ee92855fe63aa3566c921288a915685a33d2194733048b3",
+      "fingerprint": "48bac66a200f662610e1db1c6ebea2160a2565f8443ba09e87f121d2b991d1aa",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 100,
@@ -3350,7 +3350,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-debt",
+        "path": "skills/ponytail-debt",
         "fetchedAt": "2026-12-21T07:31:24.150Z",
         "originalName": "ponytail-debt"
       },
@@ -3407,7 +3407,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "8a25e84ca70642a20bee2536ef13ea1aa10056d6303e923c9e3cd85f98c131f6",
+      "fingerprint": "13b6a154d7ce3c2e23cc05735330b832c1d229099e90f05e322765420c2b7170",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 60,
@@ -3442,7 +3442,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-gain",
+        "path": "skills/ponytail-gain",
         "fetchedAt": "2026-12-21T07:31:27.573Z",
         "originalName": "ponytail-gain"
       },
@@ -3494,7 +3494,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "d12dc0b8e37d6073f3d981d6489f79b7c4716e10afdd437e9c850725a590b35a",
+      "fingerprint": "9f50aea756d04bc721429f36d5fadefac246d6be19c3757f72d553a6f5685d75",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 52,
@@ -3527,7 +3527,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-help",
+        "path": "skills/ponytail-help",
         "fetchedAt": "2026-12-21T07:31:32.722Z",
         "originalName": "ponytail-help"
       },
@@ -3572,7 +3572,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "4b71e01409b4fdcec2f40cc14ccf20b9833867caa63ae3bd6cd75695c8060856",
+      "fingerprint": "7bd2a7f7c9739e198c23841fb1d9b1bba8d7a7028d296eff25359c49ac33fb01",
       "qualityScore": 0.67,
       "contextTokens": {
         "level0": 42,
@@ -3610,7 +3610,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-review",
+        "path": "skills/ponytail-review",
         "fetchedAt": "2026-12-21T07:31:34.859Z",
         "originalName": "ponytail-review"
       },
@@ -3675,7 +3675,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "3c24c12b1ffb0c90577b50e5ff4682a39a0e7c423cf6b4431fb4ec4301df7c8c",
+      "fingerprint": "37769a69760d844db42d4440a199c2f462f932d5912c39301fc5e7aaca7f377a",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 103,
@@ -3712,7 +3712,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-task-to-pr",
+        "path": "skills/ponytail-task-to-pr",
         "fetchedAt": "2026-12-21T07:31:37.085Z",
         "originalName": "ponytail-task-to-pr"
       },
@@ -3773,7 +3773,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "bff2d0cf9ab115ad8cf027dd443510a4a6be05909f93ddfd27646ca3f300127e",
+      "fingerprint": "093707df184bdf2f1ba27765e8d9fdaf02e438ab1a9be284f52814367caffab0",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 139,
@@ -4327,7 +4327,7 @@
       "license": "MIT",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\morluto_rea\\.agents\\skills\\reverse-engineer-anything",
+        "path": ".agents/skills/reverse-engineer-anything",
         "fetchedAt": "2026-12-21T07:43:09.386Z",
         "originalName": "reverse-engineer-anything"
       },
@@ -4398,7 +4398,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "c546965d34797b24ae1738ef96a018a34b2074ba03d8c85ddb61ae8907d4616d",
+      "fingerprint": "fc487efba53d4fc1322cc002b0f403227468a3b6e6f63dd49bde3956b4ad284e",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 134,
@@ -4810,7 +4810,7 @@
       "license": "BSD-3-Clause",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\D4Vinci_Scrapling\\agent-skill\\Scrapling-Skill",
+        "path": "agent-skill/Scrapling-Skill",
         "fetchedAt": "2026-12-21T07:44:48.100Z",
         "originalName": "scrapling-official"
       },
@@ -4881,7 +4881,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "b53fd8cc3e9b080a04b740232e657d2298f1f9b7ea4abaf35944850b058d5d4b",
+      "fingerprint": "215028d47f863d5059b86e0fc90ef1f3894132a9ad17b9f8dc9633b249280c5d",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 99,
@@ -5368,16 +5368,16 @@
       "license": null,
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\senlindesign_taste-skill",
+        "path": ".",
         "fetchedAt": "2026-12-21T07:44:12.894Z",
         "originalName": "taste"
       },
-      "collection": "third-party",
-      "trust": "approved",
+      "collection": "quarantine",
+      "trust": "untrusted",
       "installed": true,
       "generated": false,
       "updatedAt": "2026-12-21T08:36:18.000Z",
-      "path": "skills/third-party/taste",
+      "path": "skills/quarantine/taste",
       "references": {},
       "aliases": [
         "taste"
@@ -5441,7 +5441,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "518ea516340167aa7d06b81a9fcff233f866c741dd0b0770c1cc29835e7baee8",
+      "fingerprint": "e43471384a94fdbf9ffe4c290081c85c3072b6f5653a08b8f59e6b0df995033d",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 253,
@@ -6002,7 +6002,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-animation",
+        "path": "skills/unity/unity-animation",
         "fetchedAt": "2026-12-21T09:37:28.783Z",
         "originalName": "unity-animation"
       },
@@ -6010,7 +6010,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:37:50.000Z",
+      "updatedAt": "2026-12-21T09:47:38.000Z",
       "path": "skills/third-party/unity-animation",
       "references": {},
       "aliases": [
@@ -6070,7 +6070,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "b3df5fc387b84cf68b758a742d2694bb36162d64104fa85d2a77808e221685a4",
+      "fingerprint": "4cf3ac8805472fc98d1f10f04e34b793d00da14e964c0b9d29814bac28bae770",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 108,
@@ -6108,7 +6108,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-build-pipeline",
+        "path": "skills/unity/unity-build-pipeline",
         "fetchedAt": "2026-12-21T09:38:36.013Z",
         "originalName": "unity-build-pipeline"
       },
@@ -6116,7 +6116,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:38:38.000Z",
+      "updatedAt": "2026-12-21T09:47:38.000Z",
       "path": "skills/third-party/unity-build-pipeline",
       "references": {},
       "aliases": [
@@ -6173,7 +6173,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "329b5625b1eab1e5690bd12c5454b58188925f3b6426a08faac7907e53b2d850",
+      "fingerprint": "acb9b369cdf39f07ad94c6a64f968af4db7cfae34ddd19fba3297ce5dc9d1afb",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 105,
@@ -6210,7 +6210,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-build-size",
+        "path": "skills/unity/unity-build-size",
         "fetchedAt": "2026-12-21T09:38:46.095Z",
         "originalName": "unity-build-size"
       },
@@ -6218,7 +6218,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:38:50.000Z",
+      "updatedAt": "2026-12-21T09:47:40.000Z",
       "path": "skills/third-party/unity-build-size",
       "references": {},
       "aliases": [
@@ -6278,7 +6278,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "184de25556334574b4e162f68449ff1ed7ceb50837eac7300d4b94bb49db3335",
+      "fingerprint": "d47c461f16393a0daeb780f0c03b68205b9ab2c2c7c57f415c81e68a54146919",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 115,
@@ -6315,7 +6315,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-csharp-scripting",
+        "path": "skills/unity/unity-csharp-scripting",
         "fetchedAt": "2026-12-21T09:38:57.385Z",
         "originalName": "unity-csharp-scripting"
       },
@@ -6323,7 +6323,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:39:00.000Z",
+      "updatedAt": "2026-12-21T09:47:42.000Z",
       "path": "skills/third-party/unity-csharp-scripting",
       "references": {},
       "aliases": [
@@ -6382,7 +6382,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "0719f240c6ad7377dffa704c01935150df7cae97771e4eea5ab03ac4645fd16d",
+      "fingerprint": "c5563976f46efedaac42da6d7fe98da3c3d0e9e933c3295e9b8df355488f4a8a",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 103,
@@ -6503,7 +6503,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-input-system",
+        "path": "skills/unity/unity-input-system",
         "fetchedAt": "2026-12-21T09:39:06.657Z",
         "originalName": "unity-input-system"
       },
@@ -6511,7 +6511,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:39:08.000Z",
+      "updatedAt": "2026-12-21T09:47:44.000Z",
       "path": "skills/third-party/unity-input-system",
       "references": {},
       "aliases": [
@@ -6566,7 +6566,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "6933bbfcc98ca0b1b8afa547092aa4d089320231787f6bbc8a9aff78e2e93469",
+      "fingerprint": "6bb95d0e9c23162a811204eb79b1ce9931ab7f7751a01f8fbd5d398747a6b441",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 111,
@@ -6603,7 +6603,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-navmesh",
+        "path": "skills/unity/unity-navmesh",
         "fetchedAt": "2026-12-21T09:39:14.787Z",
         "originalName": "unity-navmesh"
       },
@@ -6611,7 +6611,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:39:16.000Z",
+      "updatedAt": "2026-12-21T09:47:44.000Z",
       "path": "skills/third-party/unity-navmesh",
       "references": {},
       "aliases": [
@@ -6667,7 +6667,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "5ebd48a7e9dbcc9f7fa92fc8a882459fffdfd02cbd3498190ba9d2a3f7c44895",
+      "fingerprint": "0eb66d182c40746843f4b3f086585b663d29d0f8ffdf7148607cf179850fee05",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 111,
@@ -6704,7 +6704,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-physics",
+        "path": "skills/unity/unity-physics",
         "fetchedAt": "2026-12-21T09:39:24.412Z",
         "originalName": "unity-physics"
       },
@@ -6712,7 +6712,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:39:26.000Z",
+      "updatedAt": "2026-12-21T09:47:44.000Z",
       "path": "skills/third-party/unity-physics",
       "references": {},
       "aliases": [
@@ -6773,7 +6773,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "f1defb3d99dd448925558f0d525085402e48a36468e9c2a7f0e00c778955f00b",
+      "fingerprint": "f419222e3111f640720c15c72a262c7b08d17d8cbc9343e667a1057cb482c481",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 118,
@@ -6810,7 +6810,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-scriptableobjects",
+        "path": "skills/unity/unity-scriptableobjects",
         "fetchedAt": "2026-12-21T09:39:38.653Z",
         "originalName": "unity-scriptableobjects"
       },
@@ -6818,7 +6818,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:39:40.000Z",
+      "updatedAt": "2026-12-21T09:47:44.000Z",
       "path": "skills/third-party/unity-scriptableobjects",
       "references": {},
       "aliases": [
@@ -6872,7 +6872,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "1b2fa2411d1c98e0f51c4e73f6789e6b4f24139a56ac747f4f28e81835e679da",
+      "fingerprint": "de152d8e4a400bb4bd6d094e9abb3399abf798ec90cf251350689f7108b9bbc2",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 106,
@@ -6909,7 +6909,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-tilemap-2d",
+        "path": "skills/unity/unity-tilemap-2d",
         "fetchedAt": "2026-12-21T09:39:43.707Z",
         "originalName": "unity-tilemap-2d"
       },
@@ -6917,7 +6917,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:39:44.000Z",
+      "updatedAt": "2026-12-21T09:47:46.000Z",
       "path": "skills/third-party/unity-tilemap-2d",
       "references": {},
       "aliases": [
@@ -6973,7 +6973,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "d34659876f6b5e68b16945187748240625a6f57bd6e6ea56a7f6ade2b1cea4dc",
+      "fingerprint": "5e5abcd040887412ce85a415a128ecb1cf6daa22701b31c1b0b944eb62d99e18",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 97,
@@ -7010,7 +7010,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-behavior-trees",
+        "path": "skills/unreal/unreal-behavior-trees",
         "fetchedAt": "2026-12-21T09:39:46.918Z",
         "originalName": "unreal-behavior-trees"
       },
@@ -7018,7 +7018,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:39:48.000Z",
+      "updatedAt": "2026-12-21T09:47:46.000Z",
       "path": "skills/third-party/unreal-behavior-trees",
       "references": {},
       "aliases": [
@@ -7075,7 +7075,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "3db411a0aa0b10a2fad89a168f32896ce8b584bff0184f37c6c469a39b092ac3",
+      "fingerprint": "2cb96b8f2ff925f91f0ec3381551d4d18a6c62ed9166f8561ab0590c85530dcf",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 108,
@@ -7112,7 +7112,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-blueprints",
+        "path": "skills/unreal/unreal-blueprints",
         "fetchedAt": "2026-12-21T09:39:51.556Z",
         "originalName": "unreal-blueprints"
       },
@@ -7120,7 +7120,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:39:52.000Z",
+      "updatedAt": "2026-12-21T09:47:46.000Z",
       "path": "skills/third-party/unreal-blueprints",
       "references": {},
       "aliases": [
@@ -7175,7 +7175,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "fb342cf82a79b2a8571cd27a8fbe65769150d1a21fbf8426ec9875ae0ef3fa0b",
+      "fingerprint": "d50a6cfe5f8451a373c427654e0de0155bf616bfe5b3505b5681eaeb101f1dd5",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 107,
@@ -7212,7 +7212,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-cpp-gameplay",
+        "path": "skills/unreal/unreal-cpp-gameplay",
         "fetchedAt": "2026-12-21T09:39:56.233Z",
         "originalName": "unreal-cpp-gameplay"
       },
@@ -7220,7 +7220,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:39:58.000Z",
+      "updatedAt": "2026-12-21T09:47:46.000Z",
       "path": "skills/third-party/unreal-cpp-gameplay",
       "references": {},
       "aliases": [
@@ -7282,7 +7282,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "65d1c8350dcd07984e096cc8b1a2a2c796c046d819de411cae25a4e47b423d41",
+      "fingerprint": "9094a4dbfb44b4f0dac18e163810fef9886e26e39b81c70614edcf5321f7e6a1",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 111,
@@ -7406,7 +7406,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-enhanced-input",
+        "path": "skills/unreal/unreal-enhanced-input",
         "fetchedAt": "2026-12-21T09:40:02.303Z",
         "originalName": "unreal-enhanced-input"
       },
@@ -7414,7 +7414,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:40:04.000Z",
+      "updatedAt": "2026-12-21T09:47:48.000Z",
       "path": "skills/third-party/unreal-enhanced-input",
       "references": {},
       "aliases": [
@@ -7467,7 +7467,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "14b22d19776cd6da3d06967d3121727cf122fad7160a1c4edb5cc24d2956bf4f",
+      "fingerprint": "8ae67e82c2b357b43d125063f2ef6d4749477b2caa7caad9dd6582c8395751b0",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 108,
@@ -7504,7 +7504,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-niagara",
+        "path": "skills/unreal/unreal-niagara",
         "fetchedAt": "2026-12-21T09:40:07.197Z",
         "originalName": "unreal-niagara"
       },
@@ -7512,7 +7512,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:40:08.000Z",
+      "updatedAt": "2026-12-21T09:47:48.000Z",
       "path": "skills/third-party/unreal-niagara",
       "references": {},
       "aliases": [
@@ -7568,7 +7568,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "0dba23f380a1f8f4d55fecdc5fa62492521538089f4994aeb7828ba8de8eb61c",
+      "fingerprint": "08401adac8366055b6bc16e10ec4671b0480168ede0866060e46d758cb9fd4dd",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 104,
@@ -7605,7 +7605,7 @@
       "license": "Apache-2.0",
       "source": {
         "type": "local",
-        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-packaging",
+        "path": "skills/unreal/unreal-packaging",
         "fetchedAt": "2026-12-21T09:40:10.826Z",
         "originalName": "unreal-packaging"
       },
@@ -7613,7 +7613,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T09:40:12.000Z",
+      "updatedAt": "2026-12-21T09:47:50.000Z",
       "path": "skills/third-party/unreal-packaging",
       "references": {},
       "aliases": [
@@ -7672,7 +7672,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "76bbbe15a5082832a700963b540cc867d97cd5c7d8d09b68e5ea10991e4221fa",
+      "fingerprint": "e728dfe12eba0c0d9f3f28450c4120a98e0dc3e0c6341b1fbf4b329174dac457",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 103,

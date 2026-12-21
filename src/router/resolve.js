@@ -30,6 +30,7 @@ function evaluateCandidate(eco, candidate, task, requiredCaps) {
     ? evaluateSkill(candidate, {
         requiredCaps,
         installedIds: new Set(eco.registry.all().map((s) => s.id)),
+        security,
         feedback: eco.feedback?.forSkill(candidate.id),
       })
     : null;
@@ -38,7 +39,7 @@ function evaluateCandidate(eco, candidate, task, requiredCaps) {
     tier: candidate.tier || (candidate.installed ? 'installed' : 'external'),
     trust: candidate.trust || 'untrusted',
     license: licence,
-    security: { verdict: security.verdict, findings: (security.findings || []).slice(0, 5) },
+    security: { verdict: security.verdict, findings: [...(security.findings || [])].sort((a, b) => ({ critical: 4, high: 3, medium: 2, low: 1 }[b.severity] || 0) - ({ critical: 4, high: 3, medium: 2, low: 1 }[a.severity] || 0)).slice(0, 5) },
     score: evaluation?.score ?? candidate.coverage ?? 0,
     covers: evaluation?.covers || candidate.capabilities || [],
     action: candidateAction(candidate),

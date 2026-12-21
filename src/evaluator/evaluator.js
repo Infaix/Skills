@@ -55,8 +55,14 @@ function overheadScore(tokens) {
  * `files`/`content` are only supplied once a candidate is shortlisted; before
  * that, quality is estimated from metadata and flagged as unassessed.
  */
+const FINDING_RANK = { critical: 4, high: 3, medium: 2, low: 1 };
+
+function rankedFindings(findings = [], limit = 10) {
+  return [...findings].sort((a, b) => (FINDING_RANK[b.severity] || 0) - (FINDING_RANK[a.severity] || 0)).slice(0, limit);
+}
+
 export function evaluateSkill(skill, ctx = {}) {
-  const { requiredCaps = [], project = { traits: [] }, platform = 'opencode', installedIds = new Set(), hit, files, content, feedback } = ctx;
+  const { requiredCaps = [], project = { traits: [] }, platform = 'opencode', installedIds = new Set(), hit, files, content, feedback, security: scanned } = ctx;
   const flags = [];
   const b = {};
   const caps = skill.capabilities || [];
@@ -105,8 +111,8 @@ export function evaluateSkill(skill, ctx = {}) {
   b.licence = licence.status === 'allowed' ? 1 : licence.status === 'unknown' ? 0.4 : 0.2;
   if (!licence.compatible) flags.push(`licence-${licence.status}`);
 
-  let security = { verdict: skill.trust === 'trusted' ? 'pass' : 'unscanned', findings: [] };
-  if (files) security = scanFiles(files);
+  let security = scanned || { verdict: skill.trust === 'trusted' ? 'pass' : 'unscanned', findings: [] };
+  if (!scanned && files) security = scanFiles(files);
   b.security = { pass: 1, unscanned: skill.installed ? 0.8 : 0.5, review: 0.5, block: 0 }[security.verdict];
   if (security.verdict === 'block') flags.push('security-block');
   if (security.verdict === 'review') flags.push('security-review-needed');
@@ -137,7 +143,7 @@ export function evaluateSkill(skill, ctx = {}) {
     qualityAssessed,
     flags,
     licence,
-    security: { verdict: security.verdict, findings: security.findings.slice(0, 10) },
+    security: { verdict: security.verdict, findings: rankedFindings(security.findings) },
     feedbackAdjustment,
     popularity: skill.installs ?? skill.stars ?? null,
   };

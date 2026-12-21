@@ -4,7 +4,7 @@
   "license": "BSD-3-Clause",
   "source": {
     "type": "local",
-    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\D4Vinci_Scrapling\\agent-skill\\Scrapling-Skill",
+    "path": "agent-skill/Scrapling-Skill",
     "fetchedAt": "2026-12-21T07:44:48.100Z",
     "originalName": "scrapling-official"
   },

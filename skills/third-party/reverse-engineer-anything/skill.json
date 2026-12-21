@@ -4,7 +4,7 @@
   "license": "MIT",
   "source": {
     "type": "local",
-    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\morluto_rea\\.agents\\skills\\reverse-engineer-anything",
+    "path": ".agents/skills/reverse-engineer-anything",
     "fetchedAt": "2026-12-21T07:43:09.386Z",
     "originalName": "reverse-engineer-anything"
   },

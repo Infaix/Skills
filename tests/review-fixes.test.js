@@ -195,7 +195,7 @@ test('fetchSkillFiles returns binaries as Buffers and reports what the limits le
   };
   const eco = ecosystem(root, {
     routes: {
-      'git/trees/main': tree,
+      [`git/trees/${'e'.repeat(40)}`]: tree,
       'commits/main': { sha: 'e'.repeat(40) },
       'skills/s/SKILL.md': skillMd('s'),
       'skills/s/img/a.png': PNG,

@@ -12,7 +12,7 @@ export function writeSkill(root, collection, id, { description, body = '', meta 
     path.join(dir, 'SKILL.md'),
     `---\nname: ${id}\ndescription: ${desc}\n---\n\n# ${id}\n\n## When to use\n\n- fixture\n\n## Procedure\n\n1. Do the thing.\n2. Verify the thing.\n${body}\n`,
   );
-  fs.writeFileSync(path.join(dir, 'skill.json'), JSON.stringify({ id, version: '1.0.0', platforms: ['opencode', 'generic'], ...meta }, null, 2));
+  fs.writeFileSync(path.join(dir, 'skill.json'), JSON.stringify({ id, version: '1.0.0', license: 'MIT', platforms: ['opencode', 'generic'], ...meta }, null, 2));
   for (const [rel, content] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
     fs.writeFileSync(path.join(dir, rel), content);

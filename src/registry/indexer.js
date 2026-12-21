@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseFrontmatter } from '../core/frontmatter.js';
 import { COLLECTIONS, validateSkillMeta } from '../core/schema.js';
-import { readHead, readJson } from '../core/paths.js';
+import { readHead, readJson, resolveInside } from '../core/paths.js';
 import { tokensFromBytes, estimateTokens } from '../core/tokens.js';
 import { inferCapabilities, inferCategory } from '../router/capabilities.js';
 import { fingerprintFiles, metadataQuality, routingFields } from './metadata.js';
@@ -30,11 +30,11 @@ export function readSkillMeta(dir, { collection, root } = {}) {
 
   const references = {};
   for (const [name, ref] of Object.entries(sidecar.references || {})) {
-    const file = path.join(dir, ref.file);
+    const file = resolveInside(dir, ref.file);
     references[name] = {
       file: ref.file,
       when: ref.when || '',
-      tokens: fs.existsSync(file) ? tokensFromBytes(fs.statSync(file).size) : 0,
+      tokens: file && fs.existsSync(file) ? tokensFromBytes(fs.statSync(file).size) : 0,
     };
   }
 
@@ -51,7 +51,7 @@ export function readSkillMeta(dir, { collection, root } = {}) {
     activation: sidecar.activation,
     summary: sidecar.summary,
     version: sidecar.version || fm.metadata?.version || fm.version || '0.0.0',
-    license: sidecar.license || fm.license || null,
+    license: sidecar.license || fm.license || (collection === 'official' ? 'MIT' : null),
     source: sidecar.source || { type: 'local' },
     collection,
     trust: collection ? COLLECTIONS[collection] : 'local-unverified',
@@ -126,6 +126,11 @@ export function buildIndex(root, { previous } = {}) {
         : meta;
       if (record !== meta) reused++;
       const { errors, warnings } = validateSkillMeta(record);
+      if (record.collection && record.collection !== 'official' && record.collection !== 'quarantine') {
+        const dir = path.join(root, record.path);
+        const names = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+        if (!names.some((n) => /^(LICENSE|LICENCE)(\.|$)/i.test(n))) warnings.push('LICENSE file missing');
+      }
       if (errors.length || warnings.length) problems.push({ id: record.id, errors, warnings });
       skills.push(record);
     }

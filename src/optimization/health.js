@@ -68,6 +68,7 @@ export class SkillHealth {
           o.id !== s.id &&
           s.capabilities?.length &&
           jaccard(s.capabilities, o.capabilities || []) >= cfg.redundantOverlap &&
+          jaccard(s.useWhen || [], o.useWhen || []) >= cfg.redundantOverlap &&
           preferred(o, stats[o.id], s, st),
       );
       if (redundantWith) {

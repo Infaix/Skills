@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { createEcosystem } from '../../index.js';
 import { parseFrontmatter } from '../../core/frontmatter.js';
 import { evaluateSkill, renderReport } from '../../evaluator/evaluator.js';
+import { scanFiles, scanSkillDir } from '../../security/scanner.js';
 import { extractCapabilities } from '../../router/capabilities.js';
 import { detectProject } from '../../core/project.js';
 
@@ -113,7 +114,8 @@ async function buildTools(root) {
         if (!meta) return `Unknown skill "${args.target}". Use the CLI \`inspect\` command for arbitrary GitHub paths.`;
         let files;
         if (!meta.installed && meta.source?.type === 'github') files = (await eco.discovery.github.fetchSkillFiles(meta.source.repo, meta.source.ref, meta.source.path)).files;
-        const ev = evaluateSkill(meta, { requiredCaps: extractCapabilities(args.task).map((c) => c.id), project: detectProject(ctx.directory), files, installedIds: new Set(eco.registry.all().map((s) => s.id)) });
+        const security = meta.installed && meta.path ? scanSkillDir(path.join(eco.root, meta.path)) : files ? scanFiles(files) : undefined;
+        const ev = evaluateSkill(meta, { requiredCaps: extractCapabilities(args.task).map((c) => c.id), project: detectProject(ctx.directory), files, security, installedIds: new Set(eco.registry.all().map((s) => s.id)) });
         return renderReport(ev, meta);
       },
     }),

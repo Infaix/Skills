@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { createEcosystem } from './index.js';
 import { renderLevel0 } from './registry/registry.js';
 import { evaluateSkill, renderReport } from './evaluator/evaluator.js';
-import { scanSkillDir } from './security/scanner.js';
+import { scanFiles, scanSkillDir } from './security/scanner.js';
 import { readSecurityEvents } from './security/events.js';
 import { classifyTree } from './discovery/sources/github.js';
 import { refreshCatalog } from './discovery/catalog.js';
@@ -235,15 +235,16 @@ async function main() {
       const c = await resolveCandidate(eco, target);
       const task = args.task || c.meta.description;
       const requiredCaps = extractCapabilities(task).map((x) => x.id);
+      const security = c.dir ? scanSkillDir(c.dir) : c.files ? scanFiles(c.files) : undefined;
       const ev = evaluateSkill(c.meta, {
         requiredCaps,
         project: detectProject(projectDir),
         installedIds: new Set(registry.all().map((s) => s.id)),
         content: c.content,
         files: c.files,
+        security,
         feedback: feedback.forSkill(c.meta.id),
       });
-      if (c.dir && !c.files) ev.security = (({ verdict, findings }) => ({ verdict, findings: findings.slice(0, 10) }))(scanSkillDir(c.dir));
       const extra = c.files ? { files: Object.keys(c.files), scripts: Object.keys(c.files).filter((f) => /\.(sh|ps1|py|js|mjs|cjs|ts|bat|cmd)$/.test(f)) } : {};
       return out({ ...ev, ...extra }, json, (d) => `${renderReport(d, c.meta)}${extra.files ? `\nFiles: ${extra.files.join(', ')}\nScripts (not executed): ${extra.scripts.join(', ') || 'none'}` : ''}`);
     }

@@ -53,7 +53,7 @@ export class HttpClient {
     const h = { 'User-Agent': 'infaix-skills', ...headers };
     if (range) h.Range = `bytes=0-${range - 1}`;
     if (this.token && isGitHubApi(url)) h.Authorization = `Bearer ${this.token}`;
-    const res = await this.fetch(url, { headers: h });
+    const res = await this.fetch(url, { headers: h, redirect: h.Authorization ? 'error' : 'follow' });
     httpStats.requests++;
     if (!res.ok && res.status !== 206) throw new Error(`GET ${url} -> ${res.status}`);
     if (binary) {

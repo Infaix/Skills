@@ -4,6 +4,7 @@ import { parseFrontmatter } from '../core/frontmatter.js';
 import { readJson, statePaths } from '../core/paths.js';
 import { projectPins } from '../profiles/profiles.js';
 import { logSecurityEvent } from '../security/events.js';
+import { scanSkillDir } from '../security/scanner.js';
 
 /**
  * Skill loading, kept separate from routing. Routing decides; loading is an
@@ -35,6 +36,11 @@ export class SkillLoader {
     if (revoked) {
       logSecurityEvent(this.registry.root, { type: 'load-refused', id, reason: 'revoked' });
       throw new Error(`Skill "${id}" is revoked; it cannot be loaded.`);
+    }
+    const scan = scanSkillDir(path.join(this.registry.root, meta.path));
+    if (scan.verdict === 'block') {
+      logSecurityEvent(this.registry.root, { type: 'load-refused', id, reason: 'scan-block' });
+      throw new Error(`Skill "${id}" failed the security scan and cannot be loaded.`);
     }
     const pin = projectPins(this.projectDir)[id];
     if (pin?.version && pin.version !== meta.version) {

@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "source": {
     "type": "local",
-    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-csharp-scripting",
+    "path": "skills/unity/unity-csharp-scripting",
     "fetchedAt": "2026-12-21T09:38:57.385Z",
     "originalName": "unity-csharp-scripting"
   },

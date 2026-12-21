@@ -100,8 +100,9 @@ export function createUiServer(eco, { host = '127.0.0.1', port = 4173 } = {}) {
       if (req.method === 'POST' && url.pathname === '/api/approve') {
         const body = await readBody(req);
         if (!body.id || !body.by) return send(res, 400, { error: 'approve needs id and by' });
-        if (body.to !== undefined && !UI_APPROVE_TARGETS.has(body.to)) return send(res, 400, { error: `approve "to" must be one of ${[...UI_APPROVE_TARGETS].join(', ')}` });
-        return send(res, 200, eco.manager.approve(body.id, { by: body.by, to: body.to, acceptLicence: Boolean(body.acceptLicence) }));
+        const to = body.to === undefined ? 'third-party' : body.to;
+        if (!UI_APPROVE_TARGETS.has(to)) return send(res, 400, { error: `approve "to" must be one of ${[...UI_APPROVE_TARGETS].join(', ')}` });
+        return send(res, 200, eco.manager.approve(body.id, { by: body.by, to, acceptLicence: Boolean(body.acceptLicence) }));
       }
       if (req.method === 'POST' && url.pathname === '/api/revoke') {
         const body = await readBody(req);

@@ -38,7 +38,10 @@ function assertPartialAllowed({ omitted = [], truncated = false }, allowPartial)
 export function parseSpec(spec, catalog = []) {
   if (fs.existsSync(spec) && fs.statSync(spec).isDirectory()) return { type: 'local', path: path.resolve(spec) };
   const gh = spec.match(/^github:([\w.-]+\/[\w.-]+)\/(.+?)(?:@([\w./-]+))?$/);
-  if (gh) return { type: 'github', repo: gh[1], path: gh[2], ref: gh[3] };
+  if (gh) {
+    if (gh[3] && (gh[3].includes('..') || gh[3].startsWith('/') || gh[3].includes('\\'))) throw new Error(`Invalid git ref "${gh[3]}"`);
+    return { type: 'github', repo: gh[1], path: gh[2], ref: gh[3] };
+  }
   const entry = catalog.find((c) => c.id === spec);
   if (entry?.source?.type === 'github') return { type: 'github', repo: entry.source.repo, path: entry.source.path, ref: entry.source.ref, catalogEntry: entry };
   throw new Error(`Cannot resolve skill spec "${spec}". Use github:owner/repo/path[@ref], a catalogue id, or a local directory.`);
@@ -169,7 +172,7 @@ export class SkillManager {
     const licenceId = fm.license || upstreamMeta.license || source.repoLicense || null;
     const licence = checkLicence(licenceId);
     const target = scan.verdict === 'block' ? 'quarantine' : collection;
-    if (target !== 'quarantine' && collection !== 'experimental' && (scan.verdict !== 'pass' || !licence.compatible)) {
+    if (target !== 'quarantine' && (scan.verdict !== 'pass' || !licence.compatible)) {
       throw new Error(`Direct install into "${collection}" requires a passing scan and compatible licence (scan: ${scan.verdict}, licence: ${licence.status}). Install to quarantine and approve after review.`);
     }
 

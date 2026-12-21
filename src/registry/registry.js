@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseFrontmatter } from '../core/frontmatter.js';
-import { resolveRoot, readJson, writeJson } from '../core/paths.js';
+import { resolveRoot, readJson, writeJson, resolveInside } from '../core/paths.js';
 import { toLevel0, toLevel1, DEFAULT_ALLOWED_TRUST } from '../core/schema.js';
 import { TokenLedger, estimateTokens } from '../core/tokens.js';
 import { buildIndex } from './indexer.js';
@@ -105,7 +105,9 @@ export class Registry {
     if (!ref) return { name, error: `Skill "${id}" has no reference "${name}"` };
     const seen = this.loaded.get(id) || new Set();
     if (seen.has(name)) return { name, alreadyLoaded: true };
-    const content = fs.readFileSync(path.join(this.root, meta.path, ref.file), 'utf8');
+    const file = resolveInside(path.join(this.root, meta.path), ref.file);
+    if (!file) return { name, error: `Reference "${name}" of skill "${id}" is outside the skill directory` };
+    const content = fs.readFileSync(file, 'utf8');
     seen.add(name);
     this.loaded.set(id, seen);
     this.ledger.record('L2-ref', `${id}/${name}`, estimateTokens(content));
