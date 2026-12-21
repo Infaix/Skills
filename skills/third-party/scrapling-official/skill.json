@@ -1,0 +1,64 @@
+{
+  "id": "scrapling-official",
+  "version": "0.5.4",
+  "license": "BSD-3-Clause",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\D4Vinci_Scrapling\\agent-skill\\Scrapling-Skill",
+    "fetchedAt": "2026-12-21T07:44:48.100Z",
+    "originalName": "scrapling-official"
+  },
+  "upstream": {
+    "repo": "D4Vinci/Scrapling",
+    "path": "agent-skill/Scrapling-Skill",
+    "commit": "dc33a21e0a5cb56ec7dfeff11b819b73ad4d6bb8",
+    "url": "https://github.com/D4Vinci/Scrapling/tree/dc33a21e0a5cb56ec7dfeff11b819b73ad4d6bb8/agent-skill/Scrapling-Skill",
+    "license": "BSD-3-Clause",
+    "via": "local-clone"
+  },
+  "category": "research",
+  "tags": [
+    "scraping",
+    "crawling",
+    "web-data",
+    "python"
+  ],
+  "capabilities": [
+    "documentation-research"
+  ],
+  "aliases": [
+    "scrapling"
+  ],
+  "keywords": [
+    "scrape",
+    "crawl",
+    "spider",
+    "anti-bot",
+    "extract data from website"
+  ],
+  "useWhen": [
+    "scrape",
+    "scraping",
+    "crawl the site",
+    "crawl this site",
+    "web crawler",
+    "write a spider",
+    "extract data from the website",
+    "extract data from this website",
+    "anti-bot",
+    "cloudflare protection",
+    "web_fetch fails"
+  ],
+  "notWhen": [
+    "design analysis of a website (prefer taste)"
+  ],
+  "summary": "Scrapes and crawls websites with Scrapling: HTTP, stealth and JS-rendering browsers, spiders and adaptive parsing.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}

@@ -1,0 +1,70 @@
+{
+  "id": "impeccable",
+  "version": "4.13.16",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\pbakaus_impeccable\\.agents\\skills\\impeccable",
+    "fetchedAt": "2026-12-21T07:42:38.170Z",
+    "originalName": "impeccable"
+  },
+  "upstream": {
+    "repo": "pbakaus/impeccable",
+    "path": ".agents/skills/impeccable",
+    "commit": "ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f",
+    "url": "https://github.com/pbakaus/impeccable/tree/ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f/.agents/skills/impeccable",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  },
+  "category": "ui",
+  "tags": [
+    "frontend",
+    "design",
+    "polish",
+    "critique",
+    "design-system"
+  ],
+  "capabilities": [
+    "frontend-development",
+    "design-system",
+    "ux-analysis",
+    "accessibility"
+  ],
+  "aliases": [
+    "impeccable"
+  ],
+  "keywords": [
+    "polish the ui",
+    "critique the design",
+    "redesign",
+    "design.md",
+    "ui audit"
+  ],
+  "useWhen": [
+    "polish the ui",
+    "polish this ui",
+    "critique the design",
+    "critique this design",
+    "redesign the",
+    "audit the ui",
+    "improve the frontend",
+    "make the ui better",
+    "harden the ui",
+    "design.md"
+  ],
+  "notWhen": [
+    "backend-only work",
+    "brand new marketing site from scratch (prefer hallmark)"
+  ],
+  "conflicts": [
+    "hallmark"
+  ],
+  "summary": "Designs, redesigns, critiques, audits, polishes and animates frontend interfaces and design systems, web and native.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ]
+}

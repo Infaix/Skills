@@ -245,7 +245,12 @@ export class SkillRouter {
       return result;
     };
 
-    if (!userSelected.length && isTrivialTask(task, this.taxonomy)) {
+    // A trivial-looking task still routes when it names an approved skill or hits its useWhen triggers.
+    const triggersSkill = () =>
+      this.registry
+        .all()
+        .some((s) => allowed.has(s.trust) && metadataGated(s) && !disabledSet.has(s.id) && !revoked.has(s.id) && matchesRoutingMetadata(s, task));
+    if (!userSelected.length && isTrivialTask(task, this.taxonomy) && !triggersSkill()) {
       result.reason = 'Trivial task; base agent capabilities are sufficient.';
       result.outcome = 'NO_ROUTE';
       return finish();

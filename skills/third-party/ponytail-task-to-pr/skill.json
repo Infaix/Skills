@@ -1,0 +1,55 @@
+{
+  "id": "ponytail-task-to-pr",
+  "version": "0.0.0",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-task-to-pr",
+    "fetchedAt": "2026-12-21T07:31:37.085Z",
+    "originalName": "ponytail-task-to-pr"
+  },
+  "upstream": {
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail-task-to-pr",
+    "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "url": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-task-to-pr",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "development",
+  "tags": [
+    "ponytail",
+    "pull-request",
+    "workflow"
+  ],
+  "capabilities": [
+    "feature-implementation",
+    "iterative-implementation"
+  ],
+  "aliases": [
+    "ponytail task to pr"
+  ],
+  "keywords": [
+    "task to pr",
+    "turn this task into a pr"
+  ],
+  "useWhen": [
+    "task to pr",
+    "ponytail task to pr",
+    "turn this task into a pr",
+    "take this ticket to a pr",
+    "from issue to pull request"
+  ],
+  "notWhen": [
+    "review an existing pull request"
+  ],
+  "summary": "Takes a task through the smallest implementation to an opened pull request, ponytail style.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}

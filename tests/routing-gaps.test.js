@@ -183,3 +183,29 @@ test('named quarantined skills stay unroutable even when they match the task', a
   assert.equal(result.selected.some((s) => s.id === 'ponytail'), false);
   assert.ok((result.suggestions.approval || []).some((s) => s.id === 'ponytail'));
 });
+
+test('newly imported third-party skills route from plain task wording', async () => {
+  const eco = createEcosystem({ root: REPO_ROOT, projectDir: REPO_ROOT, http: offlineHttp });
+  const cases = [
+    ['make this AI-sounding paragraph read more human', 'humanizer'],
+    ['design a landing page for my startup', 'hallmark'],
+    ['what are people saying about Bun in the last 30 days', 'last30days'],
+    ['scrape product prices from this website', 'scrapling-official'],
+    ['draw a sequence diagram of the login flow', 'diagram-design'],
+    ['extract design tokens from stripe.com', 'taste'],
+    ['decompile this electron app', 'reverse-engineer-anything'],
+    ['audit this codebase for bloat', 'ponytail-audit'],
+  ];
+  for (const [task, id] of cases) {
+    const result = await eco.router.route(task, { external: 'never', cache: false, project: { traits: [] } });
+    const ids = result.selected.map((s) => s.id);
+    assert.ok(ids.includes(id), `${task} -> ${result.outcome} ${ids.join(',')}`);
+  }
+});
+
+test('trivial tasks with no matching skill metadata still skip routing', async () => {
+  const eco = createEcosystem({ root: REPO_ROOT, projectDir: REPO_ROOT, http: offlineHttp });
+  const result = await eco.router.route('what is this variable for?', { external: 'never', cache: false, project: { traits: [] } });
+  assert.equal(result.outcome, 'NO_ROUTE');
+  assert.equal(result.selected.length, 0);
+});

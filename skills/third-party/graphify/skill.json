@@ -1,12 +1,33 @@
 {
   "id": "graphify",
   "category": "research",
-  "tags": ["graphify", "knowledge-graph"],
-  "capabilities": ["research-refine-loop"],
-  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
-  "aliases": ["graphify"],
-  "keywords": ["graphify", "knowledge graph", "graphify-out"],
-  "useWhen": ["graphify", "graphify-out", "knowledge graph"],
+  "tags": [
+    "graphify",
+    "knowledge-graph"
+  ],
+  "capabilities": [
+    "research-refine-loop"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "graphify"
+  ],
+  "keywords": [
+    "graphify",
+    "knowledge graph",
+    "graphify-out"
+  ],
+  "useWhen": [
+    "graphify",
+    "graphify-out",
+    "knowledge graph"
+  ],
   "conflicts": [],
   "version": "0.0.0",
   "license": "Apache-2.0",
@@ -16,5 +37,13 @@
     "repo": "Graphify-Labs/graphify",
     "path": "skills/graphify",
     "license": "Apache-2.0"
+  },
+  "upstream": {
+    "repo": "Graphify-Labs/graphify",
+    "path": "skills/graphify",
+    "commit": "2229fd5871a460d383406b889fe3ba1f7108a418",
+    "url": "https://github.com/Graphify-Labs/graphify/tree/2229fd5871a460d383406b889fe3ba1f7108a418/skills/graphify",
+    "license": "Apache-2.0",
+    "via": "local-clone"
   }
 }

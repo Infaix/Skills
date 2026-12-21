@@ -1,0 +1,67 @@
+{
+  "id": "humanizer",
+  "version": "5.0.2",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\blader_humanizer\\skills\\humanizer",
+    "fetchedAt": "2026-12-21T07:42:19.857Z",
+    "originalName": "humanizer"
+  },
+  "upstream": {
+    "repo": "blader/humanizer",
+    "path": "skills/humanizer",
+    "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+    "url": "https://github.com/blader/humanizer/tree/772ddef05eaca885ea74a24eb3ff56c96a200a3b/skills/humanizer",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "documentation",
+  "tags": [
+    "writing",
+    "prose",
+    "ai-tells",
+    "editing"
+  ],
+  "capabilities": [
+    "technical-documentation"
+  ],
+  "aliases": [
+    "humanizer",
+    "humanise",
+    "humanize"
+  ],
+  "keywords": [
+    "ai sounding text",
+    "ai tells",
+    "rewrite prose",
+    "sounds like ai"
+  ],
+  "useWhen": [
+    "humanize this",
+    "humanise this",
+    "read more human",
+    "sound more human",
+    "sounds like ai",
+    "sounds ai generated",
+    "ai sounding",
+    "ai-sounding",
+    "ai tells",
+    "remove ai tells",
+    "less like chatgpt",
+    "make this read naturally"
+  ],
+  "notWhen": [
+    "change the meaning or facts of the text",
+    "code changes"
+  ],
+  "summary": "Rewrites AI-sounding prose so it reads like the writer without changing what it says.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}

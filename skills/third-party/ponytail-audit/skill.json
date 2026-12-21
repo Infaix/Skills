@@ -1,0 +1,61 @@
+{
+  "id": "ponytail-audit",
+  "version": "0.0.0",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-audit",
+    "fetchedAt": "2026-12-21T07:31:20.346Z",
+    "originalName": "ponytail-audit"
+  },
+  "upstream": {
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail-audit",
+    "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "url": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-audit",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "development",
+  "tags": [
+    "ponytail",
+    "audit",
+    "bloat",
+    "repo-review"
+  ],
+  "capabilities": [
+    "code-review",
+    "refactoring"
+  ],
+  "aliases": [
+    "ponytail audit"
+  ],
+  "keywords": [
+    "audit this codebase",
+    "find bloat",
+    "dead code",
+    "what can i delete"
+  ],
+  "useWhen": [
+    "audit this codebase",
+    "audit the codebase",
+    "audit the repo",
+    "review the whole repo",
+    "find bloat",
+    "what can i delete",
+    "what code can i delete"
+  ],
+  "notWhen": [
+    "review a single change or pull request",
+    "fix the issues found"
+  ],
+  "summary": "One-shot ranked quality audit of a whole repository: bugs, security holes, load risks, untested risky code, slow paths and what to delete.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}

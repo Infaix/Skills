@@ -1,0 +1,59 @@
+{
+  "id": "ponytail-review",
+  "version": "0.0.0",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-review",
+    "fetchedAt": "2026-12-21T07:31:34.859Z",
+    "originalName": "ponytail-review"
+  },
+  "upstream": {
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail-review",
+    "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "url": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-review",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "development",
+  "tags": [
+    "ponytail",
+    "code-review",
+    "over-engineering"
+  ],
+  "capabilities": [
+    "code-review"
+  ],
+  "aliases": [
+    "ponytail review"
+  ],
+  "keywords": [
+    "over-engineered",
+    "review my pr",
+    "review the last commit"
+  ],
+  "useWhen": [
+    "ponytail review",
+    "is this over-engineered",
+    "is this over engineered",
+    "review the last commit",
+    "review my pr",
+    "review this change"
+  ],
+  "notWhen": [
+    "audit the whole repository",
+    "security-only review"
+  ],
+  "conflicts": [
+    "code-review"
+  ],
+  "summary": "Plain-English quality review of one change: logic, safety, load, tests, speed and whether every line is needed.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ponytail-gain",
+  "version": "0.0.0",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-gain",
+    "fetchedAt": "2026-12-21T07:31:27.573Z",
+    "originalName": "ponytail-gain"
+  },
+  "upstream": {
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail-gain",
+    "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "url": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-gain",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "development",
+  "tags": [
+    "ponytail",
+    "benchmark"
+  ],
+  "capabilities": [],
+  "aliases": [
+    "ponytail gain"
+  ],
+  "keywords": [
+    "ponytail savings",
+    "ponytail impact"
+  ],
+  "useWhen": [
+    "ponytail gain",
+    "what does ponytail save",
+    "ponytail impact",
+    "ponytail savings"
+  ],
+  "notWhen": [],
+  "summary": "Shows ponytail's measured code, cost and speed savings from its benchmark.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}

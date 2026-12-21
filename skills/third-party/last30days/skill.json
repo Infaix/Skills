@@ -1,0 +1,65 @@
+{
+  "id": "last30days",
+  "version": "5.1.0",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\mvanhorn_last30days-skill\\skills\\last30days",
+    "fetchedAt": "2026-12-21T07:33:24.059Z",
+    "originalName": "last30days"
+  },
+  "upstream": {
+    "repo": "mvanhorn/last30days-skill",
+    "path": "skills/last30days",
+    "commit": "827d1080b3dfde26158dc8705176d3dfbef8061c",
+    "url": "https://github.com/mvanhorn/last30days-skill/tree/827d1080b3dfde26158dc8705176d3dfbef8061c/skills/last30days",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "research",
+  "tags": [
+    "research",
+    "news",
+    "trends",
+    "recent"
+  ],
+  "capabilities": [
+    "documentation-research",
+    "technology-comparison"
+  ],
+  "aliases": [
+    "last 30 days",
+    "last30days"
+  ],
+  "keywords": [
+    "last 30 days",
+    "recent news",
+    "what happened recently",
+    "latest discussion",
+    "trending"
+  ],
+  "useWhen": [
+    "last 30 days",
+    "past 30 days",
+    "past month",
+    "last month",
+    "what happened recently",
+    "recent news about",
+    "what are people saying about",
+    "latest discussion on",
+    "trending right now"
+  ],
+  "notWhen": [
+    "historical research older than a month",
+    "codebase questions"
+  ],
+  "summary": "Researches what happened and what people said about a topic in the last 30 days across many sources; doctor mode diagnoses broken sources.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}

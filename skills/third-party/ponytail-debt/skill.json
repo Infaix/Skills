@@ -1,0 +1,55 @@
+{
+  "id": "ponytail-debt",
+  "version": "0.0.0",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-debt",
+    "fetchedAt": "2026-12-21T07:31:24.150Z",
+    "originalName": "ponytail-debt"
+  },
+  "upstream": {
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail-debt",
+    "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "url": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-debt",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "development",
+  "tags": [
+    "ponytail",
+    "tech-debt",
+    "shortcuts"
+  ],
+  "capabilities": [
+    "refactoring"
+  ],
+  "aliases": [
+    "ponytail debt"
+  ],
+  "keywords": [
+    "shortcut comments",
+    "debt ledger",
+    "deferred work"
+  ],
+  "useWhen": [
+    "ponytail debt",
+    "list the shortcuts",
+    "what did ponytail defer",
+    "shortcut comments",
+    "debt ledger"
+  ],
+  "notWhen": [
+    "general tech debt assessment"
+  ],
+  "summary": "Lists every `shortcut:` (and older `ponytail:`) comment as a debt ledger. Report only.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}

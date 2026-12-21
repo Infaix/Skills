@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T05:54:23.879Z",
-  "count": 57,
+  "generatedAt": "2026-12-21T08:26:15.879Z",
+  "count": 71,
   "skills": [
     {
       "id": "accessibility-audit",
@@ -1059,6 +1059,119 @@
       }
     },
     {
+      "id": "diagram-design",
+      "name": "diagram-design",
+      "description": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, schedule network, packet structure, or procedure chart diagrams as HTML/SVG/PNG, with interactive maps, .drawio/Mermaid/.excalidraw/PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding.",
+      "category": "documentation",
+      "tags": [
+        "diagrams",
+        "architecture-diagram",
+        "charts",
+        "svg"
+      ],
+      "capabilities": [
+        "technical-documentation",
+        "architecture-design"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Creates branded diagrams and charts (architecture, flow, sequence, ER, timelines, Sankey, Wardley and many more) as HTML/SVG/PNG.",
+      "version": "2.6",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\cathrynlavery_diagram-design\\skills\\diagram-design",
+        "fetchedAt": "2026-12-21T07:48:51.318Z",
+        "originalName": "diagram-design"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:25:36.000Z",
+      "path": "skills/third-party/diagram-design",
+      "references": {},
+      "aliases": [
+        "diagram design",
+        "diagram-design"
+      ],
+      "keywords": [
+        "diagram",
+        "flowchart",
+        "sequence diagram",
+        "architecture diagram",
+        "mermaid",
+        "drawio",
+        "diagrams",
+        "architecture-diagram",
+        "charts",
+        "svg",
+        "technical-documentation",
+        "architecture-design",
+        "design",
+        "create",
+        "brand",
+        "architecture",
+        "delta",
+        "current",
+        "state",
+        "sequence",
+        "machine",
+        "er",
+        "data",
+        "model",
+        "step",
+        "timeline",
+        "git",
+        "graph",
+        "swimlane",
+        "quadrant",
+        "radar",
+        "spider"
+      ],
+      "useWhen": [
+        "draw a diagram",
+        "make a diagram",
+        "create a diagram",
+        "architecture diagram",
+        "flowchart",
+        "sequence diagram",
+        "er diagram",
+        "swimlane",
+        "gantt chart",
+        "sankey",
+        "org chart",
+        "wardley map"
+      ],
+      "notWhen": [
+        "interactive data dashboards"
+      ],
+      "subcategory": "technical-documentation",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "27f7b24eaae007c8a1a6fb27a3563a67cf9f762ebeb914efce5ad9c53e77467a",
+      "qualityScore": 1,
+      "contextTokens": {
+        "level0": 269,
+        "summary": 33,
+        "full": 9978,
+        "references": 0
+      }
+    },
+    {
       "id": "documentation-research",
       "name": "documentation-research",
       "description": "Use when you need accurate, version-specific information from official documentation or API references of a library, framework or service before writing code against it.",
@@ -1714,7 +1827,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-19T09:34:18.000Z",
+      "updatedAt": "2026-12-21T07:25:14.000Z",
       "path": "skills/third-party/graphify",
       "references": {},
       "aliases": [
@@ -1760,12 +1873,348 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "25282a0f3f02e2b9541e4c991ee359fd13913d23a8a37409c627e823812bf77b",
+      "fingerprint": "d5255371670e455bc28c52afc7f90298cabf95cd34eaabf71675e5abc53e6796",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 102,
         "summary": 18,
         "full": 13273,
+        "references": 0
+      }
+    },
+    {
+      "id": "hallmark",
+      "name": "hallmark",
+      "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
+      "category": "ui",
+      "tags": [
+        "web-design",
+        "landing-page",
+        "anti-slop",
+        "frontend"
+      ],
+      "capabilities": [
+        "frontend-development",
+        "design-system"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "impeccable"
+      ],
+      "summary": "Designs new websites and pages that look designed, not generated. Use for new builds; existing designs only when Hallmark is named.",
+      "version": "2.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\Nutlope_hallmark\\skills\\hallmark",
+        "fetchedAt": "2026-12-21T07:31:39.360Z",
+        "originalName": "hallmark"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:23:52.000Z",
+      "path": "skills/third-party/hallmark",
+      "references": {},
+      "aliases": [
+        "hallmark"
+      ],
+      "keywords": [
+        "website design",
+        "landing page",
+        "looks designed not generated",
+        "new page",
+        "web-design",
+        "landing-page",
+        "anti-slop",
+        "frontend",
+        "frontend-development",
+        "design-system",
+        "hallmark",
+        "design",
+        "skill",
+        "websit",
+        "new",
+        "pag",
+        "look",
+        "not",
+        "generat",
+        "user",
+        "ask",
+        "build",
+        "someth",
+        "nam",
+        "never",
+        "exist",
+        "unles"
+      ],
+      "useWhen": [
+        "design a website",
+        "design a landing page",
+        "build a landing page",
+        "build a new website",
+        "design a new page",
+        "make it look designed",
+        "not look ai generated",
+        "looks generated"
+      ],
+      "notWhen": [
+        "restyle an existing design unless hallmark is named",
+        "native mobile ui"
+      ],
+      "subcategory": "frontend-development",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "42715d4c17615548ca7622d39ae77fdcd0d6f66126519ad48c26b12c599a8aac",
+      "qualityScore": 1,
+      "contextTokens": {
+        "level0": 75,
+        "summary": 33,
+        "full": 4560,
+        "references": 0
+      }
+    },
+    {
+      "id": "humanizer",
+      "name": "humanizer",
+      "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.\nUse when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line\nclosers, staged openers, forced triads, dashes everywhere, inflated claims, sales\nlanguage, stock AI words, bold labels, or filler.",
+      "category": "documentation",
+      "tags": [
+        "writing",
+        "prose",
+        "ai-tells",
+        "editing"
+      ],
+      "capabilities": [
+        "technical-documentation"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Rewrites AI-sounding prose so it reads like the writer without changing what it says.",
+      "version": "5.0.2",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\blader_humanizer\\skills\\humanizer",
+        "fetchedAt": "2026-12-21T07:42:19.857Z",
+        "originalName": "humanizer"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:24:40.000Z",
+      "path": "skills/third-party/humanizer",
+      "references": {},
+      "aliases": [
+        "humanizer",
+        "humanise",
+        "humanize"
+      ],
+      "keywords": [
+        "ai sounding text",
+        "ai tells",
+        "rewrite prose",
+        "sounds like ai",
+        "writing",
+        "prose",
+        "ai-tells",
+        "editing",
+        "technical-documentation",
+        "humanizer",
+        "rewrite",
+        "ai",
+        "sound",
+        "text",
+        "read",
+        "like",
+        "writer",
+        "without",
+        "chang",
+        "say",
+        "edit",
+        "review",
+        "tell",
+        "not",
+        "x",
+        "y",
+        "contrast",
+        "one",
+        "line",
+        "closer",
+        "stag"
+      ],
+      "useWhen": [
+        "humanize this",
+        "humanise this",
+        "read more human",
+        "sound more human",
+        "sounds like ai",
+        "sounds ai generated",
+        "ai sounding",
+        "ai-sounding",
+        "ai tells",
+        "remove ai tells",
+        "less like chatgpt",
+        "make this read naturally"
+      ],
+      "notWhen": [
+        "change the meaning or facts of the text",
+        "code changes"
+      ],
+      "subcategory": "technical-documentation",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "757195ab25774b8dab0e7bbd4d510f7c3631391a2bd0fe3bab95bca9c4bb1695",
+      "qualityScore": 1,
+      "contextTokens": {
+        "level0": 87,
+        "summary": 22,
+        "full": 5530,
+        "references": 0
+      }
+    },
+    {
+      "id": "impeccable",
+      "name": "impeccable",
+      "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+      "category": "ui",
+      "tags": [
+        "frontend",
+        "design",
+        "polish",
+        "critique",
+        "design-system"
+      ],
+      "capabilities": [
+        "frontend-development",
+        "design-system",
+        "ux-analysis",
+        "accessibility"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "hallmark"
+      ],
+      "summary": "Designs, redesigns, critiques, audits, polishes and animates frontend interfaces and design systems, web and native.",
+      "version": "4.13.16",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\pbakaus_impeccable\\.agents\\skills\\impeccable",
+        "fetchedAt": "2026-12-21T07:42:38.170Z",
+        "originalName": "impeccable"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:24:44.000Z",
+      "path": "skills/third-party/impeccable",
+      "references": {},
+      "aliases": [
+        "impeccable"
+      ],
+      "keywords": [
+        "polish the ui",
+        "critique the design",
+        "redesign",
+        "design.md",
+        "ui audit",
+        "frontend",
+        "design",
+        "polish",
+        "critique",
+        "design-system",
+        "frontend-development",
+        "ux-analysis",
+        "accessibility",
+        "impeccable",
+        "user",
+        "want",
+        "shape",
+        "audit",
+        "simplify",
+        "harden",
+        "animate",
+        "otherwise",
+        "improve",
+        "interface",
+        "websit",
+        "land",
+        "pag",
+        "dashboard",
+        "product",
+        "ui",
+        "component",
+        "form"
+      ],
+      "useWhen": [
+        "polish the ui",
+        "polish this ui",
+        "critique the design",
+        "critique this design",
+        "redesign the",
+        "audit the ui",
+        "improve the frontend",
+        "make the ui better",
+        "harden the ui",
+        "design.md"
+      ],
+      "notWhen": [
+        "backend-only work",
+        "brand new marketing site from scratch (prefer hallmark)",
+        "backend-only or non-UI tasks"
+      ],
+      "subcategory": "frontend-development",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "5268b3303cbc43e8cb6e150641dd8abbda3c480b06c85cba4f4cce567617974e",
+      "qualityScore": 1,
+      "contextTokens": {
+        "level0": 166,
+        "summary": 29,
+        "full": 1975,
         "references": 0
       }
     },
@@ -2042,6 +2491,105 @@
         "level0": 57,
         "summary": 27,
         "full": 390,
+        "references": 0
+      }
+    },
+    {
+      "id": "last30days",
+      "name": "last30days",
+      "description": "Research the last 30 days; doctor diagnoses broken sources.",
+      "category": "research",
+      "tags": [
+        "research",
+        "news",
+        "trends",
+        "recent"
+      ],
+      "capabilities": [
+        "documentation-research",
+        "technology-comparison"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Researches what happened and what people said about a topic in the last 30 days across many sources; doctor mode diagnoses broken sources.",
+      "version": "5.1.0",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\mvanhorn_last30days-skill\\skills\\last30days",
+        "fetchedAt": "2026-12-21T07:33:24.059Z",
+        "originalName": "last30days"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:24:34.000Z",
+      "path": "skills/third-party/last30days",
+      "references": {},
+      "aliases": [
+        "last 30 days",
+        "last30days"
+      ],
+      "keywords": [
+        "last 30 days",
+        "recent news",
+        "what happened recently",
+        "latest discussion",
+        "trending",
+        "research",
+        "news",
+        "trends",
+        "recent",
+        "documentation-research",
+        "technology-comparison",
+        "last30day",
+        "last",
+        "30",
+        "day",
+        "doctor",
+        "diagnos",
+        "broken",
+        "sourc"
+      ],
+      "useWhen": [
+        "last 30 days",
+        "past 30 days",
+        "past month",
+        "last month",
+        "what happened recently",
+        "recent news about",
+        "what are people saying about",
+        "latest discussion on",
+        "trending right now"
+      ],
+      "notWhen": [
+        "historical research older than a month",
+        "codebase questions",
+        "a different interpreter or a fallback"
+      ],
+      "subcategory": "documentation-research",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "a909fc960fa21044d40fc857b28fefa08af9f2579f00a7c7bde5f92704e2a246",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 31,
+        "summary": 35,
+        "full": 7964,
         "references": 0
       }
     },
@@ -2602,7 +3150,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-19T09:34:02.000Z",
+      "updatedAt": "2026-12-21T07:23:46.000Z",
       "path": "skills/third-party/ponytail",
       "references": {},
       "aliases": [
@@ -2658,12 +3206,579 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "7242aefee87351322d90f7b6c6a016979faf59d3fae893de9ee544e5c2400d86",
+      "fingerprint": "c0c5ecc87c11c4654e88399fe2d1cba44d19208bf83f86b654272858507cb8ed",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 100,
         "summary": 26,
         "full": 887,
+        "references": 0
+      }
+    },
+    {
+      "id": "ponytail-audit",
+      "name": "ponytail-audit",
+      "description": "Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", \"what can I delete\", /ponytail-audit.",
+      "category": "development",
+      "tags": [
+        "ponytail",
+        "audit",
+        "bloat",
+        "repo-review"
+      ],
+      "capabilities": [
+        "code-review",
+        "refactoring"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "One-shot ranked quality audit of a whole repository: bugs, security holes, load risks, untested risky code, slow paths and what to delete.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-audit",
+        "fetchedAt": "2026-12-21T07:31:20.346Z",
+        "originalName": "ponytail-audit"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "path": "skills/third-party/ponytail-audit",
+      "references": {},
+      "aliases": [
+        "ponytail audit",
+        "ponytail-audit"
+      ],
+      "keywords": [
+        "audit this codebase",
+        "find bloat",
+        "dead code",
+        "what can i delete",
+        "ponytail",
+        "audit",
+        "bloat",
+        "repo-review",
+        "code-review",
+        "refactoring",
+        "quality",
+        "whole",
+        "repo",
+        "bug",
+        "security",
+        "hol",
+        "break",
+        "under",
+        "real",
+        "load",
+        "risky",
+        "code",
+        "without",
+        "test",
+        "slow",
+        "path",
+        "delete",
+        "merge",
+        "split",
+        "rank",
+        "each"
+      ],
+      "useWhen": [
+        "audit this codebase",
+        "audit the codebase",
+        "audit the repo",
+        "review the whole repo",
+        "find bloat",
+        "what can i delete",
+        "what code can i delete"
+      ],
+      "notWhen": [
+        "review a single change or pull request",
+        "fix the issues found"
+      ],
+      "subcategory": "code-review",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "fad8973038bfa28b8e9fb05e5d8cb3ffb9f4ff370206f49a36a6ab8164e17a47",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 100,
+        "summary": 35,
+        "full": 1380,
+        "references": 0
+      }
+    },
+    {
+      "id": "ponytail-debt",
+      "name": "ponytail-debt",
+      "description": "List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, changes nothing. Use for \"ponytail debt\", \"what did ponytail defer\", \"list the shortcuts\", /ponytail-debt.",
+      "category": "development",
+      "tags": [
+        "ponytail",
+        "tech-debt",
+        "shortcuts"
+      ],
+      "capabilities": [
+        "refactoring"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Lists every `shortcut:` (and older `ponytail:`) comment as a debt ledger. Report only.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-debt",
+        "fetchedAt": "2026-12-21T07:31:24.150Z",
+        "originalName": "ponytail-debt"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "path": "skills/third-party/ponytail-debt",
+      "references": {},
+      "aliases": [
+        "ponytail debt",
+        "ponytail-debt"
+      ],
+      "keywords": [
+        "shortcut comments",
+        "debt ledger",
+        "deferred work",
+        "ponytail",
+        "tech-debt",
+        "shortcuts",
+        "refactoring",
+        "debt",
+        "list",
+        "every",
+        "shortcut",
+        "comment",
+        "older",
+        "one",
+        "ledger",
+        "shot",
+        "report",
+        "chang",
+        "noth",
+        "did",
+        "defer"
+      ],
+      "useWhen": [
+        "ponytail debt",
+        "list the shortcuts",
+        "what did ponytail defer",
+        "shortcut comments",
+        "debt ledger"
+      ],
+      "notWhen": [
+        "general tech debt assessment"
+      ],
+      "subcategory": "refactoring",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "493c5bc33517fde63564d88bb5520cd303ee874051ab2a743f7bc3f763550207",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 60,
+        "summary": 22,
+        "full": 454,
+        "references": 0
+      }
+    },
+    {
+      "id": "ponytail-gain",
+      "name": "ponytail-gain",
+      "description": "Show ponytail's measured savings (code, cost, speed) from the benchmark. One-shot display. Use for /ponytail-gain, \"what does ponytail save\", \"ponytail impact\".",
+      "category": "development",
+      "tags": [
+        "ponytail",
+        "benchmark"
+      ],
+      "capabilities": [
+        "performance-profiling"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Shows ponytail's measured code, cost and speed savings from its benchmark.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-gain",
+        "fetchedAt": "2026-12-21T07:31:27.573Z",
+        "originalName": "ponytail-gain"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "path": "skills/third-party/ponytail-gain",
+      "references": {},
+      "aliases": [
+        "ponytail gain",
+        "ponytail-gain"
+      ],
+      "keywords": [
+        "ponytail savings",
+        "ponytail impact",
+        "ponytail",
+        "benchmark",
+        "performance-profiling",
+        "gain",
+        "show",
+        "",
+        "measur",
+        "saving",
+        "code",
+        "cost",
+        "spe",
+        "one",
+        "shot",
+        "display",
+        "doe",
+        "save",
+        "impact"
+      ],
+      "useWhen": [
+        "ponytail gain",
+        "what does ponytail save",
+        "ponytail impact",
+        "ponytail savings"
+      ],
+      "notWhen": [],
+      "subcategory": "performance-profiling",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "8834a9998e1336f928d6e1e559da26f35dac6c027e30b6b6a5f6ca9e24f50e16",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 52,
+        "summary": 19,
+        "full": 554,
+        "references": 0
+      }
+    },
+    {
+      "id": "ponytail-help",
+      "name": "ponytail-help",
+      "description": "Quick reference for ponytail levels, skills and commands. One-shot display. Use for /ponytail-help, \"ponytail help\", \"how do I use ponytail\".",
+      "category": "development",
+      "tags": [
+        "ponytail",
+        "help"
+      ],
+      "capabilities": [],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Quick reference for ponytail levels, skills and commands.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-help",
+        "fetchedAt": "2026-12-21T07:31:32.722Z",
+        "originalName": "ponytail-help"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "path": "skills/third-party/ponytail-help",
+      "references": {},
+      "aliases": [
+        "ponytail help",
+        "ponytail-help"
+      ],
+      "keywords": [
+        "ponytail levels",
+        "ponytail commands",
+        "ponytail",
+        "help",
+        "quick",
+        "reference",
+        "level",
+        "skill",
+        "command",
+        "one",
+        "shot",
+        "display"
+      ],
+      "useWhen": [
+        "ponytail help",
+        "how do i use ponytail",
+        "ponytail levels",
+        "ponytail commands"
+      ],
+      "notWhen": [],
+      "subcategory": "development",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "fd15857a8c40f248471f7a563e9e2fb583496aa5c5ccd03e51ebcf4091ddd7a6",
+      "qualityScore": 0.67,
+      "contextTokens": {
+        "level0": 42,
+        "summary": 15,
+        "full": 860,
+        "references": 0
+      }
+    },
+    {
+      "id": "ponytail-review",
+      "name": "ponytail-review",
+      "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", \"is this over-engineered\", /ponytail-review.",
+      "category": "development",
+      "tags": [
+        "ponytail",
+        "code-review",
+        "over-engineering"
+      ],
+      "capabilities": [
+        "code-review"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "code-review"
+      ],
+      "summary": "Plain-English quality review of one change: logic, safety, load, tests, speed and whether every line is needed.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-review",
+        "fetchedAt": "2026-12-21T07:31:34.859Z",
+        "originalName": "ponytail-review"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "path": "skills/third-party/ponytail-review",
+      "references": {},
+      "aliases": [
+        "ponytail review",
+        "ponytail-review"
+      ],
+      "keywords": [
+        "over-engineered",
+        "review my pr",
+        "review the last commit",
+        "ponytail",
+        "code-review",
+        "over-engineering",
+        "review",
+        "quality",
+        "change",
+        "logic",
+        "right",
+        "safe",
+        "doe",
+        "hold",
+        "under",
+        "real",
+        "load",
+        "risky",
+        "code",
+        "test",
+        "fast",
+        "enough",
+        "every",
+        "line",
+        "need",
+        "read",
+        "connect"
+      ],
+      "useWhen": [
+        "ponytail review",
+        "is this over-engineered",
+        "is this over engineered",
+        "review the last commit",
+        "review my pr",
+        "review this change"
+      ],
+      "notWhen": [
+        "audit the whole repository",
+        "security-only review"
+      ],
+      "subcategory": "code-review",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "13d1cf7880cf45322c6f9875dda0f9a55032d4d82360a9a418b1d49b68aa7f8f",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 103,
+        "summary": 28,
+        "full": 1355,
+        "references": 0
+      }
+    },
+    {
+      "id": "ponytail-task-to-pr",
+      "name": "ponytail-task-to-pr",
+      "description": "Turns a task into a GitHub PR, then reviews and fixes it until nothing is left: worktree, branch, code, tests, PR, and up to 10 review rounds, each with a fresh ponytail-review agent that posts inline comments, which get fixed, answered and resolved. Pushes and posts on GitHub, so run it only when the user calls /ponytail-task-to-pr by name, never on your own. Accepts a ticket URL or ID, plain text, or the task discussed in the chat, or a PR link to continue an open PR.",
+      "category": "development",
+      "tags": [
+        "ponytail",
+        "pull-request",
+        "workflow"
+      ],
+      "capabilities": [
+        "feature-implementation",
+        "iterative-implementation"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Takes a task through the smallest implementation to an opened pull request, ponytail style.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-task-to-pr",
+        "fetchedAt": "2026-12-21T07:31:37.085Z",
+        "originalName": "ponytail-task-to-pr"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "path": "skills/third-party/ponytail-task-to-pr",
+      "references": {},
+      "aliases": [
+        "ponytail task to pr",
+        "ponytail-task-to-pr"
+      ],
+      "keywords": [
+        "task to pr",
+        "turn this task into a pr",
+        "ponytail",
+        "pull-request",
+        "workflow",
+        "feature-implementation",
+        "iterative-implementation",
+        "task",
+        "pr",
+        "turn",
+        "github",
+        "review",
+        "fix",
+        "until",
+        "noth",
+        "left",
+        "worktree",
+        "branch",
+        "code",
+        "test",
+        "up",
+        "10",
+        "round",
+        "each",
+        "fresh"
+      ],
+      "useWhen": [
+        "task to pr",
+        "ponytail task to pr",
+        "turn this task into a pr",
+        "take this ticket to a pr",
+        "from issue to pull request"
+      ],
+      "notWhen": [
+        "review an existing pull request"
+      ],
+      "subcategory": "feature-implementation",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "a05eb3f61190fceb46cea4632d6781b29e98098b5cea74d7957d3652fa58405c",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 139,
+        "summary": 23,
+        "full": 2129,
         "references": 0
       }
     },
@@ -3184,6 +4299,115 @@
       }
     },
     {
+      "id": "reverse-engineer-anything",
+      "name": "reverse-engineer-anything",
+      "description": "Reverse engineer native, JVM, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
+      "category": "debugging",
+      "tags": [
+        "reverse-engineering",
+        "decompile",
+        "binaries",
+        "rea"
+      ],
+      "capabilities": [
+        "root-cause-analysis",
+        "security-review"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Reverse engineers native, JVM, managed, Electron/JS, packaged, firmware and browser targets with REA, and builds AgentEnv bundles.",
+      "version": "64",
+      "license": "MIT",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\morluto_rea\\.agents\\skills\\reverse-engineer-anything",
+        "fetchedAt": "2026-12-21T07:43:09.386Z",
+        "originalName": "reverse-engineer-anything"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:24:56.000Z",
+      "path": "skills/third-party/reverse-engineer-anything",
+      "references": {},
+      "aliases": [
+        "rea",
+        "reverse engineer anything",
+        "reverse-engineer-anything"
+      ],
+      "keywords": [
+        "reverse engineer",
+        "decompile",
+        "binary analysis",
+        "agentenv",
+        "reverse-engineering",
+        "binaries",
+        "rea",
+        "root-cause-analysis",
+        "security-review",
+        "reverse",
+        "engineer",
+        "anyth",
+        "native",
+        "jvm",
+        "manag",
+        "electron",
+        "javascript",
+        "packag",
+        "firmware",
+        "browser",
+        "target",
+        "build",
+        "agent",
+        "environment",
+        "bundl",
+        "web",
+        "applicate",
+        "live",
+        "instance"
+      ],
+      "useWhen": [
+        "reverse engineer",
+        "reverse-engineer",
+        "decompile",
+        "disassemble",
+        "how does this binary",
+        "analyse this apk",
+        "analyze this apk",
+        "electron app internals",
+        "agentenv bundle",
+        "firmware image"
+      ],
+      "notWhen": [
+        "ordinary source repository architecture analysis"
+      ],
+      "subcategory": "root-cause-analysis",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "4a8fdd372b4c6e2333e22906c87e3020bfe2c0a72da54ca91bf3c7a3e05fd80e",
+      "qualityScore": 1,
+      "contextTokens": {
+        "level0": 134,
+        "summary": 33,
+        "full": 8837,
+        "references": 0
+      }
+    },
+    {
       "id": "review-improve-loop",
       "name": "review-improve-loop",
       "description": "Use when finished work needs review and fixes before handoff, or the user asks to review and improve, polish, self-review, or iterate on review feedback.",
@@ -3555,6 +4779,114 @@
         "level0": 46,
         "summary": 26,
         "full": 382,
+        "references": 0
+      }
+    },
+    {
+      "id": "scrapling-official",
+      "name": "scrapling-official",
+      "description": "Scrape web pages using Scrapling with HTTP requests, stealth browsers, JavaScript rendering, browser actions, API response capture, concurrent spiders, and adaptive parsing. Use when asked to scrape, crawl, or extract data from websites; web_fetch fails; the site has anti-bot protections; write Python code to scrape/crawl; or write spiders.",
+      "category": "research",
+      "tags": [
+        "scraping",
+        "crawling",
+        "web-data",
+        "python"
+      ],
+      "capabilities": [
+        "documentation-research"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Scrapes and crawls websites with Scrapling: HTTP, stealth and JS-rendering browsers, spiders and adaptive parsing.",
+      "version": "0.5.4",
+      "license": "BSD-3-Clause",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\D4Vinci_Scrapling\\agent-skill\\Scrapling-Skill",
+        "fetchedAt": "2026-12-21T07:44:48.100Z",
+        "originalName": "scrapling-official"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:25:28.000Z",
+      "path": "skills/third-party/scrapling-official",
+      "references": {},
+      "aliases": [
+        "scrapling",
+        "scrapling official",
+        "scrapling-official"
+      ],
+      "keywords": [
+        "scrape",
+        "crawl",
+        "spider",
+        "anti-bot",
+        "extract data from website",
+        "scraping",
+        "crawling",
+        "web-data",
+        "python",
+        "documentation-research",
+        "scrapl",
+        "official",
+        "web",
+        "pag",
+        "http",
+        "request",
+        "stealth",
+        "browser",
+        "javascript",
+        "render",
+        "action",
+        "api",
+        "response",
+        "capture",
+        "concurrent",
+        "adaptive",
+        "pars",
+        "ask"
+      ],
+      "useWhen": [
+        "scrape",
+        "scraping",
+        "crawl the site",
+        "crawl this site",
+        "web crawler",
+        "write a spider",
+        "extract data from the website",
+        "extract data from this website",
+        "anti-bot",
+        "cloudflare protection",
+        "web_fetch fails"
+      ],
+      "notWhen": [
+        "design analysis of a website (prefer taste)"
+      ],
+      "subcategory": "documentation-research",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "51ab09b234188571f018c78af790d64975d26bc21bdcb1f29cc26442f2dbb59e",
+      "qualityScore": 1,
+      "contextTokens": {
+        "level0": 99,
+        "summary": 29,
+        "full": 7050,
         "references": 0
       }
     },
@@ -4005,6 +5337,116 @@
         "level0": 36,
         "summary": 18,
         "full": 2384,
+        "references": 0
+      }
+    },
+    {
+      "id": "taste",
+      "name": "taste",
+      "description": "Reverse-engineer the design taste of any website. Given a URL, captures DOM data and a screenshot via real browser, then runs a 4-step analysis to produce {domain}.md + {domain}.json with practical design tokens (colors, typography, spacing, radii, shadows, grid) AND taste DNA (Trigger → Decision → Reason → Evidence trade-offs explaining WHY the design works). Use whenever the user wants to extract a site's design system, study a competitor's visual language, port an aesthetic to a new project, or generate design guidance for an AI coding agent. Triggers on '/taste <url>', 'analyze the design of X', 'what makes X's site good', 'extract design tokens from X', 'give me X's design DNA', 'build something in the style of X', 'I want my app to feel like X'. Output rejects AI slop ('clean', 'modern', 'user-friendly') in favor of concrete px/hex values and restraint trade-offs. Do NOT use for scraping data, summarizing page content, or tasks unrelated to visual design.",
+      "category": "ui",
+      "tags": [
+        "design-tokens",
+        "design-dna",
+        "website-analysis"
+      ],
+      "capabilities": [
+        "design-system",
+        "ux-analysis"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Reverse-engineers a website's design taste into concrete tokens and Trigger-Decision-Reason-Evidence design DNA.",
+      "version": "1.1.0",
+      "license": null,
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\senlindesign_taste-skill",
+        "fetchedAt": "2026-12-21T07:44:12.894Z",
+        "originalName": "taste"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T07:25:18.000Z",
+      "path": "skills/third-party/taste",
+      "references": {},
+      "aliases": [
+        "taste"
+      ],
+      "keywords": [
+        "design tokens",
+        "design dna",
+        "extract design system",
+        "in the style of",
+        "design-tokens",
+        "design-dna",
+        "website-analysis",
+        "design-system",
+        "ux-analysis",
+        "taste",
+        "reverse",
+        "engineer",
+        "design",
+        "any",
+        "website",
+        "given",
+        "url",
+        "captur",
+        "dom",
+        "data",
+        "screenshot",
+        "via",
+        "real",
+        "browser",
+        "run",
+        "4",
+        "step",
+        "analysi",
+        "produce",
+        "domain",
+        "md",
+        "+"
+      ],
+      "useWhen": [
+        "design dna",
+        "extract design tokens",
+        "extract the design system",
+        "analyze the design of",
+        "analyse the design of",
+        "what makes their site good",
+        "in the style of",
+        "feel like",
+        "study a competitor"
+      ],
+      "notWhen": [
+        "scraping data",
+        "summarising page content",
+        "scraping data, summarizing page content, or tasks unrelated to visual design"
+      ],
+      "subcategory": "design-system",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "6fed7d6fa70824cbad081aa81fb7d28721b04a2da5801b761a32883906e3ca56",
+      "qualityScore": 1,
+      "contextTokens": {
+        "level0": 253,
+        "summary": 28,
+        "full": 5427,
         "references": 0
       }
     },

@@ -1,0 +1,71 @@
+{
+  "id": "diagram-design",
+  "version": "2.6",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\cathrynlavery_diagram-design\\skills\\diagram-design",
+    "fetchedAt": "2026-12-21T07:48:51.318Z",
+    "originalName": "diagram-design"
+  },
+  "upstream": {
+    "repo": "cathrynlavery/diagram-design",
+    "path": "skills/diagram-design",
+    "commit": "95425ddeaa260935288e498ac36f1a8a7cbd90e6",
+    "url": "https://github.com/cathrynlavery/diagram-design/tree/95425ddeaa260935288e498ac36f1a8a7cbd90e6/skills/diagram-design",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "documentation",
+  "tags": [
+    "diagrams",
+    "architecture-diagram",
+    "charts",
+    "svg"
+  ],
+  "capabilities": [
+    "technical-documentation",
+    "architecture-design"
+  ],
+  "aliases": [
+    "diagram design"
+  ],
+  "keywords": [
+    "diagram",
+    "flowchart",
+    "sequence diagram",
+    "architecture diagram",
+    "mermaid",
+    "drawio"
+  ],
+  "useWhen": [
+    "draw a diagram",
+    "make a diagram",
+    "create a diagram",
+    "architecture diagram",
+    "flowchart",
+    "sequence diagram",
+    "er diagram",
+    "swimlane",
+    "gantt chart",
+    "sankey",
+    "org chart",
+    "wardley map",
+    "convert mermaid",
+    "drawio",
+    "excalidraw",
+    "plantuml"
+  ],
+  "notWhen": [
+    "interactive data dashboards"
+  ],
+  "summary": "Creates branded diagrams and charts (architecture, flow, sequence, ER, timelines, Sankey, Wardley and many more) as HTML/SVG/PNG.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}

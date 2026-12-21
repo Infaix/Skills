@@ -1,0 +1,64 @@
+{
+  "id": "hallmark",
+  "version": "2.0.0",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\Nutlope_hallmark\\skills\\hallmark",
+    "fetchedAt": "2026-12-21T07:31:39.360Z",
+    "originalName": "hallmark"
+  },
+  "upstream": {
+    "repo": "Nutlope/hallmark",
+    "path": "skills/hallmark",
+    "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "url": "https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "ui",
+  "tags": [
+    "web-design",
+    "landing-page",
+    "anti-slop",
+    "frontend"
+  ],
+  "capabilities": [
+    "frontend-development",
+    "design-system"
+  ],
+  "aliases": [
+    "hallmark"
+  ],
+  "keywords": [
+    "website design",
+    "landing page",
+    "looks designed not generated",
+    "new page"
+  ],
+  "useWhen": [
+    "design a website",
+    "design a landing page",
+    "build a landing page",
+    "build a new website",
+    "design a new page",
+    "make it look designed",
+    "not look ai generated",
+    "looks generated"
+  ],
+  "notWhen": [
+    "restyle an existing design unless hallmark is named",
+    "native mobile ui"
+  ],
+  "conflicts": [
+    "impeccable"
+  ],
+  "summary": "Designs new websites and pages that look designed, not generated. Use for new builds; existing designs only when Hallmark is named.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ]
+}

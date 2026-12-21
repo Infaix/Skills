@@ -1,0 +1,64 @@
+{
+  "id": "reverse-engineer-anything",
+  "version": "64",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\morluto_rea\\.agents\\skills\\reverse-engineer-anything",
+    "fetchedAt": "2026-12-21T07:43:09.386Z",
+    "originalName": "reverse-engineer-anything"
+  },
+  "upstream": {
+    "repo": "morluto/rea",
+    "path": ".agents/skills/reverse-engineer-anything",
+    "commit": "195c78736a99b0353d7d375eb1baadc27ea8dd55",
+    "url": "https://github.com/morluto/rea/tree/195c78736a99b0353d7d375eb1baadc27ea8dd55/.agents/skills/reverse-engineer-anything",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "debugging",
+  "tags": [
+    "reverse-engineering",
+    "decompile",
+    "binaries",
+    "rea"
+  ],
+  "capabilities": [
+    "root-cause-analysis",
+    "security-review"
+  ],
+  "aliases": [
+    "rea",
+    "reverse engineer anything"
+  ],
+  "keywords": [
+    "reverse engineer",
+    "decompile",
+    "binary analysis",
+    "agentenv"
+  ],
+  "useWhen": [
+    "reverse engineer",
+    "reverse-engineer",
+    "decompile",
+    "disassemble",
+    "how does this binary",
+    "analyse this apk",
+    "analyze this apk",
+    "electron app internals",
+    "agentenv bundle",
+    "firmware image"
+  ],
+  "notWhen": [
+    "ordinary source repository architecture analysis"
+  ],
+  "summary": "Reverse engineers native, JVM, managed, Electron/JS, packaged, firmware and browser targets with REA, and builds AgentEnv bundles.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}

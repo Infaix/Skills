@@ -1,0 +1,48 @@
+{
+  "id": "ponytail-help",
+  "version": "0.0.0",
+  "license": "MIT",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\DietrichGebert_ponytail\\skills\\ponytail-help",
+    "fetchedAt": "2026-12-21T07:31:32.722Z",
+    "originalName": "ponytail-help"
+  },
+  "upstream": {
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail-help",
+    "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "url": "https://github.com/DietrichGebert/ponytail/tree/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail-help",
+    "license": "MIT",
+    "via": "local-clone"
+  },
+  "category": "development",
+  "tags": [
+    "ponytail",
+    "help"
+  ],
+  "capabilities": [],
+  "aliases": [
+    "ponytail help"
+  ],
+  "keywords": [
+    "ponytail levels",
+    "ponytail commands"
+  ],
+  "useWhen": [
+    "ponytail help",
+    "how do i use ponytail",
+    "ponytail levels",
+    "ponytail commands"
+  ],
+  "notWhen": [],
+  "summary": "Quick reference for ponytail levels, skills and commands.",
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "conflicts": []
+}
