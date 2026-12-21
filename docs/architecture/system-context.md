@@ -67,4 +67,4 @@ flowchart LR
 | Agent | Models | Inference. Infaix Skills itself makes no model calls unless a semantic or generation hook is configured |
 | Infaix Skills | Benchmark runner | Suite tasks; the runner executes them and Infaix checks the results |
 
-Dashed lines are planned adapters that do not exist yet. Only the OpenCode adapter is implemented.
+The OpenCode plugin is the native adapter. Cursor, Claude Code and InfaixCode use `host install` to expose only `infaix-router`. InfaixCode stays on the portable fallback until a live skill tool is published.

@@ -17,10 +17,10 @@ Do not use a swarm when one agent can finish the task in a reasonable time; coor
 2. Pick a workflow template (`infaix-skills workflow list`) or define roles: each role has one responsibility, a capability list, and either a set of owned paths or read-only access.
 3. Plan per-role skills with `infaix-skills workflow plan <workflow> "<task>"`. Give each subagent only its own role's skills. Never pass the whole catalogue.
 4. Assign file ownership before parallel work starts. Two agents never own overlapping paths; shared files (lockfiles, central config) belong to the coordinator.
-5. Brief each subagent with: goal, owned paths, interfaces it must respect, skills to load, definition of done, and the iteration limit.
-6. Run independent stages in parallel and dependent stages in sequence. Merge results at stage boundaries and run tests there.
-7. Use an independent reviewer that did not write the code.
-8. Enforce limits: per-loop iteration caps, a global cap, and stop on repeated identical failures. Escalate to the user instead of looping.
+5. For parallel writers, create isolated git worktrees with `infaix-skills workflow worktrees <id> "<task>"`. Refuse a dirty tree unless the user consents.
+6. Brief each subagent with: goal, owned paths, interfaces it must respect, skills to load, definition of done, and the iteration limit.
+7. Run independent stages in parallel and dependent stages in sequence. An independent reviewer that did not write the code must pass before merge. Run tests at the merge gate.
+8. Enforce limits: per-loop iteration caps, a global cap, and stop on repeated identical failures. Escalate to the user instead of looping. A simple task stays single-agent.
 
 ## Validation
 

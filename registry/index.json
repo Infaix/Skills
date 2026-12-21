@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T08:41:46.108Z",
-  "count": 44,
+  "generatedAt": "2026-12-21T05:54:23.879Z",
+  "count": 57,
   "skills": [
     {
       "id": "accessibility-audit",
@@ -48,11 +48,148 @@
           "tokens": 357
         }
       },
+      "aliases": [
+        "accessibility audit",
+        "accessibility-audit"
+      ],
+      "keywords": [
+        "a11y",
+        "wcag",
+        "aria",
+        "keyboard",
+        "contrast",
+        "accessibility",
+        "audit",
+        "fix",
+        "web",
+        "ui",
+        "against",
+        "2.2",
+        "cover",
+        "semantic",
+        "navigate",
+        "screen",
+        "reader",
+        "focu",
+        "colour"
+      ],
+      "useWhen": [
+        "Use when auditing or fixing accessibility (a11y) of a web UI against WCAG 2.2, covering semantics, keyboard navigation, screen readers, ARIA, focus and colour contrast."
+      ],
+      "notWhen": [],
+      "subcategory": "accessibility",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "df7ab73ddecac1f1fe7ab9e508fedbe4526a82d38de5b326864cf184ce80ba1e",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 52,
         "summary": 27,
         "full": 420,
         "references": 357
+      }
+    },
+    {
+      "id": "accessibility-engineering",
+      "name": "accessibility-engineering",
+      "description": "Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen reader and contrast issues before shipping.",
+      "category": "ux",
+      "tags": [
+        "a11y",
+        "wcag",
+        "axe",
+        "pa11y"
+      ],
+      "capabilities": [
+        "accessibility"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "accessibility-audit"
+      ],
+      "summary": "WCAG remediation with axe-core or pa11y when those tools are named.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "github",
+        "repo": "addyosmani/agent-skills",
+        "path": "skills/accessibility-engineering",
+        "license": "MIT"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:32.000Z",
+      "path": "skills/third-party/accessibility-engineering",
+      "references": {},
+      "aliases": [
+        "accessibility engineering",
+        "accessibility-engineering"
+      ],
+      "keywords": [
+        "axe-core",
+        "pa11y",
+        "accessibility engineering",
+        "a11y",
+        "wcag",
+        "axe",
+        "accessibility",
+        "engineer",
+        "audit",
+        "exist",
+        "interfac",
+        "2.2",
+        "aa",
+        "conformance",
+        "remediat",
+        "violate",
+        "found",
+        "page",
+        "component",
+        "runn",
+        "core",
+        "triag",
+        "check"
+      ],
+      "useWhen": [
+        "axe-core",
+        "axe core",
+        "pa11y",
+        "accessibility engineering"
+      ],
+      "notWhen": [
+        "backend-only changes, CLIs, or library code with no UI output"
+      ],
+      "subcategory": "accessibility",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "f9509a3af8750330e56729275dc924ad7ae0094c623d874d123a24524db852a1",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 77,
+        "summary": 17,
+        "full": 1962,
+        "references": 0
       }
     },
     {
@@ -94,6 +231,46 @@
       "updatedAt": "2026-12-19T08:12:26.000Z",
       "path": "skills/official/api-design",
       "references": {},
+      "aliases": [
+        "api design",
+        "api-design"
+      ],
+      "keywords": [
+        "api",
+        "rest",
+        "graphql",
+        "openapi",
+        "webhooks",
+        "api-design",
+        "design",
+        "chang",
+        "http",
+        "grpc",
+        "includ",
+        "endpoint",
+        "request",
+        "response",
+        "schema",
+        "error",
+        "paginate",
+        "version",
+        "webhook"
+      ],
+      "useWhen": [
+        "Use when designing or changing an HTTP, GraphQL or gRPC API, including endpoints, request/response schemas, errors, pagination, versioning and webhooks."
+      ],
+      "notWhen": [],
+      "subcategory": "api-design",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "10a3816bae1e7b1aab632be3f6aa4b8a75cf17b8145a3d9f60c3bf70602a85a9",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 47,
         "summary": 28,
@@ -140,10 +317,144 @@
       "updatedAt": "2026-12-19T08:13:52.000Z",
       "path": "skills/official/blender-pipeline",
       "references": {},
+      "aliases": [
+        "blender pipeline",
+        "blender-pipeline"
+      ],
+      "keywords": [
+        "blender",
+        "bpy",
+        "3d",
+        "gltf",
+        "fbx",
+        "pipeline",
+        "automat",
+        "python",
+        "build",
+        "asset",
+        "pipelin",
+        "export",
+        "model",
+        "game",
+        "engin",
+        "via",
+        "correct",
+        "scale",
+        "material",
+        "nam"
+      ],
+      "useWhen": [
+        "Use when automating Blender with Python (bpy), building 3D asset pipelines, or exporting models to game engines via glTF/FBX with correct scale, materials and naming."
+      ],
+      "notWhen": [],
+      "subcategory": "blender",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "870793780e59cbf48e6bdf10cfea7635d279eb5b620c937fcb558dbd4b3935a8",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 53,
         "summary": 26,
         "full": 412,
+        "references": 0
+      }
+    },
+    {
+      "id": "brainstorming",
+      "name": "brainstorming",
+      "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+      "category": "project-management",
+      "tags": [
+        "brainstorming",
+        "design",
+        "superpowers"
+      ],
+      "capabilities": [
+        "project-planning"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Clarify intent and design before building when the user asks to brainstorm.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "github",
+        "repo": "obra/superpowers",
+        "path": "skills/brainstorming",
+        "license": "MIT"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:00.000Z",
+      "path": "skills/third-party/brainstorming",
+      "references": {},
+      "aliases": [
+        "brainstorm",
+        "brainstorming"
+      ],
+      "keywords": [
+        "brainstorm",
+        "brainstorming",
+        "design",
+        "superpowers",
+        "project-planning",
+        "must",
+        "before",
+        "any",
+        "creative",
+        "work",
+        "creat",
+        "featur",
+        "build",
+        "component",
+        "add",
+        "functionality",
+        "modify",
+        "behavior",
+        "plann",
+        "anyth",
+        "new",
+        "software",
+        "out",
+        "talk",
+        "busines",
+        "renovate"
+      ],
+      "useWhen": [
+        "brainstorm",
+        "brainstorming"
+      ],
+      "notWhen": [],
+      "subcategory": "project-planning",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "a77a5c9140dac9b2d18975a1575fa7e6aded5070a6c41c2bea705727a214cea1",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 66,
+        "summary": 19,
+        "full": 4427,
         "references": 0
       }
     },
@@ -185,6 +496,47 @@
       "updatedAt": "2026-12-19T08:15:34.000Z",
       "path": "skills/official/ci-cd-pipelines",
       "references": {},
+      "aliases": [
+        "ci cd pipelines",
+        "ci-cd-pipelines"
+      ],
+      "keywords": [
+        "ci",
+        "github-actions",
+        "deploy",
+        "release",
+        "ci-cd",
+        "cd",
+        "pipelin",
+        "creat",
+        "fix",
+        "such",
+        "github",
+        "action",
+        "gitlab",
+        "cover",
+        "build",
+        "test",
+        "cach",
+        "secret",
+        "automate",
+        "deployment"
+      ],
+      "useWhen": [
+        "Use when creating or fixing CI/CD pipelines such as GitHub Actions or GitLab CI, covering build, test, caching, secrets, release automation and deployments."
+      ],
+      "notWhen": [],
+      "subcategory": "ci-cd",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "6a70fed76a356068b7707c9dba26e261b33cb87a02388c6d2b7d28830d4b7010",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 47,
         "summary": 28,
@@ -231,6 +583,48 @@
       "updatedAt": "2026-12-19T08:15:52.000Z",
       "path": "skills/official/cloud-infrastructure",
       "references": {},
+      "aliases": [
+        "cloud infrastructure",
+        "cloud-infrastructure"
+      ],
+      "keywords": [
+        "terraform",
+        "iac",
+        "aws",
+        "azure",
+        "gcp",
+        "cloud-infrastructure",
+        "cloud",
+        "infrastructure",
+        "defin",
+        "chang",
+        "code",
+        "opentofu",
+        "pulumi",
+        "cdk",
+        "aw",
+        "cloudflare",
+        "includ",
+        "network",
+        "iam",
+        "state",
+        "management"
+      ],
+      "useWhen": [
+        "Use when defining or changing cloud infrastructure with infrastructure as code (Terraform, OpenTofu, Pulumi, CDK) on AWS, Azure, GCP or Cloudflare, including networking, IAM and state management."
+      ],
+      "notWhen": [],
+      "subcategory": "cloud-infrastructure",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "7c465d0c07aa5336ce4a464cf45adb052e070a2ead505dc056daf85a1be7e719",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 63,
         "summary": 28,
@@ -276,6 +670,46 @@
       "updatedAt": "2026-12-19T08:12:36.000Z",
       "path": "skills/official/code-review",
       "references": {},
+      "aliases": [
+        "code review",
+        "code-review"
+      ],
+      "keywords": [
+        "review",
+        "pull-request",
+        "diff",
+        "quality",
+        "code-review",
+        "code",
+        "pull",
+        "request",
+        "recently",
+        "written",
+        "correctnes",
+        "design",
+        "test",
+        "coverage",
+        "maintainability",
+        "report",
+        "finding",
+        "rank",
+        "severity"
+      ],
+      "useWhen": [
+        "Use when reviewing a diff, pull request or recently written code for correctness, design, test coverage and maintainability, reporting findings ranked by severity."
+      ],
+      "notWhen": [],
+      "subcategory": "code-review",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "64f06e0431a0dcc36cba73e9f80b9b552f5b0699d384d1c2f4dc37471103d197",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 50,
         "summary": 27,
@@ -321,6 +755,47 @@
       "updatedAt": "2026-12-19T08:15:46.000Z",
       "path": "skills/official/containerization",
       "references": {},
+      "aliases": [
+        "containerization"
+      ],
+      "keywords": [
+        "docker",
+        "kubernetes",
+        "helm",
+        "compose",
+        "containerization",
+        "containerizate",
+        "writ",
+        "dockerfil",
+        "setup",
+        "kubernet",
+        "manifest",
+        "chart",
+        "focus",
+        "small",
+        "secure",
+        "imag",
+        "reproducible",
+        "build",
+        "correct",
+        "runtime",
+        "configurate"
+      ],
+      "useWhen": [
+        "Use when writing Dockerfiles, docker compose setups or Kubernetes manifests and Helm charts, focusing on small secure images, reproducible builds and correct runtime configuration."
+      ],
+      "notWhen": [],
+      "subcategory": "containerization",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "a8eb8cfb90577466fd4e073784817bceac80d691a062aa8366afab2a96f92086",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 58,
         "summary": 27,
@@ -367,6 +842,48 @@
       "updatedAt": "2026-12-19T08:16:50.000Z",
       "path": "skills/official/creative-media-production",
       "references": {},
+      "aliases": [
+        "creative media production",
+        "creative-media-production"
+      ],
+      "keywords": [
+        "video",
+        "animation",
+        "remotion",
+        "ffmpeg",
+        "sprites",
+        "creative-media",
+        "creative",
+        "media",
+        "production",
+        "produc",
+        "code",
+        "such",
+        "programmatic",
+        "motion",
+        "graphic",
+        "animate",
+        "sprite",
+        "sheet",
+        "audio",
+        "process",
+        "pipelin"
+      ],
+      "useWhen": [
+        "Use when producing creative media with code, such as programmatic video (Remotion, FFmpeg), motion graphics and animation, sprite sheets, or audio processing pipelines."
+      ],
+      "notWhen": [],
+      "subcategory": "creative-media",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "eb191e9259ad0b51adcc9222c26ad22fcfa0631918f4c860a5ab4cb0f9edd527",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 58,
         "summary": 25,
@@ -413,6 +930,46 @@
       "updatedAt": "2026-12-19T08:12:28.000Z",
       "path": "skills/official/database-development",
       "references": {},
+      "aliases": [
+        "database development",
+        "database-development"
+      ],
+      "keywords": [
+        "database",
+        "sql",
+        "migrations",
+        "orm",
+        "indexes",
+        "database-development",
+        "development",
+        "design",
+        "schema",
+        "writ",
+        "migrate",
+        "optimis",
+        "query",
+        "index",
+        "work",
+        "such",
+        "prisma",
+        "sqlalchemy",
+        "typeorm"
+      ],
+      "useWhen": [
+        "Use when designing database schemas, writing migrations, optimising SQL queries or indexes, or working with ORMs such as Prisma, SQLAlchemy or TypeORM."
+      ],
+      "notWhen": [],
+      "subcategory": "database-development",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "40b9a67f83a37570b36e035c6d3790821dc58d1c085615379958c649c03ea294",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 52,
         "summary": 23,
@@ -457,6 +1014,43 @@
       "updatedAt": "2026-12-19T08:12:54.000Z",
       "path": "skills/official/design-systems",
       "references": {},
+      "aliases": [
+        "design systems",
+        "design-systems"
+      ],
+      "keywords": [
+        "design-tokens",
+        "theming",
+        "component-library",
+        "design-system",
+        "design",
+        "system",
+        "creat",
+        "extend",
+        "includ",
+        "token",
+        "them",
+        "shar",
+        "component",
+        "library",
+        "usage",
+        "guidelin"
+      ],
+      "useWhen": [
+        "Use when creating or extending a design system, including design tokens, theming, a shared component library and usage guidelines."
+      ],
+      "notWhen": [],
+      "subcategory": "design-system",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "86628e8a716e7cfa9ca2a765412af95c5b27ea5ec85812773df20fc20e740cd6",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 41,
         "summary": 25,
@@ -502,6 +1096,48 @@
       "updatedAt": "2026-12-19T08:15:16.000Z",
       "path": "skills/official/documentation-research",
       "references": {},
+      "aliases": [
+        "documentation research",
+        "documentation-research"
+      ],
+      "keywords": [
+        "docs",
+        "api-reference",
+        "changelog",
+        "versions",
+        "documentation-research",
+        "documentate",
+        "research",
+        "accurate",
+        "version",
+        "specific",
+        "informate",
+        "official",
+        "api",
+        "referenc",
+        "library",
+        "framework",
+        "service",
+        "before",
+        "writ",
+        "code",
+        "against"
+      ],
+      "useWhen": [
+        "Use when you need accurate, version-specific information from official documentation or API references of a library, framework or service before writing code against it."
+      ],
+      "notWhen": [],
+      "subcategory": "documentation-research",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "1e48a1ea7042f4065cd7d8163c43e602423a8ca60792d6fffa03ce02501b8456",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 56,
         "summary": 27,
@@ -547,6 +1183,49 @@
       "updatedAt": "2026-12-19T08:14:22.000Z",
       "path": "skills/official/e2e-testing",
       "references": {},
+      "aliases": [
+        "e2e testing",
+        "e2e-testing"
+      ],
+      "keywords": [
+        "playwright",
+        "cypress",
+        "e2e",
+        "browser",
+        "e2e-testing",
+        "test",
+        "writ",
+        "end",
+        "cypres",
+        "exercise",
+        "complete",
+        "user",
+        "flow",
+        "includ",
+        "selector",
+        "fixtur",
+        "auth",
+        "setup",
+        "flake",
+        "prevention"
+      ],
+      "useWhen": [
+        "Use when writing end-to-end browser tests with Playwright or Cypress that exercise complete user flows, including selectors, fixtures, auth setup and flake prevention."
+      ],
+      "notWhen": [
+        "e2e tests for logic that unit or integration tests can cover more cheaply"
+      ],
+      "subcategory": "e2e-testing",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "073f7a5eabfa7e294f716493550d2166b6e82038c92455f91cf453b92a5d8765",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 50,
         "summary": 27,
@@ -594,6 +1273,48 @@
       "updatedAt": "2026-12-19T08:12:48.000Z",
       "path": "skills/official/frontend-components",
       "references": {},
+      "aliases": [
+        "frontend components",
+        "frontend-components"
+      ],
+      "keywords": [
+        "react",
+        "vue",
+        "svelte",
+        "components",
+        "forms",
+        "css",
+        "frontend-development",
+        "frontend",
+        "component",
+        "build",
+        "modify",
+        "ui",
+        "pag",
+        "similar",
+        "framework",
+        "includ",
+        "state",
+        "styl",
+        "form",
+        "responsive",
+        "layout"
+      ],
+      "useWhen": [
+        "Use when building or modifying frontend UI components and pages in React, Vue, Svelte or similar frameworks, including state, styling, forms and responsive layout."
+      ],
+      "notWhen": [],
+      "subcategory": "frontend-development",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "6cbea68007f0e0ec729156f6e07a13a399f6bbb1d826ce700bad9911cbf95edc",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 52,
         "summary": 28,
@@ -640,6 +1361,46 @@
       "updatedAt": "2026-12-19T08:14:04.000Z",
       "path": "skills/official/gameplay-systems",
       "references": {},
+      "aliases": [
+        "gameplay systems",
+        "gameplay-systems"
+      ],
+      "keywords": [
+        "gameplay",
+        "state-machine",
+        "inventory",
+        "combat",
+        "save",
+        "gameplay-systems",
+        "system",
+        "design",
+        "engine",
+        "agnostic",
+        "such",
+        "player",
+        "controller",
+        "ability",
+        "ai",
+        "state",
+        "machin",
+        "game",
+        "loop"
+      ],
+      "useWhen": [
+        "Use when designing engine-agnostic gameplay systems such as player controllers, combat, inventory, abilities, AI state machines, save systems and game loops."
+      ],
+      "notWhen": [],
+      "subcategory": "gameplay-systems",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "680c14a77044aa4f7553cf0fdd7ee668c71b1c8481a7f2755cad311f1bf527cd",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 52,
         "summary": 30,
@@ -685,10 +1446,149 @@
       "updatedAt": "2026-12-19T08:15:12.000Z",
       "path": "skills/official/github-discovery",
       "references": {},
+      "aliases": [
+        "github discovery",
+        "github-discovery"
+      ],
+      "keywords": [
+        "github",
+        "libraries",
+        "dependencies",
+        "open-source",
+        "github-discovery",
+        "discovery",
+        "look",
+        "exist",
+        "library",
+        "repository",
+        "implementate",
+        "before",
+        "build",
+        "someth",
+        "judg",
+        "whether",
+        "they",
+        "maintain",
+        "licens",
+        "safe",
+        "adopt"
+      ],
+      "useWhen": [
+        "Use when looking for existing libraries, repositories or implementations on GitHub before building something, and judging whether they are maintained, licensed and safe to adopt."
+      ],
+      "notWhen": [],
+      "subcategory": "github-discovery",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "99d81e6dc06579076e4d9058f99830c7c78687dc97a5c1b5351d0b1d481e83d5",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 56,
         "summary": 27,
         "full": 370,
+        "references": 0
+      }
+    },
+    {
+      "id": "godot-csharp",
+      "name": "godot-csharp",
+      "description": "Godot 4.8 C#/.NET done right - csproj/SDK setup (.NET 10), partial classes and source generators, [Export]/[Signal]/[GlobalClass]/[Tool], C# signals and events that must be disconnected (ObjectDisposedException), StringName caching, Variant/collections marshaling, async ToSignal, GDScript interop, culture bugs, no web export, dotnet build errors as JSON. Use for any .cs file.",
+      "category": "game-development",
+      "tags": [
+        "godot",
+        "csharp",
+        "dotnet"
+      ],
+      "capabilities": [
+        "godot"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [
+        "godot-development"
+      ],
+      "conflicts": [],
+      "summary": "Godot 4 C# and .NET project setup, signals, marshalling and interop.",
+      "version": "2.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "github",
+        "repo": "EL4CTEO/godot-skills",
+        "path": "skills/godot-csharp",
+        "license": "MIT"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:04.000Z",
+      "path": "skills/third-party/godot-csharp",
+      "references": {},
+      "aliases": [
+        "godot csharp",
+        "godot c#",
+        "godot-csharp"
+      ],
+      "keywords": [
+        "godot csharp",
+        "godot c#",
+        "godot .net",
+        "godot",
+        "csharp",
+        "dotnet",
+        "4.8",
+        "c#",
+        "net",
+        "done",
+        "right",
+        "csproj",
+        "sdk",
+        "setup",
+        "10",
+        "partial",
+        "class",
+        "source",
+        "generator",
+        "export",
+        "signal",
+        "globalclas",
+        "tool",
+        "event"
+      ],
+      "useWhen": [
+        "godot c#",
+        "godot csharp",
+        "godot .net",
+        "c# godot",
+        "csharp godot"
+      ],
+      "notWhen": [],
+      "subcategory": "godot",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "990aa68b41a371349738468ecada629567de3cfb23de510642ba6ffd89939a89",
+      "qualityScore": 1,
+      "contextTokens": {
+        "level0": 104,
+        "summary": 17,
+        "full": 1572,
         "references": 0
       }
     },
@@ -731,6 +1631,48 @@
       "updatedAt": "2026-12-19T08:13:24.000Z",
       "path": "skills/official/godot-development",
       "references": {},
+      "aliases": [
+        "godot development",
+        "godot-development"
+      ],
+      "keywords": [
+        "godot",
+        "gdscript",
+        "game-engine",
+        "scenes",
+        "gameplay-systems",
+        "development",
+        "build",
+        "gam",
+        "tool",
+        "engine",
+        "4.x",
+        "includ",
+        "c#",
+        "script",
+        "scen",
+        "nod",
+        "signal",
+        "resourc",
+        "physic",
+        "export",
+        "setting"
+      ],
+      "useWhen": [
+        "Use when building games or tools in the Godot engine (4.x), including GDScript or C# scripts, scenes and nodes, signals, resources, physics and export settings."
+      ],
+      "notWhen": [],
+      "subcategory": "godot",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "9e62069bd67c21acf2a42a020b42ab9250287dae46e1544d8452cb9df252ad25",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 55,
         "summary": 22,
@@ -739,9 +1681,98 @@
       }
     },
     {
+      "id": "graphify",
+      "name": "graphify",
+      "description": "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the existing graph should answer the question before any raw file search. Turns any input (code, docs, papers, images, videos) into a persistent knowledge graph with god nodes, community detection, and query/path/explain tools.",
+      "category": "research",
+      "tags": [
+        "graphify",
+        "knowledge-graph"
+      ],
+      "capabilities": [
+        "research-refine-loop"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Build or query a Graphify knowledge graph of a codebase or document set.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "github",
+        "repo": "Graphify-Labs/graphify",
+        "path": "skills/graphify",
+        "license": "Apache-2.0"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:18.000Z",
+      "path": "skills/third-party/graphify",
+      "references": {},
+      "aliases": [
+        "graphify"
+      ],
+      "keywords": [
+        "graphify",
+        "knowledge graph",
+        "graphify-out",
+        "knowledge-graph",
+        "research-refine-loop",
+        "any",
+        "question",
+        "about",
+        "codebase",
+        "architecture",
+        "file",
+        "relationship",
+        "project",
+        "content",
+        "especially",
+        "out",
+        "exist",
+        "graph",
+        "answer",
+        "before",
+        "raw",
+        "search",
+        "turn"
+      ],
+      "useWhen": [
+        "graphify",
+        "graphify-out",
+        "knowledge graph"
+      ],
+      "notWhen": [],
+      "subcategory": "research-refine-loop",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "25282a0f3f02e2b9541e4c991ee359fd13913d23a8a37409c627e823812bf77b",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 102,
+        "summary": 18,
+        "full": 13273,
+        "references": 0
+      }
+    },
+    {
       "id": "infaix-router",
       "name": "infaix-router",
-      "description": "Use at the start of any non-trivial task to find out which Infaix skills (if any) apply, then load only those. Also use to search for, evaluate, generate or give feedback on skills.",
+      "description": "Use at the start of any non-trivial task to find out which Infaix skills apply, then load only those. Also use to search GitHub or the catalogue for a missing skill, resolve a gap, install the router on Cursor, OpenCode, Claude Code or InfaixCode, and record feedback. Do not load the rest of the skill catalogue.",
       "category": "skill-ecosystem",
       "tags": [
         "routing",
@@ -757,12 +1788,13 @@
         "claude-code",
         "codex",
         "cursor",
+        "infaixcode",
         "generic"
       ],
       "dependencies": [],
       "conflicts": [],
-      "summary": "Explains how to ask the Infaix router for the minimal skill set, load selected skills once, and record feedback.",
-      "version": "1.0.0",
+      "summary": "Asks the Infaix router for the minimal skill set, resolves uncovered work through catalogue and GitHub search, and loads selected skills once.",
+      "version": "1.1.0",
       "license": null,
       "source": {
         "type": "official",
@@ -773,14 +1805,67 @@
       "trust": "trusted",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-19T08:12:02.000Z",
+      "updatedAt": "2026-12-21T05:02:52.000Z",
       "path": "skills/official/infaix-router",
-      "references": {},
+      "references": {
+        "hosts": {
+          "file": "references/hosts.md",
+          "when": "Installing the router on a host, or when a host route/load tool is missing.",
+          "tokens": 501
+        }
+      },
+      "aliases": [
+        "infaix router",
+        "infaix-router"
+      ],
+      "keywords": [
+        "routing",
+        "discovery",
+        "lazy-loading",
+        "meta",
+        "skill-routing",
+        "infaix",
+        "router",
+        "start",
+        "any",
+        "non",
+        "trivial",
+        "task",
+        "find",
+        "out",
+        "skill",
+        "apply",
+        "load",
+        "only",
+        "those",
+        "also",
+        "search",
+        "github",
+        "catalogue",
+        "miss",
+        "resolve",
+        "gap",
+        "install"
+      ],
+      "useWhen": [],
+      "notWhen": [],
+      "subcategory": "skill-routing",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "infaixcode",
+        "generic"
+      ],
+      "fingerprint": "bd1cb38a505c97e5153292e100e43794d919691cbbaea09d955aeae26106de1c",
+      "qualityScore": 1,
       "contextTokens": {
-        "level0": 57,
-        "summary": 28,
-        "full": 596,
-        "references": 0
+        "level0": 90,
+        "summary": 36,
+        "full": 933,
+        "references": 501
       }
     },
     {
@@ -822,6 +1907,49 @@
       "updatedAt": "2026-12-19T08:16:28.000Z",
       "path": "skills/official/inference-optimization",
       "references": {},
+      "aliases": [
+        "inference optimization",
+        "inference-optimization"
+      ],
+      "keywords": [
+        "inference",
+        "quantization",
+        "vllm",
+        "gpu",
+        "batching",
+        "inference-optimization",
+        "optimizate",
+        "mak",
+        "model",
+        "faster",
+        "cheaper",
+        "includ",
+        "quantisate",
+        "batch",
+        "kv",
+        "cache",
+        "serv",
+        "tensorrt",
+        "onnx",
+        "runtime",
+        "improv",
+        "utilisate"
+      ],
+      "useWhen": [
+        "Use when making model inference faster or cheaper, including quantisation, batching, KV cache, serving with vLLM, TensorRT or ONNX Runtime, and improving GPU utilisation."
+      ],
+      "notWhen": [],
+      "subcategory": "inference-optimization",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "615693e580885b7c6824a3da79cf92034ee8d10e0027c62e4113f9988677fd19",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 56,
         "summary": 28,
@@ -866,6 +1994,50 @@
       "updatedAt": "2026-12-19T08:14:16.000Z",
       "path": "skills/official/integration-testing",
       "references": {},
+      "aliases": [
+        "integration testing",
+        "integration-testing"
+      ],
+      "keywords": [
+        "integration",
+        "testcontainers",
+        "contract-tests",
+        "integration-testing",
+        "integrate",
+        "test",
+        "component",
+        "work",
+        "together",
+        "acros",
+        "real",
+        "boundary",
+        "such",
+        "databas",
+        "http",
+        "api",
+        "message",
+        "queu",
+        "external",
+        "servic",
+        "includ",
+        "contract",
+        "testcontainer"
+      ],
+      "useWhen": [
+        "Use when testing how components work together across real boundaries such as databases, HTTP APIs, message queues or external services, including contract tests and Testcontainers."
+      ],
+      "notWhen": [],
+      "subcategory": "integration-testing",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "9e03aacaabc067e44d1be2284436b41b7080a86a478e95cc96cfdedc6b91022b",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 57,
         "summary": 27,
@@ -912,6 +2084,47 @@
       "updatedAt": "2026-12-19T08:15:28.000Z",
       "path": "skills/official/licence-audit",
       "references": {},
+      "aliases": [
+        "licence audit",
+        "licence-audit"
+      ],
+      "keywords": [
+        "licence",
+        "license",
+        "spdx",
+        "compliance",
+        "attribution",
+        "licence-audit",
+        "audit",
+        "check",
+        "software",
+        "licenc",
+        "dependency",
+        "copi",
+        "code",
+        "third",
+        "party",
+        "skill",
+        "compatibility",
+        "copyleft",
+        "obligate",
+        "requirement"
+      ],
+      "useWhen": [
+        "Use when checking software licences of dependencies, copied code or third-party skills for compatibility, copyleft obligations and attribution requirements."
+      ],
+      "notWhen": [],
+      "subcategory": "licence-audit",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "41f5abfde0163e4a2776562eb65e4b49104340e30d9766ad29c5d45e4b49cf0b",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 49,
         "summary": 29,
@@ -957,6 +2170,50 @@
       "updatedAt": "2026-12-19T08:16:24.000Z",
       "path": "skills/official/llm-application-development",
       "references": {},
+      "aliases": [
+        "llm application development",
+        "llm-application-development"
+      ],
+      "keywords": [
+        "llm",
+        "prompts",
+        "tool-calling",
+        "agents",
+        "llm-development",
+        "applicate",
+        "development",
+        "build",
+        "api",
+        "includ",
+        "prompt",
+        "design",
+        "tool",
+        "function",
+        "call",
+        "structur",
+        "output",
+        "agent",
+        "stream",
+        "cost",
+        "control",
+        "failure",
+        "handl"
+      ],
+      "useWhen": [
+        "Use when building applications on LLM APIs, including prompt design, tool or function calling, structured outputs, agents, streaming, cost control and failure handling."
+      ],
+      "notWhen": [],
+      "subcategory": "llm-development",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "6855e566f3b721fdd18ad64ce313928110eedb13a08974b07edd6f40fe7cd84e",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 55,
         "summary": 28,
@@ -1002,6 +2259,49 @@
       "updatedAt": "2026-12-19T08:16:24.000Z",
       "path": "skills/official/model-evaluation",
       "references": {},
+      "aliases": [
+        "model evaluation",
+        "model-evaluation"
+      ],
+      "keywords": [
+        "evals",
+        "metrics",
+        "llm-as-judge",
+        "benchmarks",
+        "model-evaluation",
+        "model",
+        "evaluate",
+        "evaluat",
+        "ml",
+        "llm",
+        "system",
+        "build",
+        "eval",
+        "harness",
+        "dataset",
+        "choos",
+        "metric",
+        "judge",
+        "carefully",
+        "compar",
+        "prompt",
+        "regression"
+      ],
+      "useWhen": [
+        "Use when evaluating ML or LLM systems, building eval harnesses and datasets, choosing metrics, using LLM-as-judge carefully, and comparing models or prompts for regressions."
+      ],
+      "notWhen": [],
+      "subcategory": "model-evaluation",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "9f3f1d084f7dc05fec12fd0a500fc5c53011b41c08ed9d3cc9112b266898527e",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 54,
         "summary": 29,
@@ -1047,6 +2347,48 @@
       "updatedAt": "2026-12-19T08:16:24.000Z",
       "path": "skills/official/model-training",
       "references": {},
+      "aliases": [
+        "model training",
+        "model-training"
+      ],
+      "keywords": [
+        "fine-tuning",
+        "lora",
+        "pytorch",
+        "datasets",
+        "model-training",
+        "model",
+        "train",
+        "fine",
+        "tun",
+        "machine",
+        "learn",
+        "includ",
+        "llm",
+        "qlora",
+        "sft",
+        "dpo",
+        "loop",
+        "dataset",
+        "preparate",
+        "experiment",
+        "track"
+      ],
+      "useWhen": [
+        "Use when training or fine-tuning machine learning models, including LLM fine-tuning with LoRA or QLoRA, SFT and DPO, PyTorch training loops, dataset preparation and experiment tracking."
+      ],
+      "notWhen": [],
+      "subcategory": "model-training",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "b87286a4c1e499dab0dc2d576421e38ee11e5a234a3424f55e67c418f15c3aa4",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 56,
         "summary": 31,
@@ -1092,10 +2434,236 @@
       "updatedAt": "2026-12-19T08:14:38.000Z",
       "path": "skills/official/performance-profiling",
       "references": {},
+      "aliases": [
+        "performance profiling",
+        "performance-profiling"
+      ],
+      "keywords": [
+        "profiling",
+        "performance",
+        "flame-graph",
+        "memory",
+        "performance-profiling",
+        "profil",
+        "code",
+        "slow",
+        "use",
+        "too",
+        "much",
+        "cpu",
+        "profile",
+        "find",
+        "real",
+        "bottleneck",
+        "flame",
+        "graph",
+        "trac",
+        "optimise",
+        "verify",
+        "benchmark"
+      ],
+      "useWhen": [
+        "Use when code is slow or uses too much memory or CPU, to profile, find the real bottleneck with flame graphs or tracing, optimise and verify with benchmarks."
+      ],
+      "notWhen": [],
+      "subcategory": "performance-profiling",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "beba95b9f58697693838b60210369441d5cf5038087a060161a0b4b6c2c18deb",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 53,
         "summary": 23,
         "full": 377,
+        "references": 0
+      }
+    },
+    {
+      "id": "playwright-cli",
+      "name": "playwright-cli",
+      "description": "Automate browser interactions, test web pages and work with Playwright tests.",
+      "category": "testing",
+      "tags": [
+        "playwright",
+        "cli",
+        "browser"
+      ],
+      "capabilities": [
+        "e2e-testing"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "e2e-testing"
+      ],
+      "summary": "Drive Playwright from the CLI for browser automation and page checks.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "github",
+        "repo": "microsoft/playwright-cli",
+        "path": "skills/playwright-cli",
+        "license": "Apache-2.0"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:10.000Z",
+      "path": "skills/third-party/playwright-cli",
+      "references": {},
+      "aliases": [
+        "playwright cli",
+        "playwright-cli"
+      ],
+      "keywords": [
+        "playwright-cli",
+        "playwright cli",
+        "playwright",
+        "cli",
+        "browser",
+        "e2e-testing",
+        "automate",
+        "interaction",
+        "test",
+        "web",
+        "pag",
+        "work"
+      ],
+      "useWhen": [
+        "playwright-cli",
+        "playwright cli"
+      ],
+      "notWhen": [],
+      "subcategory": "e2e-testing",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "efda75088415ffdb5790bdeda7fa1ce4319a018a561d8d36ce8535572bab56ef",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 28,
+        "summary": 18,
+        "full": 4564,
+        "references": 0
+      }
+    },
+    {
+      "id": "ponytail",
+      "name": "ponytail",
+      "description": "Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read. Use on any coding task (writing, fixing, refactoring, reviewing, choosing dependencies) and when the user says \"ponytail\", \"be lazy\", \"simplest solution\", \"yagni\", or complains about over-engineering or bloat. Levels: lite, full (default), ultra.",
+      "category": "development",
+      "tags": [
+        "minimal",
+        "yagni",
+        "simplicity"
+      ],
+      "capabilities": [
+        "refactoring"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "refactoring"
+      ],
+      "summary": "Smallest change that solves the task when the user asks for ponytail, YAGNI or less over-engineering.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "github",
+        "repo": "DietrichGebert/ponytail",
+        "path": "skills/ponytail",
+        "license": "MIT"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:02.000Z",
+      "path": "skills/third-party/ponytail",
+      "references": {},
+      "aliases": [
+        "ponytail",
+        "yagni"
+      ],
+      "keywords": [
+        "ponytail",
+        "yagni",
+        "over-engineering",
+        "simplest solution",
+        "minimal",
+        "simplicity",
+        "refactoring",
+        "lazy",
+        "senior",
+        "dev",
+        "mode",
+        "smallest",
+        "change",
+        "fully",
+        "solv",
+        "task",
+        "reply",
+        "busy",
+        "human",
+        "understand",
+        "one",
+        "read",
+        "any",
+        "cod",
+        "writ",
+        "fix",
+        "refactor",
+        "review",
+        "choos"
+      ],
+      "useWhen": [
+        "ponytail",
+        "yagni",
+        "over-engineering",
+        "simplest solution",
+        "be lazy",
+        "minimal implementation"
+      ],
+      "notWhen": [],
+      "subcategory": "refactoring",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "7242aefee87351322d90f7b6c6a016979faf59d3fae893de9ee544e5c2400d86",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 100,
+        "summary": 26,
+        "full": 887,
         "references": 0
       }
     },
@@ -1138,6 +2706,45 @@
       "updatedAt": "2026-12-19T08:13:58.000Z",
       "path": "skills/official/procedural-generation",
       "references": {},
+      "aliases": [
+        "procedural generation",
+        "procedural-generation"
+      ],
+      "keywords": [
+        "procedural",
+        "noise",
+        "dungeon",
+        "wfc",
+        "seed",
+        "procedural-generation",
+        "generate",
+        "implement",
+        "content",
+        "such",
+        "terrain",
+        "level",
+        "wave",
+        "function",
+        "collapse",
+        "loot",
+        "tabl",
+        "randomnes"
+      ],
+      "useWhen": [
+        "Use when implementing procedural content generation such as terrain from noise, dungeons and levels, wave function collapse, loot tables or seeded randomness."
+      ],
+      "notWhen": [],
+      "subcategory": "procedural-generation",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "4f1c72a3abf44c267aadaa7159561868f79a400bce4f69f3a45abef1e1d83974",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 55,
         "summary": 26,
@@ -1183,6 +2790,47 @@
       "updatedAt": "2026-12-19T08:16:48.000Z",
       "path": "skills/official/project-planning",
       "references": {},
+      "aliases": [
+        "project planning",
+        "project-planning"
+      ],
+      "keywords": [
+        "planning",
+        "roadmap",
+        "milestones",
+        "backlog",
+        "project-planning",
+        "project",
+        "plann",
+        "turn",
+        "goal",
+        "implementate",
+        "plan",
+        "break",
+        "work",
+        "mileston",
+        "task",
+        "dependency",
+        "estimat",
+        "risk",
+        "acceptance",
+        "criteria"
+      ],
+      "useWhen": [
+        "Use when turning a goal into an implementation plan, roadmap or backlog, breaking work into milestones and tasks with dependencies, estimates, risks and acceptance criteria."
+      ],
+      "notWhen": [],
+      "subcategory": "project-planning",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "fe52682d9c156ff2eacf769c4420385ac5cd42d6df3b9ab99f344453b4880322",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 57,
         "summary": 27,
@@ -1228,6 +2876,49 @@
       "updatedAt": "2026-12-19T08:16:00.000Z",
       "path": "skills/official/rag-systems",
       "references": {},
+      "aliases": [
+        "rag systems",
+        "rag-systems"
+      ],
+      "keywords": [
+        "rag",
+        "embeddings",
+        "vector-db",
+        "reranking",
+        "system",
+        "build",
+        "improv",
+        "retrieval",
+        "augment",
+        "generate",
+        "includ",
+        "document",
+        "ingestion",
+        "chunk",
+        "embedding",
+        "vector",
+        "databas",
+        "hybrid",
+        "search",
+        "rerank",
+        "ground",
+        "answer"
+      ],
+      "useWhen": [
+        "Use when building or improving retrieval-augmented generation (RAG), including document ingestion, chunking, embeddings, vector databases, hybrid search, reranking and grounded answer generation."
+      ],
+      "notWhen": [],
+      "subcategory": "rag",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "e786064a30a69b4ea52e0999e04f65ebba0f4e3aca36d21f9a9a0997a4c374e9",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 55,
         "summary": 29,
@@ -1272,6 +2963,49 @@
       "updatedAt": "2026-12-19T08:12:32.000Z",
       "path": "skills/official/refactoring",
       "references": {},
+      "aliases": [
+        "refactoring"
+      ],
+      "keywords": [
+        "refactor",
+        "technical-debt",
+        "clean-code",
+        "refactoring",
+        "restructur",
+        "exist",
+        "code",
+        "without",
+        "chang",
+        "behaviour",
+        "such",
+        "reduc",
+        "technical",
+        "debt",
+        "extract",
+        "function",
+        "modul",
+        "remov",
+        "duplicate",
+        "decoupl",
+        "component"
+      ],
+      "useWhen": [
+        "Use when restructuring existing code without changing behaviour, such as reducing technical debt, extracting functions or modules, removing duplication or decoupling components."
+      ],
+      "notWhen": [
+        "adding features at the same time"
+      ],
+      "subcategory": "refactoring",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "a5d29f4bc789cd09da17b410b90a06c37a380b0a47e887964a69ec8826f3c6c3",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 54,
         "summary": 24,
@@ -1316,6 +3050,45 @@
       "updatedAt": "2026-12-19T08:14:26.000Z",
       "path": "skills/official/regression-testing",
       "references": {},
+      "aliases": [
+        "regression testing",
+        "regression-testing"
+      ],
+      "keywords": [
+        "regression",
+        "snapshot",
+        "golden-files",
+        "regression-testing",
+        "test",
+        "bug",
+        "been",
+        "fix",
+        "behaviour",
+        "must",
+        "lock",
+        "down",
+        "add",
+        "golden",
+        "choos",
+        "suit",
+        "run",
+        "prevent"
+      ],
+      "useWhen": [
+        "Use when a bug has been fixed or behaviour must be locked down, adding regression tests, snapshot or golden tests, and choosing which suites to run to prevent regressions."
+      ],
+      "notWhen": [],
+      "subcategory": "regression-testing",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "ebbfc912a4dcd2b75b707d10ef7a4fb72e93b402c981ad4110b41f441d201275",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 55,
         "summary": 24,
@@ -1360,6 +3133,49 @@
       "updatedAt": "2026-12-19T08:15:00.000Z",
       "path": "skills/official/research-refine-loop",
       "references": {},
+      "aliases": [
+        "research refine loop",
+        "research-refine-loop"
+      ],
+      "keywords": [
+        "research",
+        "citations",
+        "loop",
+        "research-refine-loop",
+        "refine",
+        "question",
+        "need",
+        "thorough",
+        "iterat",
+        "gather",
+        "draft",
+        "critique",
+        "cit",
+        "primary",
+        "sourc",
+        "until",
+        "acceptance",
+        "criteria",
+        "answer",
+        "round",
+        "limit",
+        "reach"
+      ],
+      "useWhen": [
+        "Use when a question needs thorough research; iterates gather, draft, critique and refine with cited primary sources until acceptance criteria are answered or the round limit is reached."
+      ],
+      "notWhen": [],
+      "subcategory": "research-refine-loop",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "169aaee72e215c4f6af79bd9fbaffc4c4186c3acf384acdb5e4557f91e57db7c",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 59,
         "summary": 27,
@@ -1370,12 +3186,13 @@
     {
       "id": "review-improve-loop",
       "name": "review-improve-loop",
-      "description": "Use when polishing finished work through bounded rounds of independent review followed by targeted fixes, until no blocking findings remain.",
+      "description": "Use when finished work needs review and fixes before handoff, or the user asks to review and improve, polish, self-review, or iterate on review feedback.",
       "category": "loops",
       "tags": [
         "review",
         "loop",
-        "polish"
+        "polish",
+        "handoff"
       ],
       "capabilities": [
         "review-improve-loop"
@@ -1385,14 +3202,15 @@
         "claude-code",
         "codex",
         "cursor",
+        "infaixcode",
         "generic"
       ],
       "dependencies": [
         "code-review"
       ],
       "conflicts": [],
-      "summary": "Up to three rounds of independent review and targeted fixes, stopping when no blocking findings remain.",
-      "version": "1.0.0",
+      "summary": "Bounded independent review and targeted fixes for Claude Code, OpenCode and InfaixCode, stopping when no blocking or should-fix findings remain.",
+      "version": "1.1.0",
       "license": null,
       "source": {
         "type": "official",
@@ -1403,14 +3221,72 @@
       "trust": "trusted",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-19T08:14:52.000Z",
+      "updatedAt": "2026-12-19T10:55:52.000Z",
       "path": "skills/official/review-improve-loop",
-      "references": {},
+      "references": {
+        "hosts": {
+          "file": "references/hosts.md",
+          "when": "dispatching the independent reviewer on Claude Code, OpenCode, InfaixCode or another host",
+          "tokens": 563
+        },
+        "reviewer-brief": {
+          "file": "references/reviewer-brief.md",
+          "when": "starting a review round or briefing a child reviewer",
+          "tokens": 256
+        }
+      },
+      "aliases": [
+        "review and improve",
+        "review and fix",
+        "review improve loop",
+        "review-improve-loop"
+      ],
+      "keywords": [
+        "review",
+        "improve",
+        "polish",
+        "self-review",
+        "handoff",
+        "findings",
+        "blocking",
+        "loop",
+        "review-improve-loop",
+        "finish",
+        "work",
+        "need",
+        "fix",
+        "before",
+        "user",
+        "ask",
+        "self",
+        "iterate",
+        "feedback"
+      ],
+      "useWhen": [
+        "Use when finished work needs review and fixes before handoff, or the user asks to review and improve, polish, self-review, or iterate on review feedback."
+      ],
+      "notWhen": [
+        "failing tests",
+        "review only",
+        "make the tests pass"
+      ],
+      "subcategory": "review-improve-loop",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "infaixcode",
+        "generic"
+      ],
+      "fingerprint": "01bff4a8c460f5e7bf3f2dadfa5ed86426a71b394921fe432fd03914df0f6582",
+      "qualityScore": 1,
       "contextTokens": {
-        "level0": 47,
-        "summary": 26,
-        "full": 327,
-        "references": 0
+        "level0": 50,
+        "summary": 36,
+        "full": 706,
+        "references": 819
       }
     },
     {
@@ -1452,10 +3328,148 @@
       "updatedAt": "2026-12-19T08:13:26.000Z",
       "path": "skills/official/roblox-development",
       "references": {},
+      "aliases": [
+        "roblox development",
+        "roblox-development"
+      ],
+      "keywords": [
+        "roblox",
+        "luau",
+        "rojo",
+        "datastore",
+        "gameplay-systems",
+        "development",
+        "build",
+        "experienc",
+        "includ",
+        "client",
+        "server",
+        "script",
+        "remoteevent",
+        "datastor",
+        "project",
+        "layout",
+        "anti",
+        "exploit",
+        "design"
+      ],
+      "useWhen": [
+        "Use when building Roblox experiences in Luau, including client/server scripts, RemoteEvents, DataStores, Rojo project layout and anti-exploit design."
+      ],
+      "notWhen": [],
+      "subcategory": "roblox",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "56eb3f12db2b656a895b5717c0244a44ec443127079352502e6fb9c4daf1c191",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 53,
         "summary": 26,
         "full": 412,
+        "references": 0
+      }
+    },
+    {
+      "id": "roblox-networking",
+      "name": "roblox-networking",
+      "description": "Roblox client-server networking and anti-exploit: RemoteEvent and RemoteFunction contracts, server authority, rate limits, hit validation and replication. Use when a remote trusts the client, exploiters spam remotes or gain items, or hits register wrongly. Not for Luau basics (`roblox-luau`), saving (`roblox-datastores`) or force and raycast APIs (`roblox-physics`).",
+      "category": "game-development",
+      "tags": [
+        "roblox",
+        "remoteevent",
+        "anti-exploit"
+      ],
+      "capabilities": [
+        "roblox"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [
+        "roblox-development"
+      ],
+      "conflicts": [],
+      "summary": "Roblox RemoteEvent contracts, server authority and anti-exploit checks.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "github",
+        "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+        "path": "skills/other-engines/roblox-networking",
+        "license": "Apache-2.0"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:58.000Z",
+      "path": "skills/third-party/roblox-networking",
+      "references": {},
+      "aliases": [
+        "roblox networking",
+        "roblox-networking"
+      ],
+      "keywords": [
+        "remoteevent",
+        "remotefunction",
+        "roblox networking",
+        "roblox",
+        "anti-exploit",
+        "network",
+        "client",
+        "server",
+        "anti",
+        "exploit",
+        "contract",
+        "authority",
+        "rate",
+        "limit",
+        "hit",
+        "validate",
+        "replicate",
+        "remote",
+        "trust",
+        "exploiter",
+        "spam",
+        "remot"
+      ],
+      "useWhen": [
+        "roblox networking",
+        "remoteevent",
+        "remote event",
+        "remotefunction",
+        "anti-exploit",
+        "anti exploit"
+      ],
+      "notWhen": [
+        "datastore",
+        "Luau basics (roblox-luau), saving (roblox-datastores) or force and raycast APIs (robl"
+      ],
+      "subcategory": "roblox",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "fdcdddfb168137b38fff19eaa488aec266064aa3b9edcbb136f1009261dfaa73",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 103,
+        "summary": 18,
+        "full": 3677,
         "references": 0
       }
     },
@@ -1497,6 +3511,46 @@
       "updatedAt": "2026-12-19T08:14:32.000Z",
       "path": "skills/official/root-cause-debugging",
       "references": {},
+      "aliases": [
+        "root cause debugging",
+        "root-cause-debugging"
+      ],
+      "keywords": [
+        "debugging",
+        "bisect",
+        "stack-trace",
+        "flaky",
+        "root-cause-analysis",
+        "root",
+        "cause",
+        "debugg",
+        "investigat",
+        "bug",
+        "crash",
+        "fail",
+        "test",
+        "exception",
+        "behaviour",
+        "find",
+        "verify",
+        "before",
+        "fix"
+      ],
+      "useWhen": [
+        "Use when investigating a bug, crash, failing test, exception or flaky behaviour to find and verify the root cause before fixing it."
+      ],
+      "notWhen": [],
+      "subcategory": "root-cause-analysis",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "842ba592b881dcf69dbe59e98ddc41e76d0d993b769164ae238954104509ff2b",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 46,
         "summary": 26,
@@ -1543,6 +3597,50 @@
       "updatedAt": "2026-12-19T08:16:38.000Z",
       "path": "skills/official/secure-code-review",
       "references": {},
+      "aliases": [
+        "secure code review",
+        "secure-code-review"
+      ],
+      "keywords": [
+        "security",
+        "owasp",
+        "injection",
+        "auth",
+        "secrets",
+        "security-review",
+        "secure",
+        "code",
+        "review",
+        "vulnerability",
+        "such",
+        "xs",
+        "broken",
+        "authenticate",
+        "authorisate",
+        "secret",
+        "exposure",
+        "unsafe",
+        "deserialisate",
+        "dependency",
+        "risk",
+        "mapp",
+        "category"
+      ],
+      "useWhen": [
+        "Use when reviewing code for security vulnerabilities such as injection, XSS, broken authentication or authorisation, secrets exposure, unsafe deserialisation and dependency risks, mapped to OWASP categories."
+      ],
+      "notWhen": [],
+      "subcategory": "security-review",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "62f13599463ddabe566cae9f0696e493d93c1f60068a8f4eac08a3c6f549ee48",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 63,
         "summary": 27,
@@ -1588,6 +3686,45 @@
       "updatedAt": "2026-12-19T08:12:04.000Z",
       "path": "skills/official/skill-authoring",
       "references": {},
+      "aliases": [
+        "skill authoring",
+        "skill-authoring"
+      ],
+      "keywords": [
+        "skills",
+        "authoring",
+        "skill-md",
+        "meta",
+        "skill-authoring",
+        "skill",
+        "author",
+        "writ",
+        "improv",
+        "agent",
+        "skill.md",
+        "rout",
+        "accurately",
+        "load",
+        "cheaply",
+        "giv",
+        "verifiable",
+        "procedure"
+      ],
+      "useWhen": [
+        "Use when writing or improving an agent skill (SKILL.md) so it routes accurately, loads cheaply and gives the agent a verifiable procedure."
+      ],
+      "notWhen": [],
+      "subcategory": "skill-authoring",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "a11a908abceedf36d3023748a49100bc3180971366168dc956c33eabcbfb9dd2",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 47,
         "summary": 29,
@@ -1639,6 +3776,52 @@
           "tokens": 158
         }
       },
+      "aliases": [
+        "software architecture",
+        "software-architecture"
+      ],
+      "keywords": [
+        "architecture",
+        "design",
+        "adr",
+        "modules",
+        "architecture-design",
+        "software",
+        "system",
+        "feature",
+        "choos",
+        "module",
+        "boundary",
+        "decid",
+        "between",
+        "structural",
+        "approach",
+        "monolith",
+        "v",
+        "servic",
+        "layer",
+        "data",
+        "flow",
+        "before",
+        "implementate"
+      ],
+      "useWhen": [
+        "Use when designing a system or feature architecture, choosing module boundaries, or deciding between structural approaches (monolith vs services, layering, data flow) before implementation."
+      ],
+      "notWhen": [
+        "single-file changes or pure refactors inside one module (use refactoring)"
+      ],
+      "subcategory": "architecture-design",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "8c552f1b02091d894f8bad59994cf9bbbd99a1e514744037b714142c47d46fd6",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 61,
         "summary": 27,
@@ -1682,13 +3865,237 @@
       "trust": "trusted",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-19T08:15:08.000Z",
+      "updatedAt": "2026-12-21T05:16:28.000Z",
       "path": "skills/official/swarm-orchestration",
       "references": {},
+      "aliases": [
+        "swarm orchestration",
+        "swarm-orchestration"
+      ],
+      "keywords": [
+        "multi-agent",
+        "subagents",
+        "parallel",
+        "ownership",
+        "multi-agent-orchestration",
+        "parallel-development",
+        "swarm",
+        "orchestrate",
+        "work",
+        "split",
+        "acros",
+        "multiple",
+        "agent",
+        "subagent",
+        "cover",
+        "role",
+        "assignment",
+        "per",
+        "skill",
+        "selection",
+        "file",
+        "versu",
+        "sequential",
+        "stag",
+        "loop",
+        "limit"
+      ],
+      "useWhen": [
+        "Use when work should be split across multiple agents or subagents, covering role assignment, per-role skill selection, file ownership, parallel versus sequential stages and loop limits."
+      ],
+      "notWhen": [
+        "a swarm when one agent can finish the task in a reasonable time; coordination has real cos"
+      ],
+      "subcategory": "multi-agent-orchestration",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "eda55de71d797ba7dd50141aea777d90510f306d84ac79d74738e9d0df7f6cda",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 65,
         "summary": 28,
-        "full": 451,
+        "full": 496,
+        "references": 0
+      }
+    },
+    {
+      "id": "systematic-debugging",
+      "name": "systematic-debugging",
+      "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+      "category": "debugging",
+      "tags": [
+        "debugging",
+        "superpowers"
+      ],
+      "capabilities": [
+        "root-cause-analysis"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "root-cause-debugging"
+      ],
+      "summary": "Systematic debugging loop when the task asks for that method by name.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "github",
+        "repo": "obra/superpowers",
+        "path": "skills/systematic-debugging",
+        "license": "MIT"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:00.000Z",
+      "path": "skills/third-party/systematic-debugging",
+      "references": {},
+      "aliases": [
+        "systematic debugging",
+        "systematic-debugging"
+      ],
+      "keywords": [
+        "systematic debugging",
+        "debugging",
+        "superpowers",
+        "root-cause-analysis",
+        "systematic",
+        "debugg",
+        "encounter",
+        "any",
+        "bug",
+        "test",
+        "failure",
+        "unexpect",
+        "behavior",
+        "before",
+        "propos",
+        "fix"
+      ],
+      "useWhen": [
+        "systematic debugging",
+        "systematic debug"
+      ],
+      "notWhen": [],
+      "subcategory": "root-cause-analysis",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "24386fd49f2d747422ca021a8b97090118941939f8202342172612e996ed54ac",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 36,
+        "summary": 18,
+        "full": 2384,
+        "references": 0
+      }
+    },
+    {
+      "id": "tdd",
+      "name": "tdd",
+      "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+      "category": "testing",
+      "tags": [
+        "tdd",
+        "red-green-refactor"
+      ],
+      "capabilities": [
+        "unit-testing"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "unit-testing",
+        "test-driven-development"
+      ],
+      "summary": "Test-driven red-green-refactor loop when the task asks to work test-first.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "github",
+        "repo": "mattpocock/skills",
+        "path": "skills/engineering/tdd",
+        "license": "MIT"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:36.000Z",
+      "path": "skills/third-party/tdd",
+      "references": {},
+      "aliases": [
+        "tdd",
+        "red green refactor"
+      ],
+      "keywords": [
+        "tdd",
+        "test-driven",
+        "red-green-refactor",
+        "unit-testing",
+        "test",
+        "driven",
+        "development",
+        "user",
+        "want",
+        "build",
+        "featur",
+        "fix",
+        "bug",
+        "first",
+        "mention",
+        "red",
+        "green",
+        "refactor",
+        "integrate"
+      ],
+      "useWhen": [
+        "tdd",
+        "test-driven",
+        "test driven",
+        "red-green-refactor",
+        "red green refactor"
+      ],
+      "notWhen": [],
+      "subcategory": "unit-testing",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "facf0a6fbd50713e9ae07cacc174f9e06d739158c8571d0f35ee24ca3b7d7ed4",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 44,
+        "summary": 19,
+        "full": 992,
         "references": 0
       }
     },
@@ -1730,6 +4137,47 @@
       "updatedAt": "2026-12-19T08:16:42.000Z",
       "path": "skills/official/technical-documentation",
       "references": {},
+      "aliases": [
+        "technical documentation",
+        "technical-documentation"
+      ],
+      "keywords": [
+        "readme",
+        "api-docs",
+        "changelog",
+        "docstrings",
+        "technical-documentation",
+        "technical",
+        "documentate",
+        "writ",
+        "updat",
+        "such",
+        "readm",
+        "api",
+        "doc",
+        "docstring",
+        "architecture",
+        "decision",
+        "record",
+        "user",
+        "developer",
+        "guid"
+      ],
+      "useWhen": [
+        "Use when writing or updating technical documentation such as READMEs, API docs, docstrings, architecture decision records, changelogs and user or developer guides."
+      ],
+      "notWhen": [],
+      "subcategory": "technical-documentation",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "80152aed31614a83c232979b24e8e6a61a32ee94a5ee33f43759c1ee89815439",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 57,
         "summary": 26,
@@ -1774,10 +4222,134 @@
       "updatedAt": "2026-12-19T08:15:24.000Z",
       "path": "skills/official/technology-comparison",
       "references": {},
+      "aliases": [
+        "technology comparison",
+        "technology-comparison"
+      ],
+      "keywords": [
+        "comparison",
+        "trade-offs",
+        "evaluation",
+        "technology-comparison",
+        "technology",
+        "choos",
+        "between",
+        "framework",
+        "library",
+        "databas",
+        "servic",
+        "approach",
+        "structur",
+        "evidence",
+        "bas",
+        "trade",
+        "off",
+        "need"
+      ],
+      "useWhen": [
+        "Use when choosing between frameworks, libraries, databases, services or approaches and a structured, evidence-based comparison of trade-offs is needed."
+      ],
+      "notWhen": [],
+      "subcategory": "technology-comparison",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "566ff58c69b50246f355530732e99c3814b43e1c56d2c45f1a83e8e5850335b8",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 51,
         "summary": 29,
         "full": 355,
+        "references": 0
+      }
+    },
+    {
+      "id": "test-driven-development",
+      "name": "test-driven-development",
+      "description": "Use when implementing any feature or bugfix, before writing implementation code",
+      "category": "testing",
+      "tags": [
+        "tdd",
+        "superpowers"
+      ],
+      "capabilities": [
+        "unit-testing"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "unit-testing",
+        "tdd"
+      ],
+      "summary": "Write a failing test before implementation when the task asks for TDD.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "github",
+        "repo": "obra/superpowers",
+        "path": "skills/test-driven-development",
+        "license": "MIT"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:33:58.000Z",
+      "path": "skills/third-party/test-driven-development",
+      "references": {},
+      "aliases": [
+        "test driven development",
+        "test-driven-development"
+      ],
+      "keywords": [
+        "tdd",
+        "test-driven-development",
+        "superpowers",
+        "unit-testing",
+        "test",
+        "driven",
+        "development",
+        "implement",
+        "any",
+        "feature",
+        "bugfix",
+        "before",
+        "writ",
+        "implementate",
+        "code"
+      ],
+      "useWhen": [
+        "test-driven-development",
+        "test driven development",
+        "before writing implementation"
+      ],
+      "notWhen": [],
+      "subcategory": "unit-testing",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "442f21e638ba644c516a3ec6385e578294777b410340e11a19aa39f590154275",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 31,
+        "summary": 18,
+        "full": 2395,
         "references": 0
       }
     },
@@ -1822,6 +4394,50 @@
       "updatedAt": "2026-12-19T08:14:48.000Z",
       "path": "skills/official/test-repair-loop",
       "references": {},
+      "aliases": [
+        "test repair loop",
+        "test-repair-loop"
+      ],
+      "keywords": [
+        "tests",
+        "loop",
+        "build",
+        "ci",
+        "test-repair-loop",
+        "iterative-implementation",
+        "test",
+        "repair",
+        "fail",
+        "driven",
+        "green",
+        "iteratively",
+        "run",
+        "diagnos",
+        "fix",
+        "one",
+        "root",
+        "cause",
+        "per",
+        "iterate",
+        "hard",
+        "stopp",
+        "condition"
+      ],
+      "useWhen": [
+        "Use when tests or the build are failing and need to be driven to green iteratively; runs, diagnoses and fixes one root cause per iteration with hard stopping conditions."
+      ],
+      "notWhen": [],
+      "subcategory": "test-repair-loop",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "6ceac9f68457a3b8ba470e56cedfb667bcc8c79ff0980baddb9d54b321412bc4",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 59,
         "summary": 26,
@@ -1868,6 +4484,47 @@
       "updatedAt": "2026-12-19T08:14:10.000Z",
       "path": "skills/official/unit-testing",
       "references": {},
+      "aliases": [
+        "unit testing",
+        "unit-testing"
+      ],
+      "keywords": [
+        "unit-tests",
+        "tdd",
+        "jest",
+        "pytest",
+        "mocking",
+        "unit-testing",
+        "unit",
+        "test",
+        "writ",
+        "improv",
+        "framework",
+        "like",
+        "vitest",
+        "go",
+        "xunit",
+        "includ",
+        "mock",
+        "boundary",
+        "coverage",
+        "gap"
+      ],
+      "useWhen": [
+        "Use when writing or improving unit tests with frameworks like Jest, Vitest, pytest, Go test or xUnit, including TDD, mocking boundaries and coverage gaps."
+      ],
+      "notWhen": [],
+      "subcategory": "unit-testing",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "ba1b5ff541561c6c258cacba65b23b9be5ecd4102c7a4b7f27fd6ae84efdd699",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 47,
         "summary": 28,
@@ -1914,6 +4571,45 @@
       "updatedAt": "2026-12-19T08:13:32.000Z",
       "path": "skills/official/unity-development",
       "references": {},
+      "aliases": [
+        "unity development",
+        "unity-development"
+      ],
+      "keywords": [
+        "unity",
+        "csharp",
+        "game-engine",
+        "scriptableobject",
+        "gameplay-systems",
+        "development",
+        "build",
+        "gam",
+        "c#",
+        "includ",
+        "monobehaviour",
+        "prefab",
+        "new",
+        "input",
+        "system",
+        "physic",
+        "editor",
+        "tool"
+      ],
+      "useWhen": [
+        "Use when building games in Unity with C#, including MonoBehaviours, ScriptableObjects, prefabs, the new Input System, physics and editor tooling."
+      ],
+      "notWhen": [],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "09c23c1305a34e773d567c92b2748e412606accff65ed15a85d703a7cefa94fc",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 51,
         "summary": 30,
@@ -1960,6 +4656,48 @@
       "updatedAt": "2026-12-19T08:13:38.000Z",
       "path": "skills/official/unreal-development",
       "references": {},
+      "aliases": [
+        "unreal development",
+        "unreal-development"
+      ],
+      "keywords": [
+        "unreal",
+        "ue5",
+        "cpp",
+        "blueprints",
+        "gameplay-systems",
+        "development",
+        "develop",
+        "engine",
+        "5",
+        "c++",
+        "blueprint",
+        "includ",
+        "actor",
+        "component",
+        "gameplay",
+        "framework",
+        "uproperty",
+        "ufunction",
+        "reflection",
+        "build",
+        "configurate"
+      ],
+      "useWhen": [
+        "Use when developing with Unreal Engine 5 in C++ or Blueprints, including actors and components, the gameplay framework, UPROPERTY/UFUNCTION reflection and build configuration."
+      ],
+      "notWhen": [],
+      "subcategory": "unreal",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "c752e32637b72374cbc83696c8e7b2a0e8bc1114e426960dd88052b956e75412",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 59,
         "summary": 28,
@@ -2005,10 +4743,312 @@
       "updatedAt": "2026-12-19T08:13:12.000Z",
       "path": "skills/official/ux-analysis",
       "references": {},
+      "aliases": [
+        "ux analysis",
+        "ux-analysis"
+      ],
+      "keywords": [
+        "usability",
+        "heuristics",
+        "user-flow",
+        "onboarding",
+        "ux-analysis",
+        "ux",
+        "analysi",
+        "analys",
+        "user",
+        "experience",
+        "product",
+        "flow",
+        "such",
+        "onboard",
+        "checkout",
+        "setting",
+        "find",
+        "problem",
+        "propose",
+        "prioritis",
+        "improvement"
+      ],
+      "useWhen": [
+        "Use when analysing user experience of a product or flow, such as onboarding, checkout or settings, to find usability problems and propose prioritised improvements."
+      ],
+      "notWhen": [],
+      "subcategory": "ux-analysis",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "aa60bdda329f5418e7748221d8687b123b43d489818ff9933147952d77863774",
+      "qualityScore": 1,
       "contextTokens": {
         "level0": 48,
         "summary": 28,
         "full": 398,
+        "references": 0
+      }
+    },
+    {
+      "id": "verification-before-completion",
+      "name": "verification-before-completion",
+      "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+      "category": "loops",
+      "tags": [
+        "verification",
+        "superpowers"
+      ],
+      "capabilities": [
+        "review-improve-loop"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Run verification commands and confirm output before claiming work is done.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "github",
+        "repo": "obra/superpowers",
+        "path": "skills/verification-before-completion",
+        "license": "MIT"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:02.000Z",
+      "path": "skills/third-party/verification-before-completion",
+      "references": {},
+      "aliases": [
+        "verification before completion",
+        "verification-before-completion"
+      ],
+      "keywords": [
+        "verification before completion",
+        "evidence before assertions",
+        "verification",
+        "superpowers",
+        "review-improve-loop",
+        "verificate",
+        "before",
+        "completion",
+        "about",
+        "claim",
+        "work",
+        "complete",
+        "fix",
+        "pass",
+        "committ",
+        "creat",
+        "pr",
+        "requir",
+        "runn",
+        "command",
+        "confirm",
+        "output",
+        "mak",
+        "any",
+        "succes"
+      ],
+      "useWhen": [
+        "verification-before-completion",
+        "verification before completion",
+        "before claiming",
+        "evidence before assertions"
+      ],
+      "notWhen": [],
+      "subcategory": "review-improve-loop",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "fc9863f81f274b146281f35c7cb1f6a6b6216a95f5fce77ee378564c09e8922d",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 71,
+        "summary": 19,
+        "full": 912,
+        "references": 0
+      }
+    },
+    {
+      "id": "workers-best-practices",
+      "name": "workers-best-practices",
+      "description": "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
+      "category": "infrastructure",
+      "tags": [
+        "cloudflare",
+        "workers",
+        "wrangler"
+      ],
+      "capabilities": [
+        "cloud-infrastructure"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Cloudflare Workers runtime, bindings and Wrangler configuration practices.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "github",
+        "repo": "cloudflare/skills",
+        "path": "skills/workers-best-practices",
+        "license": "Apache-2.0"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:28.000Z",
+      "path": "skills/third-party/workers-best-practices",
+      "references": {},
+      "aliases": [
+        "cloudflare workers",
+        "workers best practices",
+        "workers-best-practices"
+      ],
+      "keywords": [
+        "cloudflare workers",
+        "wrangler",
+        "workers",
+        "cloudflare",
+        "cloud-infrastructure",
+        "worker",
+        "best",
+        "practic",
+        "production",
+        "applicate",
+        "writ",
+        "review",
+        "configur"
+      ],
+      "useWhen": [
+        "cloudflare workers",
+        "cloudflare worker",
+        "wrangler"
+      ],
+      "notWhen": [],
+      "subcategory": "cloud-infrastructure",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "af42ce304f94bb04474d877e9922009b17678877b08dfe55d5ef494ff2ddfbd5",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 44,
+        "summary": 19,
+        "full": 1590,
+        "references": 0
+      }
+    },
+    {
+      "id": "writing-plans",
+      "name": "writing-plans",
+      "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+      "category": "project-management",
+      "tags": [
+        "planning",
+        "superpowers"
+      ],
+      "capabilities": [
+        "project-planning"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [
+        "project-planning"
+      ],
+      "summary": "Turn an approved spec into a multi-step implementation plan.",
+      "version": "0.0.0",
+      "license": "MIT",
+      "source": {
+        "type": "github",
+        "repo": "obra/superpowers",
+        "path": "skills/writing-plans",
+        "license": "MIT"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-19T09:34:00.000Z",
+      "path": "skills/third-party/writing-plans",
+      "references": {},
+      "aliases": [
+        "writing plans",
+        "writing-plans"
+      ],
+      "keywords": [
+        "writing-plans",
+        "write a plan",
+        "planning",
+        "superpowers",
+        "project-planning",
+        "writ",
+        "plan",
+        "spec",
+        "requirement",
+        "multi",
+        "step",
+        "task",
+        "before",
+        "touch",
+        "code"
+      ],
+      "useWhen": [
+        "writing-plans",
+        "writing plans",
+        "write a plan",
+        "write an implementation plan"
+      ],
+      "notWhen": [],
+      "subcategory": "project-planning",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "7c1b90504315b59b12c4d9679547167543872525cc7864539f361174c4d985ef",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 34,
+        "summary": 15,
+        "full": 2577,
         "references": 0
       }
     }

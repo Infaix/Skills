@@ -1,0 +1,22 @@
+{
+  "id": "roblox-networking",
+  "category": "game-development",
+  "tags": ["roblox", "remoteevent", "anti-exploit"],
+  "capabilities": ["roblox"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["roblox networking"],
+  "keywords": ["remoteevent", "remotefunction", "roblox networking"],
+  "useWhen": ["roblox networking", "remoteevent", "remote event", "remotefunction", "anti-exploit", "anti exploit"],
+  "notWhen": ["datastore"],
+  "conflicts": [],
+  "dependencies": ["roblox-development"],
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "summary": "Roblox RemoteEvent contracts, server authority and anti-exploit checks.",
+  "source": {
+    "type": "github",
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/other-engines/roblox-networking",
+    "license": "Apache-2.0"
+  }
+}

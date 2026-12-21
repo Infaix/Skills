@@ -1,0 +1,20 @@
+{
+  "id": "tdd",
+  "category": "testing",
+  "tags": ["tdd", "red-green-refactor"],
+  "capabilities": ["unit-testing"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["tdd", "red green refactor"],
+  "keywords": ["tdd", "test-driven", "red-green-refactor"],
+  "useWhen": ["tdd", "test-driven", "test driven", "red-green-refactor", "red green refactor"],
+  "conflicts": ["unit-testing", "test-driven-development"],
+  "version": "0.0.0",
+  "license": "MIT",
+  "summary": "Test-driven red-green-refactor loop when the task asks to work test-first.",
+  "source": {
+    "type": "github",
+    "repo": "mattpocock/skills",
+    "path": "skills/engineering/tdd",
+    "license": "MIT"
+  }
+}

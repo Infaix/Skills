@@ -7,11 +7,15 @@ import { toLevel0 } from '../core/schema.js';
 import { scanDirectory } from '../registry/indexer.js';
 import { renderLevel0 } from '../registry/registry.js';
 import { bm25Search } from './search.js';
+import { ftsCandidates } from './fts.js';
+import { reciprocalRankFusion } from './fusion.js';
 import { GitHubSource } from './sources/github.js';
+import { normalizeCatalogSkill } from './catalog.js';
 import { SkillsShSource } from './sources/skillssh.js';
+import { WellKnownSource } from './sources/wellknown.js';
 
-export const TIERS = ['installed', 'local', 'catalog', 'skills.sh', 'github'];
-const EXTERNAL_TIERS = new Set(['skills.sh', 'github']);
+export const TIERS = ['installed', 'local', 'catalog', 'well-known', 'skills.sh', 'github'];
+const EXTERNAL_TIERS = new Set(['well-known', 'skills.sh', 'github']);
 
 export class DiscoveryEngine {
   constructor({ registry, projectDir = process.cwd(), offline = false, semantic, http } = {}) {
@@ -22,10 +26,12 @@ export class DiscoveryEngine {
     this.http = http || new HttpClient({ cacheDir: statePaths(this.root).cache, offline });
     this.github = new GitHubSource({ http: this.http });
     this.skillsSh = new SkillsShSource({ http: this.http, github: this.github });
+    this.wellKnown = new WellKnownSource({ http: this.http, origins: this.sources.external?.wellKnown?.origins || [] });
     this.semantic = semantic;
     this.offline = offline;
     this._local = null;
     this._catalog = null;
+    this._searchCache = new Map();
   }
 
   localSkills() {
@@ -43,7 +49,9 @@ export class DiscoveryEngine {
   }
 
   catalog() {
-    if (!this._catalog) this._catalog = readJson(path.join(this.root, 'registry', 'external-catalog.json'), { skills: [] }).skills;
+    if (!this._catalog) {
+      this._catalog = readJson(path.join(this.root, 'registry', 'external-catalog.json'), { skills: [] }).skills.map(normalizeCatalogSkill);
+    }
     return this._catalog;
   }
 
@@ -71,7 +79,10 @@ export class DiscoveryEngine {
       tags = [],
       platform,
       exhaustive = false,
+      backend = process.env.INFAIX_SEARCH || 'bm25',
     } = opts;
+    const cacheKey = JSON.stringify({ query, limit, minResults, goodCoverage, tiers, external, category, capabilities, tags, platform, exhaustive, backend, offline: this.offline });
+    if (this._searchCache.has(cacheKey)) return structuredClone(this._searchCache.get(cacheKey));
     const fullQuery = [query, ...capabilities, ...tags].join(' ');
     // Capabilities and tags widen the query rather than filter: external skills
     // often have only inferred capabilities.
@@ -109,7 +120,15 @@ export class DiscoveryEngine {
       const started = Date.now();
       try {
         let hits;
-        if (tier === 'skills.sh') {
+        if (tier === 'well-known') {
+          if (this.sources.external?.wellKnown?.enabled === false) continue;
+          if (!this.wellKnown.origins.length) {
+            report.push({ tier, skipped: 'no origins configured' });
+            continue;
+          }
+          const docs = await this.wellKnown.search();
+          hits = bm25Search(docs, fullQuery, { limit }).concat(docs.map((d) => ({ doc: d, score: 0, coverage: 0, matched: [] })));
+        } else if (tier === 'skills.sh') {
           if (this.sources.external?.skillsSh?.enabled === false) continue;
           const docs = await this.skillsSh.search(query, { limit });
           hits = bm25Search(docs, fullQuery, { limit }).concat(docs.map((d) => ({ doc: d, score: 0, coverage: 0, matched: [] })));
@@ -118,7 +137,13 @@ export class DiscoveryEngine {
           const docs = await this.github.searchRepos(query, { limit: Math.min(limit, 5) });
           hits = docs.map((d) => ({ doc: d, score: 0, coverage: 0, matched: [] }));
         } else {
-          hits = bm25Search(this.corpus(tier), fullQuery, { limit, filter });
+          const corpus = this.corpus(tier);
+          if (backend === 'fts5' && corpus.length > 200) {
+            const narrowed = await ftsCandidates(corpus, fullQuery, { limit: Math.max(limit * 4, 40) });
+            hits = bm25Search(narrowed || corpus, fullQuery, { limit, filter });
+          } else {
+            hits = bm25Search(corpus, fullQuery, { limit, filter });
+          }
         }
         add(tier, hits);
         report.push({ tier, searched: true, hits: hits.length, ms: Date.now() - started });
@@ -130,11 +155,16 @@ export class DiscoveryEngine {
     // AI-assisted ranking is the last resort, used only when deterministic
     // matching produced nothing convincing.
     let semanticUsed = false;
+    let fusion = null;
     const best = Math.max(0, ...results.map((r) => r.coverage));
     if (this.semantic && best < 0.34) {
       const pool = [...this.registry.all(), ...this.localSkills(), ...this.catalog()];
       const ranked = await this.semantic(query, pool.map(toLevel0));
       semanticUsed = true;
+      fusion = reciprocalRankFusion([
+        results.map((r) => ({ id: r.id, source: 'lexical' })),
+        ranked.map((r) => ({ id: r.id, source: 'semantic' })),
+      ], { limit });
       for (const { id, score } of ranked.slice(0, limit)) {
         const doc = pool.find((d) => d.id === id);
         if (doc) add('semantic', [{ doc, score, coverage: score, matched: [] }]);
@@ -144,16 +174,21 @@ export class DiscoveryEngine {
     // BM25 scores are not comparable across tiers (each corpus has its own
     // idf), so equal coverage falls back to tier priority before raw score.
     const rank = (r) => (tiers.includes(r.tier) ? tiers.indexOf(r.tier) : tiers.length);
+    const fused = fusion ? new Map(fusion.map((f, i) => [f.id, fusion.length - i])) : null;
     const top = results
-      .sort((a, b) => b.coverage - a.coverage || rank(a) - rank(b) || b.score - a.score)
+      .sort((a, b) => (fused ? (fused.get(b.id) || 0) - (fused.get(a.id) || 0) : 0) || b.coverage - a.coverage || rank(a) - rank(b) || b.score - a.score)
       .slice(0, limit);
-    return {
+    const payload = {
       query,
       results: top,
       tiers: report,
       semanticUsed,
+      fusion: fusion ? 'rrf' : null,
+      backend,
       externalRequests: httpStats.requests - before.requests,
       tokens: estimateTokens(renderLevel0(top.map((r) => ({ ...toLevel0(r), description: r.description || '' })))),
     };
+    this._searchCache.set(cacheKey, payload);
+    return structuredClone(payload);
   }
 }

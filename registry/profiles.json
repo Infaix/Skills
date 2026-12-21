@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "profiles": [
+    { "id": "general-software", "description": "General software development.", "boost": ["architecture", "testing", "review", "debug"], "maxBoost": 0.04 },
+    { "id": "infaix-code", "description": "InfaixCode product work.", "boost": ["typescript", "agent", "skill", "opencode"], "maxBoost": 0.05 },
+    { "id": "roblox-planet-0", "description": "Roblox and Planet 0.", "boost": ["roblox", "luau", "rojo", "multiplayer"], "maxBoost": 0.06 },
+    { "id": "godot-shatter-wild", "description": "Godot and Shatter Wild.", "boost": ["godot", "gdscript", "csharp", "multiplayer"], "maxBoost": 0.06 },
+    { "id": "infaix-studio", "description": "Infaix Studio creative and product work.", "boost": ["design", "blender", "video", "frontend"], "maxBoost": 0.05 },
+    { "id": "ai-ml", "description": "AI and machine learning.", "boost": ["llm", "rag", "training", "evaluation", "inference", "pytorch"], "maxBoost": 0.06 },
+    { "id": "robotics-embedded", "description": "Robotics and embedded systems.", "boost": ["robot", "embedded", "firmware", "ros"], "maxBoost": 0.06 },
+    { "id": "web", "description": "Web development.", "boost": ["react", "frontend", "css", "api", "browser"], "maxBoost": 0.05 },
+    { "id": "desktop", "description": "Desktop development.", "boost": ["desktop", "electron", "tauri", "windows"], "maxBoost": 0.05 },
+    { "id": "mobile", "description": "Mobile development.", "boost": ["mobile", "ios", "android", "flutter", "react native", "swift"], "maxBoost": 0.05 },
+    { "id": "creative", "description": "Creative production.", "boost": ["video", "audio", "animation", "blender", "remotion", "sprite"], "maxBoost": 0.06 },
+    { "id": "devops", "description": "DevOps and infrastructure.", "boost": ["ci", "docker", "kubernetes", "terraform", "cloudflare", "deploy"], "maxBoost": 0.05 },
+    { "id": "ponytail", "description": "Optional minimal-code philosophy. Boosts Ponytail skills and does not load them unless the task needs them.", "boost": ["ponytail", "minimal", "smallest change"], "maxBoost": 0.06 }
+  ]
+}

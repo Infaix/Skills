@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 3,
   "phases": ["research", "plan", "design", "implement", "test", "debug", "review", "document", "operate"],
   "capabilities": [
     { "id": "architecture-design", "category": "development", "phase": "design", "strong": ["architecture", "system design", "design the architecture", "module boundaries", "microservices", "monolith", "architect"], "weak": ["design", "structure", "scalable", "layers"] },
@@ -7,10 +7,10 @@
     { "id": "database-development", "category": "development", "phase": "implement", "strong": ["database schema", "sql", "migration", "postgres", "mysql", "sqlite", "mongodb", "orm", "prisma", "index tuning", "query optimisation", "query optimization"], "weak": ["database", "table", "query", "schema"] },
     { "id": "refactoring", "category": "development", "phase": "implement", "strong": ["refactor", "refactoring", "clean up the code", "technical debt", "code smell", "extract function", "decouple"], "weak": ["cleanup", "simplify", "restructure", "legacy"] },
     { "id": "feature-implementation", "category": "development", "phase": "implement", "generic": true, "strong": ["implement a feature", "new feature", "build a feature", "add a feature"], "weak": ["implement", "build", "feature", "add"] },
-    { "id": "frontend-development", "category": "ui", "phase": "implement", "strong": ["react", "vue", "svelte", "next.js", "nextjs", "frontend", "tailwind", "css", "component library", "ui component"], "weak": ["component", "page", "layout", "ui", "button", "form"] },
+    { "id": "frontend-development", "category": "ui", "phase": "implement", "strong": ["react", "vue", "svelte", "next.js", "nextjs", "frontend", "tailwind", "css", "component library", "ui component", "ui design", "design the ui", "improve the ui", "user interface", "ui and ux"], "weak": ["component", "page", "layout", "ui", "button", "form"] },
     { "id": "design-system", "category": "ui", "phase": "design", "strong": ["design system", "design tokens", "component library", "theming", "style guide"], "weak": ["tokens", "theme", "consistent styling"] },
     { "id": "accessibility", "category": "ux", "phase": "review", "strong": ["accessibility", "a11y", "wcag", "screen reader", "aria", "keyboard navigation", "colour contrast", "color contrast"], "weak": ["accessible", "contrast", "focus"] },
-    { "id": "ux-analysis", "category": "ux", "phase": "research", "strong": ["user experience", "ux review", "usability", "user flow", "onboarding flow", "heuristic evaluation", "user journey"], "weak": ["ux", "friction", "users", "flow", "journey"] },
+    { "id": "ux-analysis", "category": "ux", "phase": "research", "strong": ["user experience", "ux review", "usability", "user flow", "onboarding flow", "heuristic evaluation", "user journey", "ux", "ui and ux", "ux and ui"], "weak": ["friction", "users", "flow", "journey"] },
     { "id": "godot", "category": "game-development", "phase": "implement", "strong": ["godot", "gdscript", "godot engine", "tscn"], "weak": [] },
     { "id": "roblox", "category": "game-development", "phase": "implement", "strong": ["roblox", "luau", "roblox studio", "rojo"], "weak": [] },
     { "id": "unity", "category": "game-development", "phase": "implement", "strong": ["unity", "unity3d", "monobehaviour", "monobehavior", "scriptableobject"], "weak": ["c# game"] },
@@ -26,7 +26,7 @@
     { "id": "performance-profiling", "category": "debugging", "phase": "debug", "strong": ["profiling", "profile", "performance", "slow", "latency", "memory leak", "flame graph", "benchmark", "frame rate", "fps drop"], "weak": ["speed up", "optimise", "optimize", "fast", "bottleneck"] },
     { "id": "iterative-implementation", "category": "loops", "phase": "implement", "strong": ["iterate until", "iterative", "keep going until", "loop until", "incrementally"], "weak": ["iterate", "repeat", "until"] },
     { "id": "test-repair-loop", "category": "loops", "phase": "test", "strong": ["make the tests pass", "failing tests", "failing test", "tests are failing", "tests fail", "until tests pass", "test and fix", "red green", "fix the build", "build is broken", "ci is red"], "weak": ["green"] },
-    { "id": "review-improve-loop", "category": "loops", "phase": "review", "strong": ["review and improve", "improve the code", "polish", "self-review", "iterate on feedback"], "weak": ["improve", "quality"] },
+    { "id": "review-improve-loop", "category": "loops", "phase": "review", "strong": ["review and improve", "review and fix", "improve the code", "polish", "self-review", "iterate on feedback", "iterate on review feedback"], "weak": ["improve", "quality"] },
     { "id": "code-review", "category": "development", "phase": "review", "strong": ["code review", "review this pr", "review the pull request", "review my code", "review the diff"], "weak": ["review", "pr", "pull request", "diff"] },
     { "id": "research-refine-loop", "category": "loops", "phase": "research", "strong": ["research and refine", "deep research", "investigate thoroughly", "literature review"], "weak": ["research", "investigate"] },
     { "id": "multi-agent-orchestration", "category": "swarms", "phase": "plan", "strong": ["multi-agent", "swarm", "subagents", "sub-agents", "parallel agents", "orchestrate agents", "agent team", "delegate to agents"], "weak": ["agents", "parallel", "delegate", "coordinate"] },
@@ -47,7 +47,7 @@
     { "id": "technical-documentation", "category": "documentation", "phase": "document", "strong": ["write documentation", "readme", "api docs", "docstrings", "jsdoc", "changelog", "architecture decision record", "adr", "user guide"], "weak": ["document", "docs", "explain in writing"] },
     { "id": "project-planning", "category": "project-management", "phase": "plan", "strong": ["project plan", "roadmap", "milestones", "break down the work", "implementation plan", "estimate", "sprint", "backlog"], "weak": ["plan", "tasks", "scope", "prioritise", "prioritize"] },
     { "id": "creative-media", "category": "creative-production", "phase": "implement", "strong": ["video editing", "motion graphics", "animation", "remotion", "after effects", "sprite sheet", "illustration", "audio production"], "weak": ["video", "animate", "art"] },
-    { "id": "skill-routing", "category": "skill-ecosystem", "phase": "plan", "strong": ["which skill", "find a skill", "select skills", "route skills", "skill router"], "weak": ["skill", "skills"] },
+    { "id": "skill-routing", "category": "skill-ecosystem", "phase": "plan", "strong": ["which skill", "find a skill", "select skills", "route skills", "skill router", "find a github skill", "github skill", "search for a skill", "find skills", "find a skill on github"], "weak": ["skill", "skills"] },
     { "id": "skill-authoring", "category": "skill-ecosystem", "phase": "implement", "strong": ["create a skill", "write a skill", "new skill", "generate a skill", "skill.md"], "weak": ["skill"] }
   ],
   "trivial": [

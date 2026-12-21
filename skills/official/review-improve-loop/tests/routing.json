@@ -1,0 +1,12 @@
+{
+  "shouldRoute": [
+    "review and improve this code until no blocking findings remain",
+    "polish this finished work with a self-review loop",
+    "iterate on review feedback and fix the issues"
+  ],
+  "shouldNotRoute": [
+    "review this pull request for readability and missing tests",
+    "make the failing tests pass",
+    "review this PR for security vulnerabilities like SQL injection and XSS"
+  ]
+}

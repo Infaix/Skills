@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-19T09:31:05.586Z",
+  "groups": [
+    {
+      "id": "name:performance-optimization",
+      "kind": "same-name",
+      "default": "addyosmani/agent-skills/performance-optimization",
+      "members": [
+        "addyosmani/agent-skills/performance-optimization",
+        "gamedev-skills/awesome-gamedev-agent-skills/performance-optimization"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:test-driven-development",
+      "kind": "same-name",
+      "default": "addyosmani/agent-skills/test-driven-development",
+      "members": [
+        "addyosmani/agent-skills/test-driven-development",
+        "obra/superpowers/test-driven-development"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:angular-developer",
+      "kind": "same-name",
+      "default": "affaan-m/ECC/angular-developer",
+      "members": [
+        "affaan-m/ECC/angular-developer",
+        "angular/skills/angular-developer"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:benchmark",
+      "kind": "same-name",
+      "default": "affaan-m/ECC/benchmark",
+      "members": [
+        "affaan-m/ECC/benchmark",
+        "garrytan/gstack/benchmark"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:design-system",
+      "kind": "same-name",
+      "default": "affaan-m/ECC/design-system",
+      "members": [
+        "affaan-m/ECC/design-system",
+        "nextlevelbuilder/ui-ux-pro-max-skill/design-system"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:docker-patterns",
+      "kind": "same-name",
+      "default": "j4flmao/agent-skills/docker-patterns",
+      "members": [
+        "j4flmao/agent-skills/docker-patterns",
+        "affaan-m/ECC/docker-patterns"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:golang-patterns",
+      "kind": "same-name",
+      "default": "affaan-m/ECC/golang-patterns",
+      "members": [
+        "affaan-m/ECC/golang-patterns",
+        "j4flmao/agent-skills/golang-patterns"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:prompt-optimizer",
+      "kind": "same-name",
+      "default": "affaan-m/ECC/prompt-optimizer",
+      "members": [
+        "affaan-m/ECC/prompt-optimizer",
+        "getsentry/skills/prompt-optimizer"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:security-review",
+      "kind": "same-name",
+      "default": "getsentry/skills/security-review",
+      "members": [
+        "getsentry/skills/security-review",
+        "affaan-m/ECC/security-review"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:brand-guidelines",
+      "kind": "same-name",
+      "default": "getsentry/skills/brand-guidelines",
+      "members": [
+        "getsentry/skills/brand-guidelines",
+        "anthropics/skills/brand-guidelines"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:doc-coauthoring",
+      "kind": "same-name",
+      "default": "anthropics/skills/doc-coauthoring",
+      "members": [
+        "anthropics/skills/doc-coauthoring",
+        "getsentry/skills/doc-coauthoring"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:frontend-design",
+      "kind": "same-name",
+      "default": "anthropics/skills/frontend-design",
+      "members": [
+        "anthropics/skills/frontend-design",
+        "steipete/agent-scripts/frontend-design"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:mcp-builder",
+      "kind": "same-name",
+      "default": "anthropics/skills/mcp-builder",
+      "members": [
+        "anthropics/skills/mcp-builder",
+        "microsoft/skills/mcp-builder"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:skill-creator",
+      "kind": "same-name",
+      "default": "anthropics/skills/skill-creator",
+      "members": [
+        "anthropics/skills/skill-creator",
+        "microsoft/skills/skill-creator"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:handoff",
+      "kind": "same-name",
+      "default": "AshExplained/roblox-skills/handoff",
+      "members": [
+        "AshExplained/roblox-skills/handoff",
+        "mattpocock/skills/handoff"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:roblox-studio-workflow",
+      "kind": "same-name",
+      "default": "AshExplained/roblox-skills/roblox-studio-workflow",
+      "members": [
+        "AshExplained/roblox-skills/roblox-studio-workflow",
+        "gamedev-skills/awesome-gamedev-agent-skills/roblox-studio-workflow"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:wrangler",
+      "kind": "same-name",
+      "default": "cloudflare/skills/wrangler",
+      "members": [
+        "cloudflare/skills/wrangler",
+        "steipete/agent-scripts/wrangler"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:swift-concurrency-expert",
+      "kind": "same-name",
+      "default": "Dimillian/Skills/swift-concurrency-expert",
+      "members": [
+        "Dimillian/Skills/swift-concurrency-expert",
+        "steipete/agent-scripts/swift-concurrency-expert"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:swiftui-liquid-glass",
+      "kind": "same-name",
+      "default": "Dimillian/Skills/swiftui-liquid-glass",
+      "members": [
+        "Dimillian/Skills/swiftui-liquid-glass",
+        "steipete/agent-scripts/swiftui-liquid-glass"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:swiftui-performance-audit",
+      "kind": "same-name",
+      "default": "Dimillian/Skills/swiftui-performance-audit",
+      "members": [
+        "Dimillian/Skills/swiftui-performance-audit",
+        "steipete/agent-scripts/swiftui-performance-audit"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:swiftui-view-refactor",
+      "kind": "same-name",
+      "default": "Dimillian/Skills/swiftui-view-refactor",
+      "members": [
+        "Dimillian/Skills/swiftui-view-refactor",
+        "steipete/agent-scripts/swiftui-view-refactor"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:godot-animation",
+      "kind": "same-name",
+      "default": "gamedev-skills/awesome-gamedev-agent-skills/godot-animation",
+      "members": [
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-animation",
+        "EL4CTEO/godot-skills/godot-animation"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:godot-audio",
+      "kind": "same-name",
+      "default": "gamedev-skills/awesome-gamedev-agent-skills/godot-audio",
+      "members": [
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-audio",
+        "EL4CTEO/godot-skills/godot-audio"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:godot-csharp",
+      "kind": "same-name",
+      "default": "EL4CTEO/godot-skills/godot-csharp",
+      "members": [
+        "EL4CTEO/godot-skills/godot-csharp",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-csharp"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:godot-gdscript",
+      "kind": "same-name",
+      "default": "EL4CTEO/godot-skills/godot-gdscript",
+      "members": [
+        "EL4CTEO/godot-skills/godot-gdscript",
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-gdscript",
+        "j4flmao/agent-skills/godot-gdscript"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:godot-physics",
+      "kind": "same-name",
+      "default": "gamedev-skills/awesome-gamedev-agent-skills/godot-physics",
+      "members": [
+        "gamedev-skills/awesome-gamedev-agent-skills/godot-physics",
+        "EL4CTEO/godot-skills/godot-physics"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:roblox-luau",
+      "kind": "same-name",
+      "default": "EL4CTEO/roblox-skills/roblox-luau",
+      "members": [
+        "EL4CTEO/roblox-skills/roblox-luau",
+        "gamedev-skills/awesome-gamedev-agent-skills/roblox-luau"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:roblox-networking",
+      "kind": "same-name",
+      "default": "gamedev-skills/awesome-gamedev-agent-skills/roblox-networking",
+      "members": [
+        "gamedev-skills/awesome-gamedev-agent-skills/roblox-networking",
+        "EL4CTEO/roblox-skills/roblox-networking"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:roblox-physics",
+      "kind": "same-name",
+      "default": "EL4CTEO/roblox-skills/roblox-physics",
+      "members": [
+        "EL4CTEO/roblox-skills/roblox-physics",
+        "gamedev-skills/awesome-gamedev-agent-skills/roblox-physics"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:roblox-ui",
+      "kind": "same-name",
+      "default": "EL4CTEO/roblox-skills/roblox-ui",
+      "members": [
+        "EL4CTEO/roblox-skills/roblox-ui",
+        "gamedev-skills/awesome-gamedev-agent-skills/roblox-ui"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:prototype",
+      "kind": "same-name",
+      "default": "mattpocock/skills/prototype",
+      "members": [
+        "mattpocock/skills/prototype",
+        "emilkowalski/skills/prototype"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:input-systems",
+      "kind": "same-name",
+      "default": "gamedev-skills/awesome-gamedev-agent-skills/input-systems",
+      "members": [
+        "gamedev-skills/awesome-gamedev-agent-skills/input-systems",
+        "j4flmao/agent-skills/input-systems"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:gstack",
+      "kind": "same-name",
+      "default": "garrytan/gstack/gstack",
+      "members": [
+        "garrytan/gstack/gstack",
+        "garrytan/gstack/gstack"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:digital-twin",
+      "kind": "same-name",
+      "default": "garrytan/gstack/digital-twin",
+      "members": [
+        "garrytan/gstack/digital-twin",
+        "MengTo/Skills/digital-twin"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:qa",
+      "kind": "same-name",
+      "default": "j4flmao/agent-skills/qa",
+      "members": [
+        "j4flmao/agent-skills/qa",
+        "garrytan/gstack/qa"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:retro",
+      "kind": "same-name",
+      "default": "mattpocock/skills/retro",
+      "members": [
+        "mattpocock/skills/retro",
+        "garrytan/gstack/retro"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:code-review",
+      "kind": "same-name",
+      "default": "j4flmao/agent-skills/code-review",
+      "members": [
+        "j4flmao/agent-skills/code-review",
+        "getsentry/skills/code-review",
+        "mattpocock/skills/code-review"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "name:animation-systems",
+      "kind": "same-name",
+      "default": "j4flmao/agent-skills/animation-systems",
+      "members": [
+        "j4flmao/agent-skills/animation-systems",
+        "MengTo/Skills/animation-systems"
+      ],
+      "note": "Same skill name from different publishers. Keep alternatives when the instructions differ."
+    },
+    {
+      "id": "desc:emilkowalski/skills/animate-expo|expo/skills/expo-animation",
+      "kind": "description-overlap",
+      "similarity": 1,
+      "members": [
+        "emilkowalski/skills/animate-expo",
+        "expo/skills/expo-animation"
+      ],
+      "default": "emilkowalski/skills/animate-expo"
+    },
+    {
+      "id": "desc:anthropics/skills/doc-coauthoring|getsentry/skills/doc-coauthoring",
+      "kind": "description-overlap",
+      "similarity": 1,
+      "members": [
+        "anthropics/skills/doc-coauthoring",
+        "getsentry/skills/doc-coauthoring"
+      ],
+      "default": "anthropics/skills/doc-coauthoring"
+    },
+    {
+      "id": "desc:anthropics/skills/mcp-builder|microsoft/skills/mcp-builder",
+      "kind": "description-overlap",
+      "similarity": 0.9,
+      "members": [
+        "anthropics/skills/mcp-builder",
+        "microsoft/skills/mcp-builder"
+      ],
+      "default": "anthropics/skills/mcp-builder"
+    },
+    {
+      "id": "desc:emilkowalski/skills/ask-emil|mattpocock/skills/ask-matt",
+      "kind": "description-overlap",
+      "similarity": 1,
+      "members": [
+        "emilkowalski/skills/ask-emil",
+        "mattpocock/skills/ask-matt"
+      ],
+      "default": "mattpocock/skills/ask-matt"
+    }
+  ]
+}

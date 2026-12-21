@@ -1,0 +1,15 @@
+{
+  "id": "security-review",
+  "version": "1.0.0",
+  "description": "Threat model, static review, dependency and licence checks, remediation and verification. No imported script is executed.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 4, "maxAgents": 2, "budgetTokens": 160000 },
+  "roles": {
+    "reviewer": { "responsibility": "Model threats and review code, dependencies and licences.", "capabilities": ["security-review", "licence-audit"], "taskPhases": ["review"], "maxSkills": 2, "readOnly": true },
+    "fixer": { "responsibility": "Remediate confirmed findings and re-check them.", "capabilities": ["security-review"], "taskPhases": ["implement", "test"], "maxSkills": 1 }
+  },
+  "stages": [
+    { "id": "review", "roles": ["reviewer"] },
+    { "id": "remediate", "roles": ["fixer"], "when": { "keywords": ["fix", "remediate", "patch"] } }
+  ]
+}

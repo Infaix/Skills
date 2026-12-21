@@ -12,16 +12,15 @@
       "readOnly": true
     },
     "developer": {
-      "responsibility": "Address blocking findings only; defer nits.",
+      "responsibility": "Apply the reviewer's findings: fix blocking first, then should-fix, in the files under review; list nits without chasing them. Do not start another review.",
       "capabilities": ["review-improve-loop"],
       "taskPhases": ["implement"],
-      "maxSkills": 2,
-      "owns": ["src/**"]
+      "maxSkills": 2
     }
   },
   "stages": [
     { "id": "review", "roles": ["reviewer"], "parallel": false },
     { "id": "improve", "roles": ["developer"], "parallel": false }
   ],
-  "loops": [{ "id": "review-improve", "between": ["reviewer", "developer"], "maxIterations": 3, "noProgressLimit": 1, "stopWhen": "no blocking findings remain" }]
+  "loops": [{ "id": "review-improve", "between": ["reviewer", "developer"], "maxIterations": 3, "noProgressLimit": 1, "stopWhen": "no blocking or should-fix findings remain" }]
 }

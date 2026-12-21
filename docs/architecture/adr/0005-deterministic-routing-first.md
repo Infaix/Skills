@@ -9,7 +9,7 @@ Skill Router delegates routing to the model through prompt instructions. Ultron 
 
 ## Decision
 
-Route with capability extraction, project traits, BM25 over metadata and a weighted evaluator. Use semantic retrieval only when lexical coverage is poor and a hook is configured. Never call a model during routing by default. The router may answer "no skill", "use", "combine", "import", "extend" or "generate", and generation is never triggered by one failed local search.
+Route with capability extraction, project traits, BM25 over metadata and a weighted evaluator. Inspect full skill text only for a bounded shortlist. Use semantic retrieval only when lexical coverage is poor and a hook is configured. Never call a model during routing by default. The router answers `ROUTE`, `AMBIGUOUS` or `NO_ROUTE`. Generation is never triggered by one failed local search.
 
 ## Consequences
 

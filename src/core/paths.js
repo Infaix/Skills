@@ -27,6 +27,7 @@ export function statePaths(root) {
     lock: path.join(base, 'infaix.lock.json'),
     feedback: path.join(base, 'feedback.jsonl'),
     approvals: path.join(base, 'approvals.jsonl'),
+    security: path.join(base, 'security.jsonl'),
   };
 }
 

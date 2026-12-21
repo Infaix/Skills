@@ -1,0 +1,19 @@
+{
+  "id": "product-development",
+  "version": "1.0.0",
+  "description": "Product discovery, requirements, design, architecture, prototype, implementation and QA.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 8, "maxAgents": 4, "budgetTokens": 280000 },
+  "roles": {
+    "product": { "responsibility": "Turn the idea into requirements and a scoped plan.", "capabilities": ["project-planning", "ux-analysis"], "taskPhases": ["research", "plan"], "maxSkills": 2, "readOnly": true },
+    "designer": { "responsibility": "Shape the interface and flows.", "capabilities": ["frontend-development", "ux-analysis"], "taskPhases": ["design"], "maxSkills": 2, "readOnly": true },
+    "builder": { "responsibility": "Prototype and implement the scoped product slice.", "capabilities": ["architecture-design"], "taskPhases": ["implement"], "maxSkills": 2 },
+    "qa": { "responsibility": "Check the slice against the requirements.", "capabilities": ["e2e-testing", "accessibility"], "taskPhases": ["test", "review"], "maxSkills": 2, "readOnly": true }
+  },
+  "stages": [
+    { "id": "discover", "roles": ["product"] },
+    { "id": "design", "roles": ["designer"], "when": { "keywords": ["ui", "ux", "design", "interface", "screen"] } },
+    { "id": "build", "roles": ["builder"] },
+    { "id": "qa", "roles": ["qa"], "when": { "keywords": ["test", "qa", "accessibility", "verify"] } }
+  ]
+}

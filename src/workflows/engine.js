@@ -1,7 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readJson } from '../core/paths.js';
-import { extractCapabilities, loadTaxonomy } from '../router/capabilities.js';
+import { extractCapabilities, isTrivialTask, loadTaxonomy } from '../router/capabilities.js';
+
+function stageApplies(stage, task, taskCaps) {
+  if (!stage.when) return true;
+  const text = String(task || '').toLowerCase();
+  if (stage.when.keywords?.length && !stage.when.keywords.some((k) => text.includes(String(k).toLowerCase()))) return false;
+  if (stage.when.capabilities?.length && !stage.when.capabilities.some((c) => taskCaps.some((cap) => cap.id === c))) return false;
+  return true;
+}
 
 export function listWorkflows(root) {
   const dir = path.join(root, 'workflows');
@@ -30,7 +38,7 @@ export function validateWorkflow(w) {
     if (!loop.stopWhen) errors.push(`loop "${loop.id}" needs a stopWhen validation criterion`);
   }
   for (const stage of w.stages || []) {
-    for (const role of stage.roles) if (!w.roles?.[role]) errors.push(`stage "${stage.id}" references unknown role "${role}"`);
+    for (const role of stage.roles || []) if (!w.roles?.[role]) errors.push(`stage "${stage.id}" references unknown role "${role}"`);
   }
   if (errors.length) throw new Error(`Invalid workflow "${w.id}": ${errors.join('; ')}`);
   return true;
@@ -41,7 +49,55 @@ export function validateWorkflow(w) {
  * its responsibilities: its own capabilities plus task capabilities in the
  * phases it owns.
  */
+export function shouldRefuseSwarm(task, workflow) {
+  if (workflow?.id === 'skill-resolve') return false;
+  const multi = workflow?.mode === 'hybrid' || workflow?.mode === 'parallel' || (workflow?.stages || []).some((stage) => stage.parallel);
+  if (!multi) return false;
+  if (isTrivialTask(task)) return true;
+  const caps = extractCapabilities(task);
+  const words = String(task || '').trim().split(/\s+/).filter(Boolean).length;
+  return words <= 8 && caps.length <= 1;
+}
+
+export function workflowGates(workflow) {
+  if (workflow?.gates?.length) return workflow.gates;
+  const gates = [];
+  const parallel = (workflow?.stages || []).some((stage) => stage.parallel);
+  const review = Object.values(workflow?.roles || {}).some((role) => (role.capabilities || []).includes('code-review') || /review/i.test(role.responsibility || ''));
+  if (parallel) gates.push({ id: 'ownership', type: 'ownership', when: 'before-parallel' });
+  if (review) gates.push({ id: 'review', type: 'review', when: 'before-merge', readOnly: true });
+  if (parallel || review) gates.push({ id: 'merge', type: 'merge', when: 'after-review' });
+  return gates;
+}
+
+export function ownershipConflicts(roles) {
+  const ownership = new FileOwnership();
+  const conflicts = [];
+  for (const [name, role] of Object.entries(roles || {})) {
+    if (role.readOnly || !(role.owns || []).length) continue;
+    const claim = ownership.claim(name, role.owns);
+    if (!claim.granted) conflicts.push(...claim.conflicts.map((c) => ({ ...c, role: name })));
+  }
+  return conflicts;
+}
+
 export async function planWorkflow(task, workflow, router, opts = {}) {
+  if (!opts.forceSwarm && shouldRefuseSwarm(task, workflow)) {
+    return {
+      workflow: workflow.id,
+      task,
+      mode: 'single',
+      refused: true,
+      reason: 'A simple task stays single-agent; swarm coordination is not worth the cost.',
+      stages: [],
+      roles: {},
+      loops: [],
+      limits: workflow.limits,
+      gates: [],
+      totalSkillTokens: 0,
+      safeguards: ['Simple tasks never produce a multi-agent plan.'],
+    };
+  }
   const taxonomy = loadTaxonomy();
   const taskCaps = extractCapabilities(task, taxonomy);
   const roles = {};
@@ -62,19 +118,31 @@ export async function planWorkflow(task, workflow, router, opts = {}) {
       readOnly: Boolean(role.readOnly),
     };
   }
+  const stages = (workflow.stages || []).filter((stage) => stageApplies(stage, task, taskCaps));
+  const activeRoles = new Set(stages.flatMap((stage) => stage.roles || []));
+  for (const name of Object.keys(roles)) {
+    if (workflow.stages?.length && !activeRoles.has(name)) delete roles[name];
+  }
+  const conflicts = ownershipConflicts(roles);
+  if (conflicts.length) {
+    throw new Error(`Parallel roles claim overlapping paths: ${conflicts.map((c) => `${c.role} vs ${c.heldBy} on ${c.path}`).join('; ')}`);
+  }
   return {
     workflow: workflow.id,
     task,
     mode: workflow.mode,
-    stages: workflow.stages,
+    stages,
     roles,
     loops: workflow.loops || [],
     limits: workflow.limits,
+    gates: workflowGates(workflow),
+    ownership: 'exclusive',
     totalSkillTokens,
     safeguards: [
       'Each role may only modify files it has claimed; readOnly roles never write.',
       `Global iteration cap: ${workflow.limits.maxIterations}; every loop has its own cap and stop criterion.`,
       'A loop stops early when the same failure repeats without progress.',
+      'Parallel writers use isolated worktrees; merge waits for an independent review gate.',
     ],
   };
 }

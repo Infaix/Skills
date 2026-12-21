@@ -1,0 +1,34 @@
+{
+  "id": "skill-resolve",
+  "description": "Uncovered skill search: find candidates, evaluate licence and security, recommend inspect or generate. Never installs.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 1, "maxAgents": 3, "budgetTokens": 40000 },
+  "roles": {
+    "search": {
+      "responsibility": "Search installed, local, catalogue, skills.sh and GitHub for a skill that covers the gap.",
+      "capabilities": ["skill-routing", "github-discovery"],
+      "taskPhases": ["research"],
+      "maxSkills": 2,
+      "readOnly": true
+    },
+    "evaluate": {
+      "responsibility": "Evaluate licence, security and fit. Do not install.",
+      "capabilities": ["licence-audit", "security-review"],
+      "taskPhases": ["review"],
+      "maxSkills": 2,
+      "readOnly": true
+    },
+    "recommend": {
+      "responsibility": "Recommend inspect, approve or generate. Never install without a human decision.",
+      "capabilities": ["skill-routing"],
+      "taskPhases": ["plan"],
+      "maxSkills": 1,
+      "readOnly": true
+    }
+  },
+  "stages": [
+    { "id": "search", "roles": ["search"], "parallel": false },
+    { "id": "evaluate", "roles": ["evaluate"], "parallel": false },
+    { "id": "recommend", "roles": ["recommend"], "parallel": false }
+  ]
+}

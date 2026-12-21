@@ -1,0 +1,19 @@
+{
+  "id": "software-development",
+  "version": "1.0.0",
+  "description": "Brainstorm, specify, design, plan, implement with tests, review and verify. Stages without a matching task signal are skipped.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 8, "maxAgents": 4, "budgetTokens": 240000 },
+  "roles": {
+    "discovery": { "responsibility": "Clarify the problem and constraints before design.", "capabilities": ["project-planning"], "taskPhases": ["research", "plan"], "maxSkills": 2, "readOnly": true },
+    "architect": { "responsibility": "Choose structure and interfaces.", "capabilities": ["architecture-design"], "taskPhases": ["design"], "maxSkills": 2, "readOnly": true },
+    "developer": { "responsibility": "Implement the smallest change that meets the spec, with tests.", "capabilities": ["unit-testing"], "taskPhases": ["implement", "test"], "maxSkills": 2 },
+    "reviewer": { "responsibility": "Review and verify before the work is called done.", "capabilities": ["code-review"], "taskPhases": ["review"], "maxSkills": 2, "readOnly": true }
+  },
+  "stages": [
+    { "id": "discover", "roles": ["discovery"], "when": { "keywords": ["brainstorm", "requirement", "plan", "feature", "build"] } },
+    { "id": "design", "roles": ["architect"], "when": { "capabilities": ["architecture-design"] } },
+    { "id": "build", "roles": ["developer"] },
+    { "id": "verify", "roles": ["reviewer"], "when": { "keywords": ["review", "verify", "done", "merge"] } }
+  ]
+}

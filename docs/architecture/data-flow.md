@@ -24,7 +24,7 @@ sequenceDiagram
     Router->>Eval: score shortlisted candidates (Level 1)
     Router->>Router: set cover, conflicts, dependencies, plan
     opt capabilities uncovered and external allowed
-      Router->>Disc: search local, catalogue, skills.sh
+      Router->>Disc: search local, catalogue, well-known, skills.sh
       Disc->>Ext: metadata query (cached)
       Disc-->>Router: candidates to inspect, never auto-installed
     end
@@ -131,7 +131,7 @@ flowchart TD
   loop -->|retry allowed| stages
 ```
 
-Worktree isolation for parallel writers is planned; today file ownership detects conflicts but does not create worktrees.
+Parallel writers can be isolated in git worktrees. File ownership still detects overlapping claims before work starts, and merge waits for the review gate.
 
 ## Evolution and benchmarking feedback loop
 

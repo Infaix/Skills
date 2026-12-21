@@ -1,0 +1,20 @@
+{
+  "id": "verification-before-completion",
+  "category": "loops",
+  "tags": ["verification", "superpowers"],
+  "capabilities": ["review-improve-loop"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["verification before completion"],
+  "keywords": ["verification before completion", "evidence before assertions"],
+  "useWhen": ["verification-before-completion", "verification before completion", "before claiming", "evidence before assertions"],
+  "conflicts": [],
+  "version": "0.0.0",
+  "license": "MIT",
+  "summary": "Run verification commands and confirm output before claiming work is done.",
+  "source": {
+    "type": "github",
+    "repo": "obra/superpowers",
+    "path": "skills/verification-before-completion",
+    "license": "MIT"
+  }
+}

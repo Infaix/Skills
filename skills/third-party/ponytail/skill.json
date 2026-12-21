@@ -1,0 +1,21 @@
+{
+  "id": "ponytail",
+  "category": "development",
+  "tags": ["minimal", "yagni", "simplicity"],
+  "capabilities": ["refactoring"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["ponytail", "yagni"],
+  "keywords": ["ponytail", "yagni", "over-engineering", "simplest solution"],
+  "useWhen": ["ponytail", "yagni", "over-engineering", "simplest solution", "be lazy", "minimal implementation"],
+  "notWhen": [],
+  "conflicts": ["refactoring"],
+  "version": "0.0.0",
+  "license": "MIT",
+  "summary": "Smallest change that solves the task when the user asks for ponytail, YAGNI or less over-engineering.",
+  "source": {
+    "type": "github",
+    "repo": "DietrichGebert/ponytail",
+    "path": "skills/ponytail",
+    "license": "MIT"
+  }
+}

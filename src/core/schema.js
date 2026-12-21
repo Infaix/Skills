@@ -48,13 +48,13 @@ export function validateSkillMeta(meta) {
   else if (meta.description.length < 40) warnings.push('description is very short; routing quality will suffer');
   if (meta.category && !CATEGORIES.includes(meta.category)) errors.push(`unknown category "${meta.category}"`);
   if (!meta.category) warnings.push('category missing');
-  for (const field of ['tags', 'capabilities', 'platforms', 'dependencies', 'conflicts']) {
+  for (const field of ['tags', 'capabilities', 'platforms', 'dependencies', 'conflicts', 'aliases', 'keywords', 'useWhen', 'notWhen', 'projectCompatibility', 'environments']) {
     if (meta[field] !== undefined && !Array.isArray(meta[field])) errors.push(`${field} must be an array`);
   }
   if (!meta.capabilities?.length) warnings.push('no capabilities declared');
   if (!meta.version) warnings.push('version missing');
   // Official skills inherit the repository licence.
-  if (!meta.license && meta.collection !== 'official') warnings.push('license missing');
+  if ((!meta.license || meta.license === 'undeclared') && meta.collection !== 'official') warnings.push('license missing');
   if (meta.collection && !(meta.collection in COLLECTIONS)) errors.push(`unknown collection "${meta.collection}"`);
 
   return { valid: errors.length === 0, errors, warnings };
@@ -70,6 +70,8 @@ export function toLevel0(meta) {
     tags: meta.tags || [],
     capabilities: meta.capabilities || [],
     platforms: meta.platforms || [],
+    version: meta.version || null,
+    trust: meta.trust || null,
   };
 }
 

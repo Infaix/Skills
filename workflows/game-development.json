@@ -1,0 +1,17 @@
+{
+  "id": "game-development",
+  "version": "1.0.0",
+  "description": "Game design, architecture, gameplay, assets, testing and performance.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 6, "maxAgents": 3, "budgetTokens": 220000 },
+  "roles": {
+    "designer": { "responsibility": "Define the mechanic and the engine constraints.", "capabilities": ["gameplay-systems"], "taskPhases": ["design", "plan"], "maxSkills": 2, "readOnly": true },
+    "developer": { "responsibility": "Implement gameplay in the project's engine.", "capabilities": ["gameplay-systems"], "taskPhases": ["implement"], "maxSkills": 2 },
+    "tester": { "responsibility": "Test the mechanic and check performance.", "capabilities": ["unit-testing", "performance-profiling"], "taskPhases": ["test", "debug"], "maxSkills": 2, "readOnly": true }
+  },
+  "stages": [
+    { "id": "design", "roles": ["designer"] },
+    { "id": "implement", "roles": ["developer"] },
+    { "id": "test", "roles": ["tester"], "when": { "keywords": ["test", "performance", "fps", "bug"] } }
+  ]
+}

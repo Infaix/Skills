@@ -121,6 +121,21 @@ async function buildTools(root) {
         return JSON.stringify(r, null, 1);
       },
     }),
+    infaix_bench: tool({
+      description: 'Score recorded with-skill and without-skill runs. Does not call a model, install skills or rewrite them.',
+      args: {
+        payload: z.string().describe('JSON object { skill, suite, runs } as used by `bench import`'),
+      },
+      async execute(args, ctx) {
+        const data = JSON.parse(args.payload);
+        if (!Array.isArray(data.runs)) return 'payload.runs must be an array of recorded runs';
+        const result = ecoFor(ctx.sessionID, ctx.directory).benchmark.analyseRuns(data.runs, {
+          skill: data.skill || null,
+          suite: data.suite || 'imported',
+        });
+        return JSON.stringify(result, null, 1);
+      },
+    }),
     infaix_feedback: tool({
       description: 'Record how useful the selected skills were after finishing a task. Improves future routing; never edits skills.',
       args: {

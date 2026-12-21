@@ -154,9 +154,9 @@ Execution-trace analysis systems beyond OpenJarvis traces and Ultron memories. S
 |---|---|---|
 | Format | `SKILL.md` plus `skill.json` sidecar, validated by `validateSkillMeta` | `skill.json` duplicates fields that the spec allows in `metadata`; Level 0 omits version and trust |
 | Storage | JSON index, JSON lockfile, JSONL logs, file cache | No SQLite or FTS5; acceptable at current scale, revisit on measured need |
-| Routing | Capability taxonomy, BM25, evaluator, set cover, conflicts, dependencies, "no skill" decision | Semantic retrieval is only an optional hook; the clarification gate is absent |
-| Lifecycle | Quarantine install, approve, pin, update, rollback, fork, export | No revocation list; no project profiles or project pins |
-| Security | Static scanner, licence allowlist, trust by collection, approval log | No security event log beyond approvals; no revocation |
-| Learning | Feedback, health labels, A/B benchmark, gated evolution | Benchmark needs a user-supplied runner; no trace import from hosts |
-| Integrations | OpenCode 2.6.4 plugin and commands | No Claude Code or InfaixCode adapter |
+| Routing | Capability taxonomy, BM25, evaluator, set cover, conflicts, dependencies, "no skill" decision, metadata gates for approved third-party skills | Semantic retrieval is only an optional hook |
+| Lifecycle | Quarantine install, approve, pin, update, rollback, fork, export, revocation, project pins | Commit hashes are recorded on new GitHub installs |
+| Security | Static scanner, licence allowlist, trust by collection, approval log, symlink refusal, security event log | Scanner remains pattern-based |
+| Learning | Feedback, health labels, A/B benchmark, gated evolution, trace import, local runner, skill comparison | Live host benchmarks stay opt-in |
+| Integrations | OpenCode plugin plus host install for Cursor, Claude Code, OpenCode and an InfaixCode fallback | Native InfaixCode tool names are unpublished |
 | Language and tests | JavaScript, `node:test`, zero runtime dependencies | Brief suggests TypeScript, Vitest, Zod; see ADR 0003 and ADR 0004 |

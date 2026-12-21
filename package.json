@@ -21,9 +21,11 @@
   "scripts": {
     "test": "node --test \"tests/*.test.js\"",
     "bench": "node bench/token-benchmark.js",
+    "bench:route": "node bench/routing-benchmark.js",
     "index": "node src/cli.js index",
     "catalog:refresh": "node src/cli.js catalog refresh",
-    "validate": "node src/cli.js validate"
+    "validate": "node src/cli.js validate",
+    "ui": "node src/cli.js ui"
   },
   "engines": {
     "node": ">=20"

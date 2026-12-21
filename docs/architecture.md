@@ -4,7 +4,7 @@
 task ──► Router ──► capabilities ──► Discovery ──► Evaluator ──► set cover ──► plan
            │                            │                                     │
            └─ trivial? → "none"         └─ tiers: installed → local →          └─ Loader (L2, explicit)
-                                           catalogue → skills.sh → GitHub
+                                           catalogue → well-known → skills.sh → GitHub
 
 execution records ──► Feedback ──► Evolution (optional) ──► draft ──► validate ──► benchmark ──► approve
                           │
@@ -28,11 +28,12 @@ Each module is a separate class with its own file, and all of them share one `Re
 | Skill optimisation (health labels) | `SkillHealth`, `src/optimization/health.js` |
 | Skill benchmarking | `SkillBenchmark`, `src/benchmark/benchmark.js` |
 | Installation and management | `SkillManager`, `src/manager/manager.js` |
+| Inventory, coverage and profiles | `src/inventory`, `src/coverage`, `src/profiles` |
 | Skill execution records | `FeedbackStore`, `src/execution/feedback.js` |
 
 The router and the health report read metadata only. Full `SKILL.md` content is read by the loader, and only for skills that were explicitly selected.
 
-`createEcosystem({ root, projectDir, offline, semantic, http })` in `src/index.js` wires every component to one registry root. All state (HTTP cache, backups, lockfile, feedback and approvals logs) lives in `<root>/.infaix/`.
+`createEcosystem({ root, projectDir, offline, semantic, http })` in `src/index.js` wires every component to one registry root. All state (HTTP cache, backups, lockfile, feedback, approvals and security logs) lives in `<root>/.infaix/`.
 
 ## Registry (`src/registry`)
 
@@ -64,6 +65,7 @@ Precision rules:
 `DiscoveryEngine.search` walks the tiers in order and stops as soon as 3 results cover at least 50% of the query terms. Search is BM25 over metadata fields, weighted name/id 3, tags/capabilities 2.5, category 1.5, description 1.
 
 - `external: "auto" | "never" | "always"`. `--offline` skips network tiers entirely.
+- **Well-known** reads `/.well-known/agent-skills/index.json`, then `/.well-known/skills/index.json`, from configured origins. Origins default to empty, so this tier stays idle until an origin is added.
 - **skills.sh** returns ids and install counts but no descriptions. Install counts are displayed but never scored.
 - **GitHub** uses the unauthenticated REST API (or `GITHUB_TOKEN`) and ranged `raw.githubusercontent.com` requests for the first 4 KB of a `SKILL.md`. Repositories are never cloned or downloaded in full.
 - **Semantic fallback** runs only when the best coverage is below 0.34, and only if `semantic` is enabled.
@@ -90,14 +92,14 @@ Hard rejects: a blocking security finding, or an engine mismatch with the detect
 
 `route(task, opts)`:
 
-1. Trivial check, then capability extraction. If no non-generic capability is found, the decision is `none`.
-2. Candidate search per capability, followed by evaluation.
+1. Trivial check, then capability extraction. Project engine traits can activate a specialist capability when the task is about that project. If no non-generic capability is found, the outcome is `NO_ROUTE`, or `AMBIGUOUS` when the task is underspecified.
+2. Metadata search, negative-trigger rejection, evaluation, and a bounded body check of the shortlist only.
 3. Greedy weighted set cover within a token budget, which yields the smallest set covering the capabilities.
-4. Conflict resolution over each pair once. A user-selected skill (`--select`) always wins; `--disable` removes skills before selection.
+4. Conflict and overlap resolution. A user-selected skill (`--select`) always wins; `--disable` removes skills before selection.
 5. Dependency resolution (for example `test-repair-loop` pulls in `root-cause-debugging`).
-6. A plan ordered by phase: `single`, `parallel` (same phase), `sequential`, or `hybrid`. Conditional steps come from skill dependencies.
+6. A plan ordered by phase: `single`, `parallel` (same phase), `sequential`, or `hybrid`.
 
-The result reports `selected`, `rejected` with reasons, `uncovered` capabilities, suggestions (external candidates to inspect, or generation), and token costs per level. Nothing is installed or executed.
+The result reports `outcome` (`ROUTE`, `AMBIGUOUS`, `NO_ROUTE`), `selected`, `rejected` with reasons, `uncovered` capabilities, budget, suggestions, and token costs. `decision` remains `skills` or `none`. Nothing is installed or executed. See [skill router](architecture/skill-router.md).
 
 ## Generator (`src/generator/generator.js`)
 
@@ -135,7 +137,7 @@ A workflow declares roles, each with capabilities and task phases, plus a loop p
 - `FileOwnership` gives each file a single writer, preventing conflicting edits in a swarm.
 - `LoopController` stops on success, on no progress, at the iteration limit or when the budget is exhausted.
 
-Shipped workflows: `feature-swarm` (researcher, architect, developer, tester, reviewer, coordinator), `test-repair-loop`, `research-refine-loop` and `review-improve-loop`.
+Shipped workflows: `feature-swarm` (researcher, architect, developer, tester, reviewer, coordinator), `test-repair-loop`, `research-refine-loop`, `review-improve-loop` and `skill-resolve`.
 
 ## Loading (`src/execution/loader.js`)
 

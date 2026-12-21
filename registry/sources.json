@@ -31,6 +31,37 @@
       "notes": "Minimal-code philosophy skills; ships OpenCode commands and plugin. Includes per-platform copies of the same skills; only canonical paths are harvested.",
       "include": "^skills/"
     },
+    { "repo": "mattpocock/skills", "kind": "skill-collection", "include": "^skills/", "notes": "Engineering skills. MIT." },
+    { "repo": "addyosmani/agent-skills", "kind": "skill-collection", "include": "^skills/", "notes": "Production engineering skills. MIT." },
+    { "repo": "affaan-m/ECC", "kind": "skill-collection", "include": "^skills/", "notes": "Canonical skills/ tree only. Translations and agent-folder mirrors are excluded. MIT." },
+    { "repo": "garrytan/gstack", "kind": "skill-collection", "exclude": "^(test|qm)/", "notes": "MIT. Test fixtures excluded." },
+    { "repo": "steipete/agent-scripts", "kind": "skill-collection", "include": "^skills/", "notes": "MIT." },
+    { "repo": "jsmastery-pro/skills", "kind": "skill-collection", "include": "^skills/", "notes": "MIT." },
+    { "repo": "Dimillian/Skills", "kind": "skill-collection", "notes": "Codex skills at repository root. MIT." },
+    { "repo": "Graphify-Labs/graphify", "kind": "skill-collection", "include": "^skills/", "notes": "Apache-2.0." },
+    { "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "kind": "skill-collection", "include": "^\\.claude/skills/", "notes": "One canonical copy. Repository licence Apache-2.0; a nested ui-styling licence needs file-level review before adaptation." },
+    { "repo": "Leonxlnx/taste-skill", "kind": "skill-collection", "include": "^skills/", "notes": "MIT." },
+    { "repo": "pbakaus/impeccable", "kind": "skill-collection", "include": "^\\.agents/skills/impeccable/", "notes": "Apache-2.0. Agent-folder mirrors excluded." },
+    { "repo": "emilkowalski/skills", "kind": "skill-collection", "include": "^skills/", "notes": "MIT." },
+    { "repo": "MengTo/Skills", "kind": "skill-collection", "include": "^agent-skills/", "notes": "MIT." },
+    { "repo": "huggingface/skills", "kind": "skill-collection", "include": "^skills/", "notes": "Apache-2.0." },
+    { "repo": "microsoft/skills", "kind": "skill-collection", "include": "^\\.github/(skills|plugins/)", "notes": "MIT." },
+    { "repo": "google/skills", "kind": "skill-collection", "include": "^skills/", "notes": "Apache-2.0." },
+    { "repo": "expo/skills", "kind": "skill-collection", "include": "^plugins/", "notes": "MIT." },
+    { "repo": "getsentry/skills", "kind": "skill-collection", "include": "^skills/", "notes": "Apache-2.0." },
+    { "repo": "cloudflare/skills", "kind": "skill-collection", "include": "^skills/", "notes": "Apache-2.0." },
+    { "repo": "microsoft/playwright-cli", "kind": "skill-collection", "include": "^skills/", "notes": "Official Playwright CLI skill. Apache-2.0." },
+    { "repo": "lackeyjb/playwright-skill", "kind": "skill-collection", "include": "^skills/", "notes": "MIT." },
+    { "repo": "browserbase/skills", "kind": "skill-collection", "include": "^skills/", "notes": "No repository LICENSE; each skill ships an MIT LICENSE.txt." },
+    { "repo": "gamedev-skills/awesome-gamedev-agent-skills", "kind": "skill-collection", "include": "^skills/", "notes": "Apache-2.0. Includes Godot C# and Roblox networking." },
+    { "repo": "EL4CTEO/godot-skills", "kind": "skill-collection", "include": "^skills/", "notes": "Godot 4.8 including C#. MIT. Skills reference helper scripts; scripts are never run during discovery." },
+    { "repo": "EL4CTEO/roblox-skills", "kind": "skill-collection", "include": "^skills/", "notes": "MIT." },
+    { "repo": "AshExplained/roblox-skills", "kind": "skill-collection", "notes": "MIT. Skills live at repository root." },
+    { "repo": "doorlessai/stickman-video-director", "kind": "skill-collection", "include": "^skills/", "notes": "MIT. kaomei/stickman-video-director is an identical mirror and is not catalogued." },
+    { "repo": "mromidev/claude-animated-shorts", "kind": "skill", "notes": "MIT." },
+    { "repo": "0x0funky/agent-sprite-forge", "kind": "skill-collection", "include": "^skills/", "notes": "MIT. Skills depend on each other's scripts." },
+    { "repo": "Vincentwei1021/video-shotcraft", "kind": "skill", "notes": "Apache-2.0." },
+    { "repo": "j4flmao/agent-skills", "kind": "skill-collection", "include": "^skills/", "exclude": "exploit-development|binary-exploitation|malware-analysis|redteam-operations", "notes": "MIT. Offensive operational skills are excluded from harvest." },
     {
       "repo": "github/awesome-copilot",
       "kind": "mixed: skills, agents, instructions, prompts, plugins",
@@ -40,6 +71,7 @@
   ],
   "external": {
     "skillsSh": { "enabled": true, "searchUrl": "https://skills.sh/api/search?q={query}" },
-    "githubSearch": { "enabled": true }
+    "githubSearch": { "enabled": true },
+    "wellKnown": { "enabled": true, "origins": [] }
   }
 }

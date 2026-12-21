@@ -1,0 +1,20 @@
+{
+  "id": "writing-plans",
+  "category": "project-management",
+  "tags": ["planning", "superpowers"],
+  "capabilities": ["project-planning"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["writing plans"],
+  "keywords": ["writing-plans", "write a plan"],
+  "useWhen": ["writing-plans", "writing plans", "write a plan", "write an implementation plan"],
+  "conflicts": ["project-planning"],
+  "version": "0.0.0",
+  "license": "MIT",
+  "summary": "Turn an approved spec into a multi-step implementation plan.",
+  "source": {
+    "type": "github",
+    "repo": "obra/superpowers",
+    "path": "skills/writing-plans",
+    "license": "MIT"
+  }
+}

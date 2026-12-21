@@ -1,6 +1,33 @@
 import { tokenize } from '../core/text.js';
+import { readJson, REPO_ROOT } from '../core/paths.js';
+import path from 'node:path';
 
-const FIELD_WEIGHTS = { name: 3, id: 3, tags: 2.5, capabilities: 2.5, category: 1.5, description: 1 };
+const FIELD_WEIGHTS = {
+  name: 3,
+  id: 3,
+  aliases: 3,
+  tags: 2.5,
+  capabilities: 2.5,
+  keywords: 2,
+  useWhen: 2,
+  category: 1.5,
+  subcategory: 1.5,
+  description: 1,
+};
+
+let synonymsCache;
+export function loadSynonyms(file = path.join(REPO_ROOT, 'registry', 'synonyms.json')) {
+  if (!synonymsCache || synonymsCache.file !== file) synonymsCache = { file, map: readJson(file, {}) };
+  return synonymsCache.map;
+}
+
+export function expandSynonyms(terms, map = loadSynonyms()) {
+  const extra = [];
+  for (const term of terms) {
+    for (const alt of map[term] || []) extra.push(...tokenize(alt));
+  }
+  return [...new Set(extra.filter((t) => !terms.includes(t)))];
+}
 const K1 = 1.2;
 const B = 0.75;
 
@@ -35,7 +62,7 @@ function buildIndex(docs) {
   return { postings, lengths, avgLen, n: docs.length };
 }
 
-export function bm25Search(docs, query, { limit = 10, filter } = {}) {
+export function bm25Search(docs, query, { limit = 10, filter, synonyms = true } = {}) {
   if (!docs.length) return [];
   let index = indexCache.get(docs);
   if (!index) {
@@ -43,17 +70,23 @@ export function bm25Search(docs, query, { limit = 10, filter } = {}) {
     indexCache.set(docs, index);
   }
   const terms = [...new Set(tokenize(query))];
+  // Synonyms widen recall. Coverage still counts only the original query terms
+  // so tier cut-offs and existing discovery ranking stay comparable.
+  const scoreTerms = synonyms ? [...terms, ...expandSynonyms(terms)] : terms;
   const scores = new Map();
   const matched = new Map();
-  for (const term of terms) {
+  for (const term of scoreTerms) {
     const list = index.postings.get(term);
     if (!list) continue;
     const idf = Math.log(1 + (index.n - list.length + 0.5) / (list.length + 0.5));
+    const original = terms.includes(term);
     for (const [i, f] of list) {
       const norm = f + K1 * (1 - B + (B * index.lengths[i]) / index.avgLen);
-      scores.set(i, (scores.get(i) || 0) + idf * ((f * (K1 + 1)) / norm));
-      if (!matched.has(i)) matched.set(i, []);
-      matched.get(i).push(term);
+      scores.set(i, (scores.get(i) || 0) + idf * ((f * (K1 + 1)) / norm) * (original ? 1 : 0.6));
+      if (original) {
+        if (!matched.has(i)) matched.set(i, []);
+        matched.get(i).push(term);
+      }
     }
   }
   const maxPossible = terms.length ? terms.length * Math.log(1 + index.n) * (K1 + 1) : 1;
@@ -62,9 +95,9 @@ export function bm25Search(docs, query, { limit = 10, filter } = {}) {
       doc: docs[i],
       score,
       // Fraction of query terms matched: a scale-free signal for tier cut-offs.
-      coverage: matched.get(i).length / (terms.length || 1),
+      coverage: (matched.get(i)?.length || 0) / (terms.length || 1),
       normalized: Math.min(1, score / maxPossible),
-      matched: matched.get(i),
+      matched: matched.get(i) || [],
     }))
     .filter((r) => !filter || filter(r.doc))
     .sort((a, b) => b.score - a.score)

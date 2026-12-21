@@ -2,6 +2,7 @@ import path from 'node:path';
 import { parseFrontmatter } from '../../core/frontmatter.js';
 import { tokensFromBytes } from '../../core/tokens.js';
 import { inferCapabilities, inferCategory } from '../../router/capabilities.js';
+import { declaredLicence, readInfaixMetadata } from '../../registry/infaix-meta.js';
 
 const API = 'https://api.github.com';
 const RAW = 'https://raw.githubusercontent.com';
@@ -9,6 +10,16 @@ const FRONTMATTER_BYTES = 4096;
 
 // Identifies what kinds of agent resources a repository contains from its file
 // tree alone. Repositories are never cloned to answer this.
+export function detectSkillLayout(paths) {
+  const skills = paths.filter((p) => /(^|\/)SKILL\.md$/.test(p));
+  const hermes = skills.filter((p) => /^skills\/[^/]+\/[^/]+\/SKILL\.md$/.test(p));
+  const openclaw = skills.filter((p) => /^skills\/[^/]+\/SKILL\.md$/.test(p));
+  if (hermes.length && openclaw.length) return { layout: 'mixed', hermes: hermes.length, openclaw: openclaw.length };
+  if (hermes.length) return { layout: 'hermes', hermes: hermes.length, openclaw: 0 };
+  if (openclaw.length) return { layout: 'openclaw', hermes: 0, openclaw: openclaw.length };
+  return { layout: skills.length ? 'other' : 'none', hermes: 0, openclaw: 0 };
+}
+
 export function classifyTree(paths) {
   const has = (re) => paths.filter((p) => re.test(p));
   const kinds = {
@@ -21,7 +32,10 @@ export function classifyTree(paths) {
     tool: has(/(^|\/)mcp\.json$|(^|\/)\.mcp\.json$|(^|\/)hooks\/[^/]+\.(json|js|sh)$/),
     command: has(/(^|\/)commands?\/[^/]+\.md$/),
   };
-  return Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, { count: v.length, sample: v.slice(0, 5) }]));
+  return {
+    ...Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, { count: v.length, sample: v.slice(0, 5) }])),
+    layout: detectSkillLayout(paths),
+  };
 }
 
 export class GitHubSource {
@@ -31,6 +45,12 @@ export class GitHubSource {
 
   repoMeta(repo) {
     return this.http.get(`${API}/repos/${repo}`, { json: true });
+  }
+
+  async resolveCommit(repo, ref) {
+    const target = encodeURIComponent(ref || 'HEAD');
+    const commit = await this.http.get(`${API}/repos/${repo}/commits/${target}`, { json: true });
+    return commit.sha;
   }
 
   async tree(repo, ref) {
@@ -47,18 +67,28 @@ export class GitHubSource {
   async skillMeta(repo, ref, file, { size, license, kindHint = 'skill' } = {}) {
     const head = await this.raw(repo, ref, file, { range: FRONTMATTER_BYTES });
     const { data } = parseFrontmatter(head);
+    const infaix = readInfaixMetadata(data);
     const dir = path.posix.dirname(file);
-    const name = String(data.name || path.posix.basename(dir));
+    const name = String(data.name || infaix.id || path.posix.basename(dir));
+    const declared = data.license || infaix.license || null;
     const meta = {
       id: `${repo}/${name}`,
       name,
-      description: String(data.description || '').trim(),
-      tags: [],
-      platforms: ['generic'],
+      description: String(data.description || infaix.description || '').trim(),
+      tags: infaix.tags || [],
+      platforms: infaix.platforms?.length ? infaix.platforms : ['generic'],
       kind: kindHint,
-      source: { type: 'github', repo, ref, path: dir, url: `https://github.com/${repo}/tree/${ref}/${dir}`, license: data.license || license || null },
-      license: data.license || license || null,
-      version: data.metadata?.version || data.version || null,
+      source: {
+        type: 'github',
+        repo,
+        ref,
+        path: dir,
+        url: `https://github.com/${repo}/tree/${ref}/${dir}`,
+        license: declaredLicence(declared),
+        repoLicense: license || null,
+      },
+      license: declaredLicence(declared),
+      version: infaix.version || data.metadata?.version || data.version || null,
       trust: 'untrusted',
       installed: false,
       contextTokens: { full: tokensFromBytes(size) },
@@ -98,6 +128,7 @@ export class GitHubSource {
       stars: meta.stargazers_count,
       description: meta.description,
       resources: classifyTree(paths),
+      layout: detectSkillLayout(paths),
       skills: results.filter((r) => !r.error),
       errors: results.filter((r) => r.error),
     };
@@ -105,8 +136,11 @@ export class GitHubSource {
 
   // Repository-level search: returns repositories, not skills. Their contents are
   // only classified (one tree call) if the caller shortlists them.
-  async searchRepos(query, { limit = 5 } = {}) {
-    const q = encodeURIComponent(`${query} in:name,description,readme (topic:agent-skills OR topic:claude-skills OR "SKILL.md")`);
+  async searchRepos(query, { limit = 5, skillsOnly = true } = {}) {
+    const scoped = skillsOnly
+      ? `${query} in:name,description,readme (topic:agent-skills OR topic:claude-skills OR "SKILL.md")`
+      : `${query} in:name,description,readme`;
+    const q = encodeURIComponent(scoped);
     const res = await this.http.get(`${API}/search/repositories?q=${q}&sort=updated&per_page=${limit}`, { json: true, ttl: 6 * 60 * 60 * 1000 });
     return (res.items || []).map((r) => ({
       id: `github:${r.full_name}`,
@@ -129,6 +163,7 @@ export class GitHubSource {
     const blobs = tree.entries.filter((e) => e.type === 'blob' && e.path.startsWith(prefix) && e.size <= maxBytes).slice(0, maxFiles);
     const files = {};
     for (const b of blobs) files[b.path.slice(prefix.length)] = await this.raw(repo, tree.ref, b.path);
-    return { files, ref: tree.ref, treeSha: tree.sha };
+    const commit = await this.resolveCommit(repo, tree.ref).catch(() => null);
+    return { files, ref: tree.ref, treeSha: tree.sha, commit };
   }
 }

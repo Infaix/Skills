@@ -40,7 +40,7 @@ export class SkillGenerator {
     const caps = extractCapabilities(`${need} ${opts.description || ''}`).map((c) => c.id);
 
     // Search again before creating anything.
-    const found = await this.discovery.search(need, { tiers: ['installed', 'local', 'catalog', 'skills.sh'], limit: 5, capabilities: caps, external });
+    const found = await this.discovery.search(need, { tiers: ['installed', 'local', 'catalog', 'skills.sh', 'github'], limit: 5, capabilities: caps, external, exhaustive: true });
     const strong = found.results.filter((r) => r.coverage >= EXISTING_COVERAGE);
     const installedCovering = this.registry.all().filter((s) => caps.length && caps.every((c) => s.capabilities.includes(c)));
     if (!force && (installedCovering.length || strong.length)) {

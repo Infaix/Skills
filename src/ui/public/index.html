@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infaix Skills</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <header>
+    <h1>Infaix Skills</h1>
+    <p>Local registry, health, quarantine and benchmarks. Writes go through the same approval paths as the CLI.</p>
+  </header>
+  <nav>
+    <button type="button" data-view="skills" aria-current="page">Skills</button>
+    <button type="button" data-view="health">Health</button>
+    <button type="button" data-view="quarantine">Quarantine</button>
+    <button type="button" data-view="benchmarks">Benchmarks</button>
+    <button type="button" data-view="security">Security</button>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

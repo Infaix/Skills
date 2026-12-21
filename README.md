@@ -2,24 +2,32 @@
 
 An intelligent skill ecosystem for AI coding agents. Instead of loading every skill into the context window, Infaix Skills discovers, evaluates and routes to the smallest set of skills a task actually needs, and loads their instructions only at execution time. When a task doesn't need a skill, it says so.
 
-- **Registry**: lightweight metadata for 44 official skills across 17 categories.
-- **Discovery**: tiered metadata search across installed skills, local skill folders, a harvested catalogue of 543 external skills, skills.sh and GitHub. External tiers are queried only when local results are weak.
+- **Registry**: lightweight metadata for 44 official skills and 13 approved third-party skills across 17 categories. New imports still enter quarantine until a human approves them.
+- **Discovery**: tiered metadata search across installed skills, local skill folders, a harvested catalogue of external skills, well-known skill indexes, skills.sh and GitHub. External tiers are queried only when local results are weak.
 - **Evaluator**: a 10-criterion score. Popularity is never a factor.
-- **Router**: capability extraction, set cover, conflict and dependency resolution, and phase-ordered plans (single, parallel, sequential or hybrid), including a "no skill needed" decision.
+- **Router**: metadata-first staged retrieval, set cover, conflict and dependency resolution, context budgets, and a three-way outcome (`ROUTE`, `AMBIGUOUS`, `NO_ROUTE`). Full instructions stay unloaded until execution.
 - **Generator**: drafts a new skill only when search and extension both fail, then requires approval.
 - **Manager**: install into quarantine, approve, pin, update, roll back, fork and export, with attribution preserved.
 - **Execution feedback**: records outcomes and queues poorly performing skills for human review. It never rewrites skills.
-- **Workflows**: swarm and loop definitions with mandatory iteration limits and stop conditions.
-- **OpenCode integration**: a native V2 plugin with a V1 fallback.
+- **Workflows**: swarm and loop definitions with mandatory iteration limits and stop conditions. Stages can be skipped when the task does not need them. Simple tasks stay single-agent. Parallel writers can use isolated worktrees, with review before merge.
+- **Library**: inventory, provenance, capability coverage, comparison groups and project profiles. Profiles boost ranking and never hide a required skill.
+- **Host exposure**: OpenCode plugin plus `host install` for Cursor, Claude Code, OpenCode and a portable InfaixCode fallback. Each host gets only the router skill.
 
 Zero runtime dependencies. Requires Node.js 20 or later.
 
 ## Quick start
 
 ```bash
-npm test                                   # 60 tests
-node src/cli.js route "add a REST endpoint with integration tests"
-node src/cli.js route "rename this variable"        # -> no skill needed
+npm test
+node src/cli.js coverage "Godot C#"
+node src/cli.js inventory
+node src/cli.js route "add a REST endpoint with integration tests" --inspect
+node src/cli.js route "design the UI and UX for a settings page"
+node src/cli.js resolve "find a GitHub skill for terratest module testing"
+node src/cli.js route "rename this variable"        # -> NO_ROUTE
+node src/cli.js host install --host cursor --scope project
+node src/cli.js ui
+node src/cli.js bench route                        # routing gold set
 node src/cli.js search "godot multiplayer" --external never
 node src/cli.js load api-design            # level 2: full instructions
 npm run bench                              # token benchmark
@@ -33,16 +41,16 @@ Measured over 35 benchmark tasks (6 of which need no skill), estimating about 4 
 
 | Scope | Load everything | Metadata only | Selective (average) |
 |---|---|---|---|
-| Installed (44 skills) | 17,800 | 2,382 | 654 |
-| Ecosystem (587 skills) | 1,307,679 | 35,242 | 654 |
+| Installed (57 skills) | see `npm run bench` | metadata only | selective |
+| Ecosystem (catalogue + installed) | see `npm run bench` | metadata only | selective |
 
-The selective figure is router overhead (274 tokens) plus loaded instructions (380). It doesn't grow with the size of the catalogue: savings against loading everything are 96.3% for the installed set and 99.95% for the full ecosystem.
+The selective figure is router overhead plus loaded instructions. It does not grow with catalogue size. Approved third-party skills route only when the task matches their metadata. Quarantined imports are not loaded. Run `npm run bench` for the current token counts.
 
 ## Lazy loading
 
 | Level | Content | When |
 |---|---|---|
-| L0 | id, name, one-line description | discovery |
+| L0 | id, name, description, version, trust | discovery |
 | L1 | summary, capabilities, dependencies, cost | selection |
 | L2 | full `SKILL.md`; references on demand | execution |
 
@@ -53,6 +61,7 @@ Each level's cost is recorded in a `TokenLedger`, and full instructions are load
 - External and generated skills are untrusted until validated. Installs go to `skills/quarantine` by default.
 - Discovery, installation and execution are separate steps. A skill is never executed because the router found it relevant.
 - Installation scripts are never run. Install hooks, secrets, prompt-injection patterns and dangerous commands are flagged by a static scanner, and a blocking finding forces quarantine.
+- Symlinked skill files are refused on index, scan and install. Blocked scans, symlink refusals, refused loads and revocations are written to `.infaix/security.jsonl`.
 - Promotion (`approve`) rescans, checks the licence and is logged to `.infaix/approvals.jsonl`.
 - Feedback from a single execution never modifies a trusted skill.
 
@@ -61,9 +70,13 @@ Each level's cost is recorded in a `TokenLedger`, and full instructions are load
 ```
 src/            core, registry, discovery, evaluator, router, generator, manager,
                 execution, workflows, security, integrations/opencode, cli.js
-registry/       capabilities.json, sources.json, index.json, external-catalog.json
+registry/       capabilities.json, sources.json, index.json, external-catalog.json,
+                inventory.json, provenance.json, relationships.json, profiles.json
 skills/         official | third-party | community | experimental | quarantine
-workflows/      feature-swarm, test-repair-loop, research-refine-loop, review-improve-loop
+workflows/      feature-swarm, test-repair-loop, research-refine-loop, review-improve-loop,
+                software-development, bug-fixing, product-development, ui-development,
+                security-review, ai-ml-development, game-development, creative-production,
+                release-management
 .opencode/      project plugin shim and /skills-* commands
 bench/          token benchmark and routing task set
 tests/          node:test suites
@@ -75,15 +88,19 @@ docs/           architecture, external ecosystem, OpenCode integration
 - [Architecture](docs/architecture.md)
 - [External ecosystem and resource classification](docs/external-ecosystem.md)
 - [OpenCode integration](docs/opencode.md)
+- [Host install](docs/hosts.md)
 - [Research on external skill ecosystems](docs/research-skill-ecosystems.md)
 - [Repository analysis](docs/research/repository-analysis.md) and [reuse assessment](docs/research/reuse-assessment.md)
 - Architecture: [system context](docs/architecture/system-context.md), [containers](docs/architecture/container-architecture.md), [components](docs/architecture/component-architecture.md), [data flow](docs/architecture/data-flow.md), [security model](docs/architecture/security-model.md), [skill lifecycle](docs/architecture/skill-lifecycle.md), [decision records](docs/architecture/adr/)
 - [Implementation roadmap](docs/implementation/roadmap.md)
+- [Library expansion](docs/research/library-expansion.md)
+- [Skill router research](docs/research/skill-router-research.md) and [router design](docs/architecture/skill-router.md)
 
 ## Benchmarking, health and evolution
 
 ```bash
 node src/cli.js feedback --task "add unit tests for the parser" --success --tools read,edit,test
+node src/cli.js feedback hook cursor-event.json --host cursor
 node src/cli.js health                                   # effective / redundant / outdated / expensive / ...
 node src/cli.js bench import runs.json                   # score recorded with/without-skill runs
 node src/cli.js bench suite bench/skill-suite.json --runner ./my-runner.mjs --skill api-design

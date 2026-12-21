@@ -154,6 +154,24 @@ export class SkillBenchmark {
     return { conditions, comparison: this.compare(conditions) };
   }
 
+  compareSkills(runs, skillA, skillB) {
+    const left = runs.filter((r) => r.condition === skillA || r.skill === skillA);
+    const right = runs.filter((r) => r.condition === skillB || r.skill === skillB);
+    const conditions = this.analyse([...left.map((r) => ({ ...r, condition: skillA })), ...right.map((r) => ({ ...r, condition: skillB }))]).conditions;
+    const a = conditions[skillA];
+    const b = conditions[skillB];
+    if (!a || !b) return { verdict: 'inconclusive', reason: 'Need runs for both skills.', conditions };
+    if (a.repetitions < this.config.minRunsPerCondition || b.repetitions < this.config.minRunsPerCondition || a.tasks < this.config.minTasks || b.tasks < this.config.minTasks) {
+      return { verdict: 'inconclusive', reason: `Need at least ${this.config.minRunsPerCondition} repetitions over ${this.config.minTasks} tasks per skill; one success is not evidence.`, conditions };
+    }
+    const completionDelta = round(b.completionRate - a.completionRate);
+    const noise = Math.max(a.completionStdev, b.completionStdev);
+    let verdict = 'neutral';
+    if (completionDelta >= this.config.minCompletionGain && completionDelta > noise) verdict = skillB;
+    else if (completionDelta <= -this.config.minCompletionGain && Math.abs(completionDelta) > noise) verdict = skillA;
+    return { verdict, completionDelta, noise: round(noise), conditions, skills: [skillA, skillB] };
+  }
+
   compare(conditions) {
     const a = conditions['without-skill'];
     const b = conditions['with-skill'];

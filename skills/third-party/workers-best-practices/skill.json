@@ -1,0 +1,20 @@
+{
+  "id": "workers-best-practices",
+  "category": "infrastructure",
+  "tags": ["cloudflare", "workers", "wrangler"],
+  "capabilities": ["cloud-infrastructure"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["cloudflare workers"],
+  "keywords": ["cloudflare workers", "wrangler", "workers"],
+  "useWhen": ["cloudflare workers", "cloudflare worker", "wrangler"],
+  "conflicts": [],
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "summary": "Cloudflare Workers runtime, bindings and Wrangler configuration practices.",
+  "source": {
+    "type": "github",
+    "repo": "cloudflare/skills",
+    "path": "skills/workers-best-practices",
+    "license": "Apache-2.0"
+  }
+}

@@ -4,7 +4,8 @@
   "tags": [
     "review",
     "loop",
-    "polish"
+    "polish",
+    "handoff"
   ],
   "capabilities": [
     "review-improve-loop"
@@ -14,15 +15,44 @@
     "claude-code",
     "codex",
     "cursor",
+    "infaixcode",
     "generic"
   ],
   "dependencies": [
     "code-review"
   ],
   "conflicts": [],
-  "version": "1.0.0",
-  "summary": "Up to three rounds of independent review and targeted fixes, stopping when no blocking findings remain.",
-  "references": {},
+  "aliases": [
+    "review and improve",
+    "review and fix",
+    "review improve loop"
+  ],
+  "keywords": [
+    "review",
+    "improve",
+    "polish",
+    "self-review",
+    "handoff",
+    "findings",
+    "blocking"
+  ],
+  "notWhen": [
+    "failing tests",
+    "review only",
+    "make the tests pass"
+  ],
+  "version": "1.1.0",
+  "summary": "Bounded independent review and targeted fixes for Claude Code, OpenCode and InfaixCode, stopping when no blocking or should-fix findings remain.",
+  "references": {
+    "hosts": {
+      "file": "references/hosts.md",
+      "when": "dispatching the independent reviewer on Claude Code, OpenCode, InfaixCode or another host"
+    },
+    "reviewer-brief": {
+      "file": "references/reviewer-brief.md",
+      "when": "starting a review round or briefing a child reviewer"
+    }
+  },
   "source": {
     "type": "official",
     "repo": "Infaix/Skills",

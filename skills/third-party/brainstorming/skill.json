@@ -1,0 +1,20 @@
+{
+  "id": "brainstorming",
+  "category": "project-management",
+  "tags": ["brainstorming", "design", "superpowers"],
+  "capabilities": ["project-planning"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["brainstorm"],
+  "keywords": ["brainstorm", "brainstorming"],
+  "useWhen": ["brainstorm", "brainstorming"],
+  "conflicts": [],
+  "version": "0.0.0",
+  "license": "MIT",
+  "summary": "Clarify intent and design before building when the user asks to brainstorm.",
+  "source": {
+    "type": "github",
+    "repo": "obra/superpowers",
+    "path": "skills/brainstorming",
+    "license": "MIT"
+  }
+}

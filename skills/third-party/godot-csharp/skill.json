@@ -1,0 +1,21 @@
+{
+  "id": "godot-csharp",
+  "category": "game-development",
+  "tags": ["godot", "csharp", "dotnet"],
+  "capabilities": ["godot"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["godot csharp", "godot c#"],
+  "keywords": ["godot csharp", "godot c#", "godot .net"],
+  "useWhen": ["godot c#", "godot csharp", "godot .net", "c# godot", "csharp godot"],
+  "conflicts": [],
+  "dependencies": ["godot-development"],
+  "version": "2.0.0",
+  "license": "MIT",
+  "summary": "Godot 4 C# and .NET project setup, signals, marshalling and interop.",
+  "source": {
+    "type": "github",
+    "repo": "EL4CTEO/godot-skills",
+    "path": "skills/godot-csharp",
+    "license": "MIT"
+  }
+}

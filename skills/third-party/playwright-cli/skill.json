@@ -1,0 +1,20 @@
+{
+  "id": "playwright-cli",
+  "category": "testing",
+  "tags": ["playwright", "cli", "browser"],
+  "capabilities": ["e2e-testing"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["playwright cli"],
+  "keywords": ["playwright-cli", "playwright cli"],
+  "useWhen": ["playwright-cli", "playwright cli"],
+  "conflicts": ["e2e-testing"],
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "summary": "Drive Playwright from the CLI for browser automation and page checks.",
+  "source": {
+    "type": "github",
+    "repo": "microsoft/playwright-cli",
+    "path": "skills/playwright-cli",
+    "license": "Apache-2.0"
+  }
+}

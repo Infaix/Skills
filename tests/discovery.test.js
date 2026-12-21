@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { makeRoot, ecosystem, cleanup, writeSkill } from './helpers.js';
-import { classifyTree } from '../src/discovery/sources/github.js';
+import { classifyTree, detectSkillLayout } from '../src/discovery/sources/github.js';
 
 const localDir = fs.mkdtempSync(path.join(os.tmpdir(), 'infaix-local-'));
 writeSkill(localDir, '.', 'local-shader-skill', { description: 'Use when writing GLSL shaders and shader graph effects for games.' });
@@ -58,8 +58,10 @@ test('equal coverage across tiers ranks the higher-priority tier first', async (
   const local = r.results.find((x) => x.id === 'godot-sprite-export');
   const installed = r.results.find((x) => x.id === 'godot-dev');
   assert.equal(local.coverage, installed.coverage);
-  assert.ok(local.score > installed.score, 'fixture must give the local skill the higher raw score');
+  // Scores are computed inside each tier, so raw BM25 values are not a cross-tier ranking key.
+  // Equal coverage must still prefer the installed tier.
   assert.equal(r.results[0].id, 'godot-dev');
+  assert.equal(r.results[0].tier, 'installed');
 });
 
 test('local and catalogue tiers are searched before external ones', async () => {
@@ -126,4 +128,35 @@ test('repository classification distinguishes resource kinds', () => {
   assert.equal(kinds.plugin.count, 2);
   assert.equal(kinds.tool.count, 1);
   assert.equal(kinds.command.count, 1);
+  assert.equal(kinds.layout.layout, 'openclaw');
+});
+
+test('Hermes and OpenClaw skill layouts are detected from the GitHub tree', () => {
+  assert.equal(detectSkillLayout(['skills/research/arxiv/SKILL.md', 'skills/software/tdd/SKILL.md']).layout, 'hermes');
+  assert.equal(detectSkillLayout(['skills/weather/SKILL.md', 'skills/github/SKILL.md']).layout, 'openclaw');
+});
+
+test('well-known index is queried only after local and catalogue tiers fall short', async () => {
+  const sourcesFile = path.join(root, 'registry', 'sources.json');
+  const sources = JSON.parse(fs.readFileSync(sourcesFile, 'utf8'));
+  const previous = sources.external.wellKnown;
+  sources.external.wellKnown = { enabled: true, origins: ['https://skills.example'] };
+  fs.writeFileSync(sourcesFile, JSON.stringify(sources));
+  const wellKnownRoutes = {
+    ...routes,
+    'https://skills.example/.well-known/agent-skills/index.json': {
+      $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+      skills: [{ name: 'kafka-ops', type: 'skill-md', description: 'Use when operating Kafka consumers, partitions and lag monitoring.', url: '/.well-known/agent-skills/kafka-ops/SKILL.md', digest: 'sha256:abc' }],
+    },
+  };
+  const localHit = ecosystem(root, { routes: wellKnownRoutes });
+  await localHit.discovery.search('godot gdscript scenes', { minResults: 1 });
+  assert.equal(localHit.fetchImpl.calls.some((u) => u.includes('.well-known')), false);
+
+  const miss = ecosystem(root, { routes: wellKnownRoutes });
+  const r = await miss.discovery.search('kafka consumer operations', { minResults: 1, exhaustive: true });
+  assert.ok(miss.fetchImpl.calls.some((u) => u.includes('/.well-known/agent-skills/index.json')));
+  assert.ok(r.results.some((x) => x.tier === 'well-known' && x.name === 'kafka-ops'));
+  sources.external.wellKnown = previous;
+  fs.writeFileSync(sourcesFile, JSON.stringify(sources));
 });

@@ -1,5 +1,15 @@
 import path from 'node:path';
 import { readJson, writeJson } from '../core/paths.js';
+import { declaredLicence } from '../registry/infaix-meta.js';
+
+export function normalizeCatalogSkill(skill) {
+  const license = declaredLicence(skill.license);
+  return {
+    ...skill,
+    license,
+    source: skill.source ? { ...skill.source, license } : skill.source,
+  };
+}
 
 // Harvests Level 0 metadata from approved external repositories into
 // registry/external-catalog.json. Skills are catalogued, not installed.
@@ -10,7 +20,7 @@ export async function refreshCatalog({ root, github, repos, log = () => {} }) {
   const previous = readJson(file, { repositories: {}, skills: [] });
 
   const repositories = { ...previous.repositories };
-  let skills = previous.skills.filter((s) => !targets.some((t) => s.source?.repo === t.repo));
+  let skills = [...previous.skills];
 
   for (const target of targets) {
     log(`harvesting ${target.repo}`);
@@ -28,17 +38,17 @@ export async function refreshCatalog({ root, github, repos, log = () => {} }) {
         errors: h.errors.length,
         harvestedAt: new Date().toISOString(),
       };
-      skills = skills.concat(h.skills.map((s) => ({ ...s, pushedAt: h.pushedAt })));
+      skills = skills.filter((s) => s.source?.repo !== target.repo).concat(h.skills.map((s) => normalizeCatalogSkill({ ...s, pushedAt: h.pushedAt })));
       log(`  ${h.skills.length} skills, ${h.errors.length} errors`);
     } catch (err) {
       repositories[target.repo] = { ...(repositories[target.repo] || {}), error: String(err.message || err) };
-      log(`  failed: ${err.message || err}`);
+      log(`  failed: ${err.message || err}; keeping previous catalogue entries`);
     }
   }
 
   // The same skill is often mirrored under several platform folders.
   const seen = new Set();
-  skills = skills.filter((s) => (seen.has(s.id) ? false : seen.add(s.id)));
+  skills = skills.filter((s) => (seen.has(s.id) ? false : seen.add(s.id))).map(normalizeCatalogSkill);
   skills.sort((a, b) => a.id.localeCompare(b.id));
   const catalog = { version: 1, generatedAt: new Date().toISOString(), count: skills.length, repositories, skills };
   writeJson(file, catalog);

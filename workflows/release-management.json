@@ -1,0 +1,17 @@
+{
+  "id": "release-management",
+  "version": "1.0.0",
+  "description": "Pre-release review, tests, security checks, build, release notes, deployment and post-release verification.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 4, "maxAgents": 3, "budgetTokens": 180000 },
+  "roles": {
+    "reviewer": { "responsibility": "Review the release candidate, tests and security posture.", "capabilities": ["code-review", "security-review"], "taskPhases": ["review"], "maxSkills": 2, "readOnly": true },
+    "releaser": { "responsibility": "Build, write release notes and deploy.", "capabilities": ["ci-cd", "technical-documentation"], "taskPhases": ["operate", "document"], "maxSkills": 2 },
+    "verifier": { "responsibility": "Verify the release after deployment.", "capabilities": ["regression-testing"], "taskPhases": ["test"], "maxSkills": 1, "readOnly": true }
+  },
+  "stages": [
+    { "id": "review", "roles": ["reviewer"] },
+    { "id": "release", "roles": ["releaser"] },
+    { "id": "verify", "roles": ["verifier"], "when": { "keywords": ["verify", "deploy", "release", "production"] } }
+  ]
+}

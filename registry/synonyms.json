@@ -1,0 +1,16 @@
+{
+  "javascript": ["js"],
+  "js": ["javascript"],
+  "typescript": ["ts"],
+  "ts": ["typescript"],
+  "kubernetes": ["k8s"],
+  "k8s": ["kubernetes"],
+  "postgresql": ["postgres"],
+  "postgres": ["postgresql"],
+  "accessibility": ["a11y", "wcag"],
+  "a11y": ["accessibility"],
+  "end-to-end": ["e2e"],
+  "e2e": ["end-to-end"],
+  "csharp": ["c#"],
+  "godot": ["gdscript"]
+}

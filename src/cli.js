@@ -6,19 +6,32 @@ import { createEcosystem } from './index.js';
 import { renderLevel0 } from './registry/registry.js';
 import { evaluateSkill, renderReport } from './evaluator/evaluator.js';
 import { scanSkillDir } from './security/scanner.js';
+import { readSecurityEvents } from './security/events.js';
 import { classifyTree } from './discovery/sources/github.js';
 import { refreshCatalog } from './discovery/catalog.js';
 import { parseSpec } from './manager/manager.js';
 import { listWorkflows, loadWorkflow, planWorkflow } from './workflows/engine.js';
+import { createRoleWorktrees, removeRoleWorktrees } from './workflows/worktrees.js';
+import { importTraces } from './execution/traces.js';
+import { importHostFeedback } from './integrations/feedback-hook.js';
+import { createUiServer } from './ui/server.js';
+import { readJson, writeJson } from './core/paths.js';
 import { extractCapabilities } from './router/capabilities.js';
 import { detectProject } from './core/project.js';
 import { installOpenCode, openCodeStatus } from './integrations/opencode/install.js';
+import { installHost, hostStatus, HOSTS } from './integrations/hosts.js';
+import { resolveSkills } from './router/resolve.js';
+import { answerCoverage, coverageReport } from './coverage/coverage.js';
+import { compareSkills, findSkill, loadInventory, relationships } from './inventory/query.js';
+import { loadProfiles, saveCustomProfile, setActiveProfile, setDisabled } from './profiles/profiles.js';
 
 const HELP = `infaix-skills <command> [options]
 
 Discovery and routing
   route <task>            Select the skills a task needs (--load, --select a,b, --disable a,b,
-                          --experimental, --external auto|never|always, --budget N, --json)
+                          --experimental, --external auto|never|always, --budget N, --profile id,
+                          --inspect, --json)
+  resolve <task>          Search, evaluate and recommend skills for a gap; never installs
   search <query>          Tiered metadata search (--external, --limit N, --category C, --json)
   list                    Level 0 listing of routable skills (--category C, --all)
   show <id>               Level 1 summary
@@ -30,11 +43,13 @@ Evaluation and security
   inspect <spec>          Fetch, scan and evaluate a remote skill without installing
   classify <owner/repo>   Identify resource kinds in a repository (skills, plugins, agents, ...)
   scan <id|dir>           Static security scan
+  security                Recent security events
 
 Management
   install <spec>          Install into quarantine (--collection, --as name)
   approve <id>            Promote after review (--to collection, --accept-licence)
   uninstall | update | pin | unpin | rollback [--version v] | fork <id> [newId] | export <id> <dir>
+                          pin --scope project [--version v] stores a project-level version pin
 
 Generation
   generate <need>         Generate a skill if nothing suitable exists (--name, --category, --one-off, --force)
@@ -43,12 +58,17 @@ Generation
 Execution feedback
   feedback                Record an outcome (--task, --skills a,b, --success, --useful, --followed,
                           --tests-passed, --unnecessary a,b, --better id, --tools a,b, --notes)
+  feedback import <file>  Import host session traces into feedback (--host name)
+  feedback hook <file>    Record a host event or trace through the same feedback store (--host name)
   stats                   Feedback statistics and review queue
 
 Benchmarking, health and evolution
   bench suite <file>      Run a live A/B benchmark: needs a runner module (--runner m.mjs,
                           --skill id, --repetitions N)
   bench import <file>     Score recorded runs ({ skill, runs: [...] })
+  bench route             Score the routing gold set (Recall@k, MRR, NDCG, latency)
+  bench compare <a> <b> --runs <file>
+                          Head-to-head comparison of two overlapping skills
   health                  Label skills effective/redundant/outdated/expensive/incompatible/...
   evolve observe          Cluster execution records and report gaps and outdated skills
   evolve propose          Create candidate drafts (--enable required)
@@ -56,12 +76,28 @@ Benchmarking, health and evolution
 
 Workflows
   workflow list | workflow plan <id> <task>
+  workflow worktrees <id> <task>   Create isolated worktrees for writing roles (--allow-dirty)
+  workflow worktrees-clean         Remove worktrees recorded in .infaix/worktrees.json
+
+Library
+  inventory [id]          Catalogue summary, or one inventoried skill
+  coverage [question]     Capability coverage, or answer a coverage question
+  compare <id> <id>       Compare overlapping inventoried skills
+  profile list | profile use <id> [--project] | profile save <json>
+  disable <id> | enable <id>
+  revoke <id> [--reason text] | reject <id> [--reason text]
+  quarantine              List quarantined skills
+  gaps [question]         Same coverage lookup used before generating a skill
 
 Maintenance
   index                   Rebuild registry/index.json
   catalog refresh [repo]  Harvest external skill metadata
   opencode install        Register with OpenCode (--scope project|global, --dir path)
   opencode status
+  host install            Expose only the router skill (--host cursor|opencode|claude-code|infaixcode,
+                          --scope project|global, --dir path)
+  host status
+  ui                      Local read-mostly management interface (--port 4173)
 
 Global: --root <dir> (registry root), --project <dir>, --offline, --json`;
 
@@ -91,16 +127,26 @@ function out(data, json, text) {
 }
 
 function renderRoute(r) {
-  const lines = [`Decision: ${r.decision} - ${r.reason}`];
+  const lines = [`Decision: ${r.outcome || r.decision} (${r.decision}) - ${r.reason}`];
+  if (r.confidence != null) lines.push(`Confidence: ${r.confidence} (routing only; trust is separate)`);
   if (r.capabilities.length) lines.push(`Capabilities: ${r.capabilities.map((c) => `${c.id}(${c.evidence.join('/')})`).join(', ')}`);
-  for (const s of r.selected) lines.push(`  + ${s.id}  [${s.reason}] score=${s.score ?? '-'} ~${s.tokens} tokens`);
+  if (r.retrieval) lines.push(`Retrieval: ${r.retrieval.method}; candidates ${r.retrieval.candidates}; reranked ${r.retrieval.reranked}`);
+  for (const s of r.selected) lines.push(`  + ${s.id}  [${s.reason}] score=${s.score ?? '-'} ~${s.tokens} tokens${s.selectionReasons?.length ? ` | ${s.selectionReasons.join('; ')}` : ''}`);
   if (r.plan.steps.length) lines.push(`Plan (${r.plan.mode}): ${r.plan.steps.map((s) => `${s.phase}[${s.skills.join(s.parallel ? ' || ' : ', ')}]`).join(' -> ')}`);
   if (r.dependencies.some((d) => d.missing)) lines.push(`Missing dependencies: ${r.dependencies.filter((d) => d.missing).map((d) => `${d.dependency} (for ${d.skill})`).join(', ')}`);
   if (r.conflicts.length) lines.push(`Conflicts: ${r.conflicts.map((c) => `${c.between.join(' x ')} -> ${c.resolution}`).join('; ')}`);
   if (r.uncovered.length) lines.push(`Uncovered: ${r.uncovered.join(', ')}`);
   for (const s of r.suggestions.external) lines.push(`  ? ${s.id} (${s.tier}) ${s.description || ''} -> ${s.action}`);
+  for (const s of r.suggestions.approval || []) lines.push(`  ! ${s.id} is quarantined -> ${s.action}`);
   if (r.suggestions.generate) lines.push(`  ! ${r.suggestions.generate.action}`);
+  if (r.budget) lines.push(`Budget: ${r.budget.total}/${r.budget.limit} tokens, remaining ${r.budget.remaining}; references stay lazy (${r.budget.references})`);
+  if (r.budget?.dropped?.length) lines.push(`Budget drops: ${r.budget.dropped.map((d) => `${d.id} (${d.reason})`).join('; ')}`);
   lines.push(`Tokens: discovery ${r.tokens.discovery}, selection ${r.tokens.selection}, loaded ${r.tokens.loaded}, skills to load ~${r.tokens.estimatedExecution}`);
+  if (r.inspector) {
+    lines.push('Inspector:');
+    for (const c of r.inspector.considered.slice(0, 8)) lines.push(`  ${c.id} score=${c.score} body=${c.bodyMatch ?? 0} ${c.verdict} covers=${(c.covers || []).join(',') || '-'}`);
+    for (const rej of r.inspector.rejected.slice(0, 8)) lines.push(`  rejected ${rej.id}: ${rej.reason}`);
+  }
   if (r.loaded) for (const l of r.loaded) lines.push('', `===== ${l.id} =====`, l.alreadyLoaded ? '(already loaded this session)' : l.content);
   return lines.join('\n');
 }
@@ -144,8 +190,23 @@ async function main() {
         includeExperimental: Boolean(args.experimental),
         external: args.external || 'auto',
         budgetTokens: args.budget ? Number(args.budget) : undefined,
+        profile: args.profile,
+        inspect: Boolean(args.inspect),
       });
       return out(r, json, renderRoute);
+    }
+    case 'resolve': {
+      const task = rest.join(' ');
+      if (!task) throw new Error('resolve needs a task description');
+      const r = await resolveSkills(eco, task, { projectDir, external: args.external || 'auto' });
+      return out(r, json, (d) =>
+        [
+          renderRoute(d.route),
+          `Resolve swarm: ${d.swarm.roles.join(' -> ')}; installed=${d.installed}`,
+          ...d.swarm.recommend.actions.map((a) => `  -> ${a.id || 'none'}: ${a.action}`),
+          d.swarm.recommend.note,
+        ].join('\n'),
+      );
     }
     case 'search': {
       const r = await discovery.search(rest.join(' '), { limit: Number(args.limit || 10), external: args.external || 'auto', category: args.category, exhaustive: Boolean(args.exhaustive) });
@@ -189,13 +250,15 @@ async function main() {
     case 'classify': {
       const t = await discovery.github.tree(rest[0]);
       const kinds = classifyTree(t.entries.map((e) => e.path));
-      return out(kinds, json, (k) => Object.entries(k).map(([kind, v]) => `${kind.padEnd(13)} ${String(v.count).padStart(4)}  ${v.sample.slice(0, 3).join(', ')}`).join('\n'));
+      return out(kinds, json, (k) => Object.entries(k).map(([kind, v]) => (kind === 'layout' ? `layout        ${v.layout}  hermes=${v.hermes} openclaw=${v.openclaw}` : `${kind.padEnd(13)} ${String(v.count).padStart(4)}  ${v.sample.slice(0, 3).join(', ')}`)).join('\n'));
     }
     case 'scan': {
       const meta = registry.get(rest[0]);
       const dir = meta ? path.join(eco.root, meta.path) : path.resolve(rest[0]);
       return out(scanSkillDir(dir), true);
     }
+    case 'security':
+      return out(readSecurityEvents(eco.root, { limit: Number(args.limit || 50) }), true);
     case 'install':
       return out(await manager.install(rest[0], { collection: args.collection, as: args.as, catalog: discovery.catalog(), force: Boolean(args.force) }), true);
     case 'approve':
@@ -206,7 +269,7 @@ async function main() {
       return out(await manager.update(rest[0], { ref: args.ref, force: Boolean(args.force) }), true);
     case 'pin':
     case 'unpin':
-      return out(manager.pin(rest[0], cmd === 'pin'), true);
+      return out(manager.pin(rest[0], cmd === 'pin', { projectDir: args.scope === 'project' ? projectDir : undefined, version: args.version }), true);
     case 'rollback':
       return out(manager.rollback(rest[0], { version: args.version }), true);
     case 'fork':
@@ -226,7 +289,15 @@ async function main() {
       if (bad.length) process.exitCode = 1;
       return;
     }
-    case 'feedback':
+    case 'feedback': {
+      if (rest[0] === 'import' || rest[0] === 'hook') {
+        if (!rest[1]) throw new Error(`feedback ${rest[0]} needs a trace file`);
+        const raw = fs.readFileSync(path.resolve(rest[1]), 'utf8');
+        const imported = rest[0] === 'hook'
+          ? importHostFeedback(feedback, raw, { host: args.host })
+          : importTraces(raw, { host: args.host }).map((entry) => feedback.record(entry));
+        return out({ imported: imported.length, host: args.host || null }, true);
+      }
       return out(
         feedback.record({
           task: args.task,
@@ -243,25 +314,12 @@ async function main() {
         }),
         true,
       );
+    }
     case 'health': {
       const project = detectProject(projectDir);
       return out(eco.health.report({ projectTraits: project.traits }), json, (d) =>
         [...d.skills.filter((s) => !s.labels.every((l) => l === 'unproven' || l === 'neutral')).map((s) => `${s.id}: ${s.labels.join(', ')}${s.reasons.length ? ` (${s.reasons.join('; ')})` : ''}`), `Summary: ${JSON.stringify(d.summary)}`].join('\n'),
       );
-    }
-    case 'bench': {
-      if (rest[0] === 'import') {
-        const data = JSON.parse(fs.readFileSync(path.resolve(rest[1]), 'utf8'));
-        return out(eco.benchmark.analyseRuns(data.runs, { skill: data.skill || null, suite: data.suite || 'imported' }), true);
-      }
-      if (rest[0] === 'suite') {
-        if (!args.runner) throw new Error('bench suite needs --runner <module exporting run(ctx)>');
-        const suite = eco.benchmark.loadSuite(rest[1]);
-        const mod = await import(pathToFileURL(path.resolve(args.runner)).href);
-        const result = await eco.benchmark.run(suite, { runner: mod.run || mod.default, skill: args.skill, repetitions: Number(args.repetitions || 3) });
-        return out({ skill: result.skill, conditions: result.conditions, comparison: result.comparison }, true);
-      }
-      throw new Error('Usage: bench suite <file> --runner <module> | bench import <file>');
     }
     case 'evolve': {
       const sub = rest[0] || 'observe';
@@ -278,6 +336,29 @@ async function main() {
       if (sub === 'reject') return out(eco.evolution.reject(rest[1], args.reason), true);
       throw new Error(`Unknown evolve subcommand "${sub}"`);
     }
+    case 'bench': {
+      if (rest[0] === 'route') {
+        const { runRoutingBenchmark } = await import('../bench/routing-benchmark.js');
+        return out(await runRoutingBenchmark({ root: eco.root }), true);
+      }
+      if (rest[0] === 'import') {
+        const data = JSON.parse(fs.readFileSync(path.resolve(rest[1]), 'utf8'));
+        return out(eco.benchmark.analyseRuns(data.runs, { skill: data.skill || null, suite: data.suite || 'imported' }), true);
+      }
+      if (rest[0] === 'compare') {
+        if (!rest[1] || !rest[2] || !args.runs) throw new Error('bench compare needs <skillA> <skillB> --runs <file>');
+        const data = JSON.parse(fs.readFileSync(path.resolve(args.runs), 'utf8'));
+        return out(eco.benchmark.compareSkills(data.runs, rest[1], rest[2]), true);
+      }
+      if (rest[0] === 'suite') {
+        if (!args.runner) throw new Error('bench suite needs --runner <module exporting run(ctx)>');
+        const suite = eco.benchmark.loadSuite(rest[1]);
+        const mod = await import(pathToFileURL(path.resolve(args.runner)).href);
+        const result = await eco.benchmark.run(suite, { runner: mod.run || mod.default, skill: args.skill, repetitions: Number(args.repetitions || 3) });
+        return out({ skill: result.skill, conditions: result.conditions, comparison: result.comparison }, true);
+      }
+      throw new Error('Usage: bench route | bench suite <file> --runner <module> | bench import <file> | bench compare <a> <b> --runs <file>');
+    }
     case 'stats':
       return out({ skills: feedback.stats(), reviewQueue: feedback.reviewQueue() }, true);
     case 'workflow': {
@@ -286,12 +367,55 @@ async function main() {
         const wf = loadWorkflow(eco.root, rest[1]);
         return out(await planWorkflow(rest.slice(2).join(' '), wf, router, { projectDir }), true);
       }
+      if (rest[0] === 'worktrees') {
+        const wf = loadWorkflow(eco.root, rest[1]);
+        const plan = await planWorkflow(rest.slice(2).join(' '), wf, router, { projectDir });
+        if (plan.refused) return out(plan, true);
+        const created = createRoleWorktrees({ repoDir: projectDir, workflowId: wf.id, roles: plan.roles, allowDirty: Boolean(args['allow-dirty']) });
+        writeJson(path.join(projectDir, '.infaix', 'worktrees.json'), { workflow: wf.id, createdAt: new Date().toISOString(), worktrees: created });
+        return out({ plan, worktrees: created }, true);
+      }
+      if (rest[0] === 'worktrees-clean') {
+        const recorded = readJson(path.join(projectDir, '.infaix', 'worktrees.json'), { worktrees: [] });
+        const result = removeRoleWorktrees({ repoDir: projectDir, worktrees: recorded.worktrees });
+        writeJson(path.join(projectDir, '.infaix', 'worktrees.json'), { worktrees: [] });
+        return out(result, true);
+      }
       throw new Error(`Unknown workflow subcommand "${rest[0]}"`);
     }
     case 'index': {
       const index = registry.rebuild();
       return out({ skills: index.count, problems: index.problems.length }, true);
     }
+    case 'inventory': {
+      if (rest[0]) return out(findSkill(eco.root, rest[0]) || { error: 'not found' }, true);
+      const inv = loadInventory(eco.root);
+      return out({ counts: inv.counts, repositories: inv.repositories?.length, groups: relationships(eco.root).groups.length }, json, (d) => JSON.stringify(d, null, 2));
+    }
+    case 'coverage':
+    case 'gaps': {
+      if (rest.length) return out(answerCoverage(rest.join(' '), { root: eco.root, registry, catalog: discovery.catalog() }), true);
+      const report = coverageReport({ root: eco.root, registry, catalog: discovery.catalog() });
+      return out({ gaps: report.gaps, overlaps: report.overlaps.slice(0, 12), skillsConsidered: report.skillsConsidered, capabilities: report.capabilities.map((c) => ({ id: c.id, count: c.count, installed: c.installed })) }, true);
+    }
+    case 'compare':
+      return out(compareSkills(eco.root, rest), true);
+    case 'profile': {
+      if (rest[0] === 'list' || !rest[0]) return out(loadProfiles(eco.root).map((p) => ({ id: p.id, description: p.description, source: p.source })), true);
+      if (rest[0] === 'use') return out(setActiveProfile(eco.root, projectDir, rest[1], { project: Boolean(args.project) }), true);
+      if (rest[0] === 'save') return out(saveCustomProfile(eco.root, JSON.parse(rest.slice(1).join(' ') || '{}')), true);
+      throw new Error('Usage: profile list | profile use <id> | profile save <json>');
+    }
+    case 'disable':
+      return out(setDisabled(eco.root, rest[0], true), true);
+    case 'enable':
+      return out(setDisabled(eco.root, rest[0], false), true);
+    case 'revoke':
+      return out(manager.revoke(rest[0], args.reason || rest.slice(1).join(' ') || 'revoked'), true);
+    case 'reject':
+      return out(manager.reject(rest[0], args.reason || 'rejected after review'), true);
+    case 'quarantine':
+      return out(registry.all().filter((s) => s.collection === 'quarantine').map((s) => ({ id: s.id, license: s.license, description: s.description })), true);
     case 'catalog': {
       if (rest[0] !== 'refresh') throw new Error('Usage: catalog refresh [owner/repo ...]');
       const cat = await refreshCatalog({ root: eco.root, github: discovery.github, repos: rest.slice(1), log: (m) => console.error(m) });
@@ -301,6 +425,21 @@ async function main() {
       if (rest[0] === 'install') return out(installOpenCode({ root: eco.root, scope: args.scope || 'project', dir: args.dir ? path.resolve(args.dir) : projectDir }), true);
       if (rest[0] === 'status') return out(openCodeStatus({ root: eco.root, dir: projectDir }), true);
       throw new Error('Usage: opencode install|status');
+    }
+    case 'host': {
+      if (rest[0] === 'install') {
+        const host = args.host || rest[1];
+        if (!host) throw new Error(`host install needs --host ${HOSTS.join('|')}`);
+        return out(installHost({ root: eco.root, host, scope: args.scope || 'project', dir: args.dir ? path.resolve(args.dir) : projectDir }), true);
+      }
+      if (rest[0] === 'status' || !rest[0]) return out(hostStatus({ root: eco.root, dir: projectDir }), true);
+      throw new Error('Usage: host install --host cursor|opencode|claude-code|infaixcode | host status');
+    }
+    case 'ui': {
+      const ui = createUiServer(eco, { port: Number(args.port || 4173) });
+      const address = await ui.listen();
+      console.log(`Infaix Skills UI on http://127.0.0.1:${address.port}`);
+      return;
     }
     default:
       console.error(`Unknown command "${cmd}"\n`);

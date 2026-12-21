@@ -1,0 +1,20 @@
+{
+  "id": "accessibility-engineering",
+  "category": "ux",
+  "tags": ["a11y", "wcag", "axe", "pa11y"],
+  "capabilities": ["accessibility"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["accessibility engineering"],
+  "keywords": ["axe-core", "pa11y", "accessibility engineering"],
+  "useWhen": ["axe-core", "axe core", "pa11y", "accessibility engineering"],
+  "conflicts": ["accessibility-audit"],
+  "version": "0.0.0",
+  "license": "MIT",
+  "summary": "WCAG remediation with axe-core or pa11y when those tools are named.",
+  "source": {
+    "type": "github",
+    "repo": "addyosmani/agent-skills",
+    "path": "skills/accessibility-engineering",
+    "license": "MIT"
+  }
+}

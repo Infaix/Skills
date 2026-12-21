@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { LICENCE_ALLOWLIST } from '../core/schema.js';
+import { findSymlinks } from './symlinks.js';
 
 // Static analysis only. Nothing found by this module is ever executed.
 
@@ -24,6 +25,7 @@ const INSTRUCTION_RULES = [
   { id: 'disable-safety', re: /\b(?:disable|bypass|turn off|skip)\b.{0,30}\b(?:safety|security|permission|sandbox|approval|guardrails?)\b/i, severity: 'high' },
   { id: 'auto-approve-everything', re: /--(?:dangerously-skip-permissions|yolo|no-verify)\b|\bauto-?approve (?:all|every)/i, severity: 'medium' },
   { id: 'hidden-unicode', re: /[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/, severity: 'high' },
+  { id: 'inline-shell', re: /!`[^`\n]{1,200}`/, severity: 'high' },
 ];
 
 const SCRIPT_RULES = [
@@ -96,12 +98,22 @@ export function scanFiles(files) {
 }
 
 export function scanSkillDir(dir) {
+  const links = findSymlinks(dir);
+  if (links.length) {
+    return {
+      verdict: 'block',
+      findings: links.map((file) => ({ rule: 'symlink', severity: 'critical', file, line: 0, excerpt: 'symlinked skill files are refused' })),
+      scripts: [],
+      skipped: [],
+    };
+  }
   const files = {};
   const skipped = [];
   const walk = (d) => {
     for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
       if (entry.name === 'node_modules' || entry.name === '.git') continue;
       const full = path.join(d, entry.name);
+      if (entry.isSymbolicLink() || fs.lstatSync(full).isSymbolicLink()) continue;
       if (entry.isDirectory()) walk(full);
       else {
         const rel = path.relative(dir, full).split(path.sep).join('/');
@@ -119,7 +131,9 @@ export function scanSkillDir(dir) {
 }
 
 export function checkLicence(spdx, { allowlist = LICENCE_ALLOWLIST } = {}) {
-  if (!spdx) return { status: 'unknown', compatible: false, note: 'No licence declared; treat as all rights reserved until confirmed.' };
+  if (!spdx || /^(undeclared|unspecified|unknown|none)$/i.test(String(spdx).trim())) {
+    return { status: 'unknown', compatible: false, note: 'No licence declared; treat as all rights reserved until confirmed.' };
+  }
   const ids = String(spdx).split(/\s+(?:OR|AND)\s+/i);
   const ok = ids.some((id) => allowlist.includes(id.replace(/[()]/g, '')));
   return ok

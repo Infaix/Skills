@@ -15,6 +15,20 @@ test('every shipped workflow is valid and terminates', () => {
   assert.throws(() => validateWorkflow({ id: 'bad', roles: {}, stages: [], loops: [{ id: 'l' }] }), /maxIterations/);
 });
 
+test('review-improve-loop keeps the reviewer read-only and matches the skill stop rule', async () => {
+  const workflow = loadWorkflow(REPO_ROOT, 'review-improve-loop');
+  assert.equal(workflow.roles.reviewer.readOnly, true);
+  assert.equal(workflow.roles.developer.owns, undefined);
+  assert.match(workflow.roles.developer.responsibility, /should-fix/);
+  assert.match(workflow.roles.developer.responsibility, /Do not start another review/);
+  assert.equal(workflow.loops[0].stopWhen, 'no blocking or should-fix findings remain');
+  const eco = createEcosystem({ root: REPO_ROOT, http });
+  const plan = await planWorkflow('review and improve this code', workflow, eco.router, { project: { traits: [] } });
+  assert.ok(plan.roles.reviewer.skills.includes('code-review'));
+  assert.ok(plan.roles.developer.skills.includes('review-improve-loop'));
+  assert.equal(plan.roles.reviewer.readOnly, true);
+});
+
 test('feature swarm gives each role only its own skills', async () => {
   const eco = createEcosystem({ root: REPO_ROOT, http });
   const plan = await planWorkflow('Add a Godot inventory system with unit tests', loadWorkflow(REPO_ROOT, 'feature-swarm'), eco.router, { project: { traits: [] } });

@@ -1,0 +1,17 @@
+{
+  "id": "ui-development",
+  "version": "1.0.0",
+  "description": "Design research, design system, implementation, accessibility, responsive checks and visual QA.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 6, "maxAgents": 3, "budgetTokens": 180000 },
+  "roles": {
+    "designer": { "responsibility": "Establish visual direction and reusable UI rules.", "capabilities": ["design-system", "ux-analysis"], "taskPhases": ["design", "research"], "maxSkills": 2, "readOnly": true },
+    "implementer": { "responsibility": "Build the interface from the agreed design.", "capabilities": ["frontend-development"], "taskPhases": ["implement"], "maxSkills": 2 },
+    "qa": { "responsibility": "Check accessibility, responsiveness and visual regressions.", "capabilities": ["accessibility", "e2e-testing"], "taskPhases": ["test", "review"], "maxSkills": 2, "readOnly": true }
+  },
+  "stages": [
+    { "id": "design", "roles": ["designer"] },
+    { "id": "implement", "roles": ["implementer"] },
+    { "id": "qa", "roles": ["qa"] }
+  ]
+}

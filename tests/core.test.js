@@ -40,6 +40,29 @@ test('capabilities: longest match across capabilities wins', () => {
   assert.ok(!ids.includes('database-development'));
 });
 
+test('capabilities: UI and UX both activate on a combined design task', () => {
+  const ids = extractCapabilities('design the UI and UX for a settings page').map((c) => c.id);
+  assert.ok(ids.includes('frontend-development'), ids.join(','));
+  assert.ok(ids.includes('ux-analysis'), ids.join(','));
+});
+
+test('capabilities: GitHub skill search activates skill-routing', () => {
+  const ids = extractCapabilities('find a GitHub skill for terratest module testing').map((c) => c.id);
+  assert.ok(ids.includes('skill-routing'), ids.join(','));
+});
+
+test('distinctive skill query drops search noise and short words', async () => {
+  const { distinctiveSkillQuery } = await import('../src/router/router.js');
+  assert.equal(distinctiveSkillQuery('find a GitHub skill for terratest module testing'), 'terratest');
+});
+
+test('capabilities: REST work does not activate engine capabilities', () => {
+  const ids = extractCapabilities('add a REST endpoint with integration tests').map((c) => c.id);
+  assert.ok(ids.includes('api-design'));
+  assert.ok(!ids.includes('roblox'));
+  assert.ok(!ids.includes('godot'));
+});
+
 test('capabilities: plural variants count once', () => {
   const unit = extractCapabilities('tests test').find((c) => c.id === 'unit-testing');
   assert.equal(unit, undefined);

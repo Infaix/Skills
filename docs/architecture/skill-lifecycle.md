@@ -10,8 +10,8 @@ stateDiagram-v2
   Experimental --> BuiltIn: approve a generated skill
   Experimental --> Community: approve a fork
   Verified --> Community: fork and modify
-  Verified --> Quarantined: revoke (planned)
-  Community --> Quarantined: revoke (planned)
+  Verified --> Quarantined: revoke
+  Community --> Quarantined: revoke
   Verified --> Verified: update (pinned versions stay), rollback on failure
   Quarantined --> [*]: uninstall with backup
   Verified --> [*]: uninstall with backup
@@ -29,12 +29,13 @@ stateDiagram-v2
 
 ## Versioning
 
-- Versions come from the skill sidecar or frontmatter.
+- Versions come from the skill sidecar, spec `metadata.infaix`, or frontmatter. The sidecar is optional when `metadata.infaix` carries the Infaix fields.
 - Updates are refused for pinned skills unless forced. The previous version is backed up before replacement.
 - Rollback restores a backup by version.
-- Project-level pins are planned: a project profile will be able to pin a skill version independently of the global lockfile.
+- GitHub installs record the resolved commit in the lockfile.
+- `pin --scope project [--version v]` stores a project-level version pin in `<project>/.infaix/pins.json`. The loader honours that pin for the project only.
 
-## Project profiles (planned)
+## Project profiles
 
 A profile names preferred capabilities and platforms for a project, for example Planet 0 (Roblox, Luau, Rojo), InfaixCode or Infaix Studio. Profiles boost matching skills during ranking. They never exclude skills outside the profile, so discovery still finds them when the task needs them.
 

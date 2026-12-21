@@ -1,0 +1,20 @@
+{
+  "id": "graphify",
+  "category": "research",
+  "tags": ["graphify", "knowledge-graph"],
+  "capabilities": ["research-refine-loop"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["graphify"],
+  "keywords": ["graphify", "knowledge graph", "graphify-out"],
+  "useWhen": ["graphify", "graphify-out", "knowledge graph"],
+  "conflicts": [],
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "summary": "Build or query a Graphify knowledge graph of a codebase or document set.",
+  "source": {
+    "type": "github",
+    "repo": "Graphify-Labs/graphify",
+    "path": "skills/graphify",
+    "license": "Apache-2.0"
+  }
+}

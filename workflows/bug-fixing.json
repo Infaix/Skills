@@ -1,0 +1,16 @@
+{
+  "id": "bug-fixing",
+  "version": "1.0.0",
+  "description": "Reproduce, find the root cause, add a regression test, fix and verify.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 6, "maxAgents": 2, "budgetTokens": 160000 },
+  "roles": {
+    "investigator": { "responsibility": "Reproduce the failure and identify the root cause.", "capabilities": ["root-cause-analysis"], "taskPhases": ["debug"], "maxSkills": 2, "readOnly": true },
+    "developer": { "responsibility": "Add a regression test, apply the fix and re-run.", "capabilities": ["regression-testing", "test-repair-loop"], "taskPhases": ["test", "implement"], "maxSkills": 2 }
+  },
+  "stages": [
+    { "id": "investigate", "roles": ["investigator"] },
+    { "id": "fix", "roles": ["developer"] }
+  ],
+  "loops": [{ "id": "repair", "between": ["developer"], "maxIterations": 5, "noProgressLimit": 2, "stopWhen": "regression test passes" }]
+}

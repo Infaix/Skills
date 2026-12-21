@@ -1,0 +1,20 @@
+{
+  "id": "systematic-debugging",
+  "category": "debugging",
+  "tags": ["debugging", "superpowers"],
+  "capabilities": ["root-cause-analysis"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["systematic debugging"],
+  "keywords": ["systematic debugging"],
+  "useWhen": ["systematic debugging", "systematic debug"],
+  "conflicts": ["root-cause-debugging"],
+  "version": "0.0.0",
+  "license": "MIT",
+  "summary": "Systematic debugging loop when the task asks for that method by name.",
+  "source": {
+    "type": "github",
+    "repo": "obra/superpowers",
+    "path": "skills/systematic-debugging",
+    "license": "MIT"
+  }
+}

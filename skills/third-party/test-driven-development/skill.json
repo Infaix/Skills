@@ -1,0 +1,20 @@
+{
+  "id": "test-driven-development",
+  "category": "testing",
+  "tags": ["tdd", "superpowers"],
+  "capabilities": ["unit-testing"],
+  "platforms": ["opencode", "claude-code", "codex", "cursor", "generic"],
+  "aliases": ["test driven development"],
+  "keywords": ["tdd", "test-driven-development"],
+  "useWhen": ["test-driven-development", "test driven development", "before writing implementation"],
+  "conflicts": ["unit-testing", "tdd"],
+  "version": "0.0.0",
+  "license": "MIT",
+  "summary": "Write a failing test before implementation when the task asks for TDD.",
+  "source": {
+    "type": "github",
+    "repo": "obra/superpowers",
+    "path": "skills/test-driven-development",
+    "license": "MIT"
+  }
+}

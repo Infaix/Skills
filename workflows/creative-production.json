@@ -1,0 +1,17 @@
+{
+  "id": "creative-production",
+  "version": "1.0.0",
+  "description": "Concept, script, storyboard, assets, animation, audio, render and quality checks.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 5, "maxAgents": 3, "budgetTokens": 200000 },
+  "roles": {
+    "director": { "responsibility": "Turn the brief into a script and shot plan.", "capabilities": ["creative-media"], "taskPhases": ["research", "design"], "maxSkills": 2, "readOnly": true },
+    "producer": { "responsibility": "Produce assets, animation and audio.", "capabilities": ["creative-media", "blender"], "taskPhases": ["implement"], "maxSkills": 2 },
+    "qa": { "responsibility": "Check the render, captions and export.", "capabilities": ["creative-media"], "taskPhases": ["review", "test"], "maxSkills": 1, "readOnly": true }
+  },
+  "stages": [
+    { "id": "plan", "roles": ["director"] },
+    { "id": "produce", "roles": ["producer"] },
+    { "id": "qa", "roles": ["qa"], "when": { "keywords": ["review", "export", "caption", "qa"] } }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ai-ml-development",
+  "version": "1.0.0",
+  "description": "Define the ML problem, prepare data, establish a baseline, train, evaluate, optimise and deploy.",
+  "mode": "sequential",
+  "limits": { "maxIterations": 6, "maxAgents": 3, "budgetTokens": 220000 },
+  "roles": {
+    "researcher": { "responsibility": "Define the problem, data and baseline.", "capabilities": ["model-training", "rag"], "taskPhases": ["research", "plan"], "maxSkills": 2, "readOnly": true },
+    "trainer": { "responsibility": "Train or adapt the model and record the configuration.", "capabilities": ["model-training", "llm-development"], "taskPhases": ["implement"], "maxSkills": 2 },
+    "evaluator": { "responsibility": "Evaluate, then optimise inference only if the metrics justify it.", "capabilities": ["model-evaluation", "inference-optimization"], "taskPhases": ["test", "operate"], "maxSkills": 2, "readOnly": true }
+  },
+  "stages": [
+    { "id": "define", "roles": ["researcher"] },
+    { "id": "train", "roles": ["trainer"], "when": { "keywords": ["train", "fine-tune", "finetune", "lora"] } },
+    { "id": "evaluate", "roles": ["evaluator"] }
+  ]
+}

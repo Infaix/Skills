@@ -34,10 +34,11 @@ export class Registry {
   }
 
   rebuild({ write = true } = {}) {
-    this.index = buildIndex(this.root);
+    const previous = readJson(this.indexFile, null);
+    this.index = buildIndex(this.root, { previous });
     this.byId = new Map(this.index.skills.map((s) => [s.id, s]));
     if (write) {
-      const { problems, ...persisted } = this.index;
+      const { problems, reused, ...persisted } = this.index;
       writeJson(this.indexFile, persisted);
     }
     return this.index;
