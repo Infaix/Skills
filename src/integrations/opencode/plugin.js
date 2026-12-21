@@ -79,7 +79,7 @@ async function buildTools(root) {
       async execute(args, ctx) {
         const eco = ecoFor(ctx.sessionID, ctx.directory);
         const r = await eco.router.route(args.task, { projectDir: ctx.directory, load: args.load, userSelected: args.select, disabled: args.disable, external: 'auto' });
-        return { title: `route: ${r.decision}`, output: JSON.stringify({ ...r, loaded: undefined }, null, 1) + (r.loaded ? `\n\n${r.loaded.map((l) => `===== ${l.id} =====\n${l.content ?? '(already loaded)'}`).join('\n\n')}` : ''), metadata: { tokens: r.tokens } };
+        return { title: `route: ${r.decision}`, output: JSON.stringify({ ...r, loaded: undefined }, null, 1) + (r.loaded ? `\n\n${r.loaded.map((l) => `===== ${l.id} =====\n${l.error ? `(not loaded: ${l.error})` : (l.content ?? '(already loaded)')}`).join('\n\n')}` : ''), metadata: { tokens: r.tokens } };
       },
     }),
     infaix_search: tool({

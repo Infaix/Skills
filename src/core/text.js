@@ -46,3 +46,25 @@ export function jaccard(a, b) {
   for (const x of A) if (B.has(x)) inter++;
   return inter / (A.size + B.size - inter);
 }
+
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+/** " Did you mean "x"?" for the closest candidate, or an empty string. */
+export function didYouMean(value, candidates) {
+  const input = String(value || '').toLowerCase();
+  if (!input) return '';
+  let best = null;
+  for (const c of candidates) {
+    const d = editDistance(input, String(c).toLowerCase());
+    if (!best || d < best.d) best = { c, d };
+  }
+  return best && best.d <= Math.max(2, Math.floor(input.length / 4)) ? ` Did you mean "${best.c}"?` : '';
+}

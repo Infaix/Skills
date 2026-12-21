@@ -5,6 +5,7 @@ import { resolveRoot, readJson, writeJson, resolveInside } from '../core/paths.j
 import { toLevel0, toLevel1, DEFAULT_ALLOWED_TRUST } from '../core/schema.js';
 import { TokenLedger, estimateTokens } from '../core/tokens.js';
 import { buildIndex } from './indexer.js';
+import { didYouMean } from '../core/text.js';
 
 // Compact one-line-per-skill rendering keeps Level 0 output cheap for the model.
 export function renderLevel0(records) {
@@ -68,9 +69,13 @@ export class Registry {
     return view;
   }
 
+  unknown(id) {
+    return new Error(`Unknown skill "${id}".${didYouMean(id, this.all().map((s) => s.id))}`);
+  }
+
   summary(id) {
     const meta = this.get(id);
-    if (!meta) throw new Error(`Unknown skill "${id}"`);
+    if (!meta) throw this.unknown(id);
     const view = toLevel1(meta);
     this.ledger.record('L1', id, estimateTokens(view));
     return view;
@@ -80,7 +85,7 @@ export class Registry {
   // a pointer instead so the same instructions never enter the context twice.
   loadFull(id, { references = [] } = {}) {
     const meta = this.get(id);
-    if (!meta) throw new Error(`Unknown skill "${id}"`);
+    if (!meta) throw this.unknown(id);
     if (this.loaded.has(id)) {
       return { id, alreadyLoaded: true, references: references.map((r) => this.loadReference(id, r)) };
     }

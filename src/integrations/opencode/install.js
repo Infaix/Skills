@@ -36,7 +36,8 @@ export function installOpenCode({ root, scope = 'project', dir = process.cwd() }
 }
 
 export function openCodeStatus({ root, dir = process.cwd() }) {
-  const version = spawnSync('opencode', ['--version'], { encoding: 'utf8', shell: process.platform === 'win32' });
+  // Windows needs a shell to run the .cmd shim; one fixed command string avoids Node's DEP0190 warning.
+  const version = process.platform === 'win32' ? spawnSync('opencode --version', { encoding: 'utf8', shell: true }) : spawnSync('opencode', ['--version'], { encoding: 'utf8' });
   const check = (base) => ({ base, plugin: fs.existsSync(path.join(base, 'plugins', 'infaix-skills.js')), commands: fs.existsSync(path.join(base, 'command', 'skills-route.md')) });
   return {
     opencode: version.status === 0 ? version.stdout.trim() : null,

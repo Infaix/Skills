@@ -1,4 +1,4 @@
-import { checkLicence, scanSkillDir } from '../security/scanner.js';
+import { checkLicence, scanSkillDir, rankFindings } from '../security/scanner.js';
 import { evaluateSkill } from '../evaluator/evaluator.js';
 import { extractCapabilities } from './capabilities.js';
 import { distinctiveSkillQuery } from './router.js';
@@ -22,7 +22,7 @@ function candidateAction(candidate) {
 
 function evaluateCandidate(eco, candidate, task, requiredCaps) {
   const licence = checkLicence(candidate.license || candidate.source?.license);
-  let security = { verdict: candidate.installed ? 'unscanned' : 'unscanned', findings: [] };
+  let security = { verdict: 'unscanned', findings: [] };
   if (candidate.installed && candidate.path) {
     security = scanSkillDir(path.join(eco.root, candidate.path));
   }
@@ -39,7 +39,7 @@ function evaluateCandidate(eco, candidate, task, requiredCaps) {
     tier: candidate.tier || (candidate.installed ? 'installed' : 'external'),
     trust: candidate.trust || 'untrusted',
     license: licence,
-    security: { verdict: security.verdict, findings: [...(security.findings || [])].sort((a, b) => ({ critical: 4, high: 3, medium: 2, low: 1 }[b.severity] || 0) - ({ critical: 4, high: 3, medium: 2, low: 1 }[a.severity] || 0)).slice(0, 5) },
+    security: { verdict: security.verdict, findings: rankFindings(security.findings, 5) },
     score: evaluation?.score ?? candidate.coverage ?? 0,
     covers: evaluation?.covers || candidate.capabilities || [],
     action: candidateAction(candidate),

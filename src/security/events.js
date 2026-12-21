@@ -17,6 +17,13 @@ export function readSecurityEvents(root, { limit = 50 } = {}) {
     .readFileSync(file, 'utf8')
     .split(/\r?\n/)
     .filter(Boolean)
-    .map((line) => JSON.parse(line))
+    .map((line) => {
+      try {
+        return JSON.parse(line);
+      } catch {
+        return null; // one torn write must not hide the rest of the log
+      }
+    })
+    .filter(Boolean)
     .slice(-limit);
 }

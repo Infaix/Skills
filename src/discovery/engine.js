@@ -81,7 +81,7 @@ export class DiscoveryEngine {
       exhaustive = false,
       backend = process.env.INFAIX_SEARCH || 'auto',
     } = opts;
-    const cacheKey = JSON.stringify({ query, limit, minResults, goodCoverage, tiers, external, category, capabilities, tags, platform, exhaustive, backend, offline: this.offline });
+    const cacheKey = JSON.stringify({ index: this.registry.load().index.generatedAt, query, limit, minResults, goodCoverage, tiers, external, category, capabilities, tags, platform, exhaustive, backend, offline: this.offline });
     if (this._searchCache.has(cacheKey)) return structuredClone(this._searchCache.get(cacheKey));
     const fullQuery = [query, ...capabilities, ...tags].join(' ');
     // Capabilities and tags widen the query rather than filter: external skills

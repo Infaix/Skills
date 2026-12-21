@@ -18,6 +18,9 @@ import { createUiServer } from './ui/server.js';
 import { readJson, writeJson } from './core/paths.js';
 import { extractCapabilities } from './router/capabilities.js';
 import { detectProject } from './core/project.js';
+import { parseArgs } from './core/args.js';
+import { didYouMean } from './core/text.js';
+import { runDoctor, renderDoctor } from './optimization/doctor.js';
 import { installOpenCode, openCodeStatus } from './integrations/opencode/install.js';
 import { installHost, hostStatus, HOSTS } from './integrations/hosts.js';
 import { resolveSkills } from './router/resolve.js';
@@ -90,6 +93,7 @@ Library
   gaps [question]         Same coverage lookup used before generating a skill
 
 Maintenance
+  doctor                  Check the index, lockfile, installed skills and host installs
   index                   Rebuild registry/index.json
   catalog refresh [repo]  Harvest external skill metadata
   opencode install        Register with OpenCode (--scope project|global, --dir path)
@@ -101,23 +105,6 @@ Maintenance
 
 Global: --root <dir> (registry root), --project <dir>, --offline, --json`;
 
-function parseArgs(argv) {
-  const args = { _: [] };
-  for (let i = 0; i < argv.length; i++) {
-    const a = argv[i];
-    if (a.startsWith('--')) {
-      const [key, inline] = a.slice(2).split('=');
-      const next = argv[i + 1];
-      if (inline !== undefined) args[key] = inline;
-      else if (next !== undefined && !next.startsWith('--')) {
-        args[key] = next;
-        i++;
-      } else args[key] = true;
-    } else args._.push(a);
-  }
-  return args;
-}
-
 const list = (v) => (v && v !== true ? String(v).split(',').map((s) => s.trim()).filter(Boolean) : []);
 const bool = (v) => (v === undefined ? undefined : v === true || v === 'true' || v === 'yes');
 
@@ -125,6 +112,8 @@ function out(data, json, text) {
   if (json) console.log(JSON.stringify(data, null, 2));
   else console.log(typeof text === 'function' ? text(data) : text ?? data);
 }
+
+const renderLoaded = (l) => (l.error ? `(not loaded: ${l.error})` : l.alreadyLoaded ? '(already loaded this session)' : l.content);
 
 function renderRoute(r) {
   const lines = [`Decision: ${r.outcome || r.decision} (${r.decision}) - ${r.reason}`];
@@ -147,7 +136,7 @@ function renderRoute(r) {
     for (const c of r.inspector.considered.slice(0, 8)) lines.push(`  ${c.id} score=${c.score} body=${c.bodyMatch ?? 0} ${c.verdict} covers=${(c.covers || []).join(',') || '-'}`);
     for (const rej of r.inspector.rejected.slice(0, 8)) lines.push(`  rejected ${rej.id}: ${rej.reason}`);
   }
-  if (r.loaded) for (const l of r.loaded) lines.push('', `===== ${l.id} =====`, l.alreadyLoaded ? '(already loaded this session)' : l.content);
+  if (r.loaded) for (const l of r.loaded) lines.push('', `===== ${l.id} =====`, renderLoaded(l));
   return lines.join('\n');
 }
 
@@ -174,7 +163,7 @@ async function main() {
   const json = Boolean(args.json);
   if (!cmd || args.help || cmd === 'help') return console.log(HELP);
 
-  const projectDir = path.resolve(args.project || process.cwd());
+  const projectDir = path.resolve(typeof args.project === 'string' ? args.project : process.cwd());
   const eco = createEcosystem({ root: args.root, projectDir, offline: Boolean(args.offline) });
   const { registry, discovery, router, generator, manager, feedback } = eco;
 
@@ -384,6 +373,11 @@ async function main() {
       }
       throw new Error(`Unknown workflow subcommand "${rest[0]}"`);
     }
+    case 'doctor': {
+      const report = runDoctor(eco, { projectDir });
+      if (report.status === 'error') process.exitCode = 1;
+      return out(report, json, renderDoctor);
+    }
     case 'index': {
       const index = registry.rebuild();
       return out({ skills: index.count, problems: index.problems.length }, true);
@@ -443,7 +437,7 @@ async function main() {
       return;
     }
     default:
-      console.error(`Unknown command "${cmd}"\n`);
+      console.error(`Unknown command "${cmd}".${didYouMean(cmd, [...HELP.matchAll(/^  ([a-z]+)/gm)].map((m) => m[1]))}\n`);
       console.log(HELP);
       process.exitCode = 2;
   }

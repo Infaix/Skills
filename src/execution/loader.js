@@ -27,7 +27,7 @@ export class SkillLoader {
 
   load(id, { ref } = {}) {
     const meta = this.registry.get(id);
-    if (!meta) throw new Error(`Unknown skill "${id}"`);
+    if (!meta) throw this.registry.unknown(id);
     if (meta.collection === 'quarantine') {
       logSecurityEvent(this.registry.root, { type: 'load-refused', id, reason: 'quarantine' });
       throw new Error(`Skill "${id}" is quarantined; approve it before loading.`);
@@ -46,6 +46,11 @@ export class SkillLoader {
     if (pin?.version && pin.version !== meta.version) {
       const backup = this.pinnedBackup(id, pin.version);
       if (!backup) throw new Error(`Project pin for "${id}" needs version ${pin.version}, which is not available.`);
+      // The backup is older content, so it gets its own scan.
+      if (scanSkillDir(backup).verdict === 'block') {
+        logSecurityEvent(this.registry.root, { type: 'load-refused', id, reason: 'scan-block', version: pin.version });
+        throw new Error(`Pinned version ${pin.version} of "${id}" failed the security scan and cannot be loaded.`);
+      }
       if (ref) throw new Error(`Reference loads for a project-pinned older version of "${id}" are not supported.`);
       const { body } = parseFrontmatter(fs.readFileSync(path.join(backup, 'SKILL.md'), 'utf8'));
       return { id, version: pin.version, content: body.trim(), executes: false, pinned: true };

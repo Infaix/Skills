@@ -37,6 +37,8 @@ export class SkillGenerator {
       return { status: 'skipped', reason: 'One-off task: complete it directly. Skills are for recurring capabilities.' };
     }
 
+    if (!String(need || '').trim()) return { status: 'error', reason: 'generate needs a description of the capability' };
+
     const caps = extractCapabilities(`${need} ${opts.description || ''}`).map((c) => c.id);
 
     // Search again before creating anything.
@@ -57,7 +59,9 @@ export class SkillGenerator {
       };
     }
 
-    const id = (opts.name ? opts.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : slugFrom(need));
+    // A name with no usable characters must not become an empty id, which would write into the collection root.
+    const named = typeof opts.name === 'string' ? opts.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '';
+    const id = named || slugFrom(need);
     if (this.registry.get(id)) return { status: 'error', reason: `A skill named "${id}" already exists` };
 
     const description = (opts.description || `Use when ${need.replace(/\.$/, '')}. Provides a repeatable procedure with validation steps.`).slice(0, 1024);

@@ -9,8 +9,9 @@ import { detectProject, ENGINE_TRAITS } from '../core/project.js';
 import { estimateTokens } from '../core/tokens.js';
 import { evaluateSkill } from '../evaluator/evaluator.js';
 import { githubSkillFallback, hydrateSkillsSh, matchesNeed } from '../discovery/gap.js';
-import { extractCapabilities, isTrivialTask, loadTaxonomy, phaseIndex } from './capabilities.js';
+import { extractCapabilities, isTrivialTask, loadTaxonomy } from './capabilities.js';
 import { readRouteCache, routeCacheKey, writeRouteCache } from './cache.js';
+import { buildPlan, chooseWithinBudget, resolveConflicts, resolveDependencies } from './select.js';
 
 const BLOCKED_TRUST = new Set(['untrusted']);
 
@@ -129,7 +130,15 @@ export class SkillRouter {
     } = opts;
 
     this.registry.load();
+    const disabledSet = new Set([...disabled, ...readDisabled(this.registry.root)]);
+    const revoked = new Set(Object.entries(readJson(statePaths(this.registry.root).lock, { skills: {} }).skills || {}).filter(([, entry]) => entry.revoked).map(([id]) => id));
+    for (const id of revoked) disabledSet.add(id);
+    const profileName = profileId || activeProfileId(this.registry.root, projectDir);
+    const profile = profileName ? getProfile(this.registry.root, profileName) : null;
     const cacheKey = routeCacheKey({
+      root: this.registry.root,
+      disabledSkills: [...disabledSet].sort(),
+      activeProfile: profile,
       task,
       project: project.traits,
       platform,
@@ -147,7 +156,7 @@ export class SkillRouter {
       index: this.registry.index?.generatedAt,
       catalog: this.discovery.catalog().length,
       taxonomy: this.taxonomy.version || 1,
-      router: 3,
+      router: 4,
       feedback: this.feedback?.stats ? JSON.stringify(this.feedback.stats()) : null,
     });
     if (cache && !load && !userSelected.length) {
@@ -157,11 +166,6 @@ export class SkillRouter {
 
     const ledger = this.registry.ledger;
     const ledgerStart = ledger.entries.length;
-    const disabledSet = new Set([...disabled, ...readDisabled(this.registry.root)]);
-    const revoked = new Set(Object.entries(readJson(statePaths(this.registry.root).lock, { skills: {} }).skills || {}).filter(([, entry]) => entry.revoked).map(([id]) => id));
-    for (const id of revoked) disabledSet.add(id);
-    const profileName = profileId || activeProfileId(this.registry.root, projectDir);
-    const profile = profileName ? getProfile(this.registry.root, profileName) : null;
     let evaluations = new Map();
     const allowed = new Set(allowTrust);
     if (includeExperimental) allowed.add('experimental');
@@ -398,88 +402,16 @@ export class SkillRouter {
     }
     const summaries = new Map([...shortlist].map((id) => [id, this.registry.summary(id)]));
 
-    const chosen = [];
-    const covered = new Set();
-    let budget = budgetTokens;
-    const budgetDrops = [];
-    for (const meta of forced) {
-      const explicit = userSelected.includes(meta.id);
-      if (!explicit && meta.contextTokens.full > budget) {
-        budgetDrops.push({ id: meta.id, reason: `needs ~${meta.contextTokens.full} tokens, ${Math.max(0, budget)} remain` });
-        continue;
-      }
-      chosen.push(meta);
-      meta.capabilities.filter((c) => required.includes(c)).forEach((c) => covered.add(c));
-      budget -= meta.contextTokens.full;
-    }
-    while (chosen.length < maxSkills) {
-      let best = null;
-      for (const id of shortlist) {
-        if (chosen.some((c) => c.id === id)) continue;
-        const meta = this.registry.get(id);
-        const ev = evaluations.get(id);
-        const gain = ev.covers.filter((c) => !covered.has(c)).length;
-        if (!gain) continue;
-        if (meta.contextTokens.full > budget) {
-          budgetDrops.push({ id, reason: `needs ~${meta.contextTokens.full} tokens, ${Math.max(0, budget)} remain` });
-          continue;
-        }
-        const overlapPenalty = chosen.some((c) => jaccard(c.capabilities || [], meta.capabilities || []) >= 0.8) ? 0.5 : 1;
-        const value = ((gain * ev.score) / (1 + meta.contextTokens.full / 4000)) * overlapPenalty;
-        if (!best || value > best.value) best = { meta, value };
-      }
-      if (!best) break;
-      chosen.push(best.meta);
-      evaluations.get(best.meta.id).covers.forEach((c) => covered.add(c));
-      budget -= best.meta.contextTokens.full;
-    }
-    result.budgetDrops = budgetDrops;
+    const picked = chooseWithinBudget({ forced, shortlist, evaluations, get: (id) => this.registry.get(id), required, userSelected, maxSkills, budgetTokens });
+    const { covered } = picked;
+    result.budgetDrops = picked.dropped;
+    const { chosen, conflicts, rejected } = resolveConflicts({ chosen: picked.chosen, forced, evaluations });
+    result.conflicts.push(...conflicts);
+    result.rejected.push(...rejected);
 
-    const snapshot = [...chosen];
-    for (let i = 0; i < snapshot.length; i++) {
-      for (let j = i + 1; j < snapshot.length; j++) {
-        const [a, b] = [snapshot[i], snapshot[j]];
-        if (!chosen.includes(a) || !chosen.includes(b)) continue;
-        const duplicate = jaccard(a.capabilities || [], b.capabilities || []) >= 0.85 && (evaluations.get(a.id)?.covers || []).every((c) => (evaluations.get(b.id)?.covers || []).includes(c) || (evaluations.get(a.id)?.covers || []).includes(c));
-        if (duplicate && !forced.includes(a) && !forced.includes(b)) {
-          const loser = (evaluations.get(a.id)?.score ?? 0) >= (evaluations.get(b.id)?.score ?? 0) ? b : a;
-          const winner = loser === a ? b : a;
-          const winnerCovers = new Set(evaluations.get(winner.id)?.covers || []);
-          if ((evaluations.get(loser.id)?.covers || []).every((c) => winnerCovers.has(c))) {
-            chosen.splice(chosen.indexOf(loser), 1);
-            result.rejected.push({ id: loser.id, reason: `overlapping instructions with ${winner.id}` });
-          }
-        }
-        if (!(a.conflicts || []).includes(b.id) && !(b.conflicts || []).includes(a.id)) continue;
-        if (forced.includes(a) && forced.includes(b)) {
-          result.conflicts.push({ between: [a.id, b.id], resolution: 'both user-selected; kept, review instructions manually' });
-          continue;
-        }
-        const loser = forced.includes(a) ? b : forced.includes(b) ? a : (evaluations.get(a.id)?.score ?? 0) >= (evaluations.get(b.id)?.score ?? 0) ? b : a;
-        if (chosen.includes(loser)) chosen.splice(chosen.indexOf(loser), 1);
-        result.conflicts.push({ between: [a.id, b.id], resolution: `dropped ${loser.id}` });
-      }
-    }
-
-    const depOrder = [];
-    const missing = [];
-    const visit = (meta, stack = []) => {
-      for (const dep of meta.dependencies || []) {
-        if (stack.includes(dep)) {
-          result.conflicts.push({ between: [meta.id, dep], resolution: 'dependency cycle; dependency skipped' });
-          continue;
-        }
-        const d = this.registry.get(dep);
-        if (!d || !allowed.has(d.trust) || disabledSet.has(dep)) {
-          missing.push({ skill: meta.id, dependency: dep, reason: !d ? 'not installed' : disabledSet.has(dep) ? 'disabled' : `trust ${d.trust}` });
-          continue;
-        }
-        if (chosen.includes(d) || depOrder.includes(d)) continue;
-        visit(d, [...stack, meta.id]);
-        depOrder.push(d);
-      }
-    };
-    chosen.forEach((m) => visit(m));
+    const deps = resolveDependencies({ chosen, get: (id) => this.registry.get(id), allowed, disabled: disabledSet });
+    const { order: depOrder, missing } = deps;
+    result.conflicts.push(...deps.conflicts);
     result.dependencies = [...depOrder.map((d) => ({ id: d.id, requiredBy: chosen.filter((c) => c.dependencies.includes(d.id)).map((c) => c.id) })), ...missing.map((m) => ({ ...m, missing: true }))];
 
     const finalSet = [...depOrder, ...chosen];
@@ -529,7 +461,7 @@ export class SkillRouter {
     const skillSearch = required.includes('skill-routing') || result.capabilities.some((c) => c.id === 'skill-routing');
     if (result.uncovered.length || skillSearch) await this.suggest(result, task, external);
 
-    result.plan = this.plan(finalSet, evaluations, depOrder);
+    result.plan = buildPlan(finalSet, evaluations, depOrder, this.taxonomy);
     if (load) {
       // One refused skill (blocked scan, pin) must not lose the others' content.
       result.loaded = finalSet.map((m) => {
@@ -588,25 +520,5 @@ export class SkillRouter {
       };
     }
     result.retrieval.discovery = { tiers: found.tiers, externalRequests: found.externalRequests, cached: false };
-  }
-
-  plan(skills, evaluations, deps) {
-    if (!skills.length) return { mode: 'none', steps: [] };
-    const phaseOf = (m) => {
-      if (deps.includes(m)) return -1;
-      const caps = evaluations.get(m.id)?.covers?.length ? evaluations.get(m.id).covers : m.capabilities;
-      return Math.min(...caps.map((c) => phaseIndex(c, this.taxonomy)));
-    };
-    const groups = new Map();
-    for (const m of skills) {
-      const p = phaseOf(m);
-      if (!groups.has(p)) groups.set(p, []);
-      groups.get(p).push(m.id);
-    }
-    const steps = [...groups.entries()]
-      .sort((a, b) => a[0] - b[0])
-      .map(([p, ids]) => ({ phase: p < 0 ? 'prerequisite' : this.taxonomy.phases[p] || 'other', skills: ids, parallel: ids.length > 1 }));
-    const mode = skills.length === 1 ? 'single' : steps.length === 1 ? 'parallel' : steps.some((s) => s.parallel) ? 'hybrid' : 'sequential';
-    return { mode, steps };
   }
 }

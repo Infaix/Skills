@@ -86,6 +86,11 @@ export function scanContent(file, text) {
   return findings;
 }
 
+/** Most severe first, so a cut list never hides a critical finding behind low ones. */
+export function rankFindings(findings = [], limit = 10) {
+  return [...findings].sort((a, b) => (SEVERITY_RANK[b.severity] || 0) - (SEVERITY_RANK[a.severity] || 0)).slice(0, limit);
+}
+
 export function verdictFor(findings) {
   const worst = Math.max(0, ...findings.map((f) => SEVERITY_RANK[f.severity] || 0));
   if (worst >= SEVERITY_RANK.critical) return 'block';

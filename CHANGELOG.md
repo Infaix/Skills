@@ -6,6 +6,16 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### 2026-12-22
+
+- Added: `doctor` command, and "did you mean" hints for unknown commands and skill ids.
+- Fixed: cached routes ignored `disable`, revocation and profile changes.
+- Fixed: boolean CLI flags swallowed the next argument (`route --json <task>`), `--flag=a=b` was truncated, and `profile use <id> --project` crashed.
+- Fixed: a project-pinned older version loaded without a security scan.
+- Fixed: `route --load` printed `undefined` or "already loaded" for a skill the loader refused.
+- Fixed: a torn line broke the security log; `generate` with an unusable name wrote into the collection root; search results stayed cached after the registry changed.
+- Changed: routing selection moved to `src/router/select.js` and argument parsing to `src/core/args.js`.
+
 ### Security
 
 - Local UI: write endpoints refuse cross-site requests (Origin check and a

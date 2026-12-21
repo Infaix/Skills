@@ -1,6 +1,6 @@
 import { parseFrontmatter } from '../core/frontmatter.js';
 import { ENGINE_TRAITS } from '../core/project.js';
-import { checkLicence, scanFiles } from '../security/scanner.js';
+import { checkLicence, scanFiles, rankFindings } from '../security/scanner.js';
 
 export const WEIGHTS = {
   relevance: 0.2,
@@ -55,12 +55,6 @@ function overheadScore(tokens) {
  * `files`/`content` are only supplied once a candidate is shortlisted; before
  * that, quality is estimated from metadata and flagged as unassessed.
  */
-const FINDING_RANK = { critical: 4, high: 3, medium: 2, low: 1 };
-
-function rankedFindings(findings = [], limit = 10) {
-  return [...findings].sort((a, b) => (FINDING_RANK[b.severity] || 0) - (FINDING_RANK[a.severity] || 0)).slice(0, limit);
-}
-
 export function evaluateSkill(skill, ctx = {}) {
   const { requiredCaps = [], project = { traits: [] }, platform = 'opencode', installedIds = new Set(), hit, files, content, feedback, security: scanned } = ctx;
   const flags = [];
@@ -143,7 +137,7 @@ export function evaluateSkill(skill, ctx = {}) {
     qualityAssessed,
     flags,
     licence,
-    security: { verdict: security.verdict, findings: rankedFindings(security.findings) },
+    security: { verdict: security.verdict, findings: rankFindings(security.findings) },
     feedbackAdjustment,
     popularity: skill.installs ?? skill.stars ?? null,
   };

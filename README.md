@@ -35,6 +35,14 @@ npm run bench                              # token benchmark
 
 `npm link` exposes the same CLI as `infaix-skills`.
 
+## Health check
+
+```powershell
+node src/cli.js doctor
+```
+
+Read-only: reports a stale index, metadata errors, installed files that no longer match the lockfile, skills the security scan blocks, and host installs with no CLI path. It exits 1 on errors.
+
 ## Token cost
 
 Measured over 35 benchmark tasks (6 of which need no skill), estimating about 4 characters per token:
