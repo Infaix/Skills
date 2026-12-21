@@ -1,0 +1,63 @@
+{
+  "id": "unity-build-pipeline",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-build-pipeline",
+    "fetchedAt": "2026-12-21T09:38:36.013Z",
+    "originalName": "unity-build-pipeline"
+  },
+  "category": "game-development",
+  "tags": [
+    "unity",
+    "build",
+    "il2cpp",
+    "addressables"
+  ],
+  "capabilities": [
+    "unity",
+    "ci-cd"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unity build pipeline"
+  ],
+  "keywords": [
+    "unity build",
+    "build profiles",
+    "il2cpp",
+    "link.xml",
+    "addressables",
+    "headless unity build",
+    "unity ci"
+  ],
+  "useWhen": [
+    "unity build",
+    "build profiles",
+    "il2cpp",
+    "link.xml",
+    "addressables",
+    "headless unity build",
+    "unity ci"
+  ],
+  "notWhen": [
+    "godot, unreal or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Builds and ships Unity players: Build Profiles, IL2CPP vs Mono, stripping, scripted builds, Addressables and CI.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-build-pipeline",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unity/unity-build-pipeline",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

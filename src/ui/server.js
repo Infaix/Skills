@@ -13,11 +13,55 @@ function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.end(data);
 }
 
+const MAX_BODY = 64 * 1024;
+// Approval can move a skill into these collections from the UI; official stays CLI-only.
+const UI_APPROVE_TARGETS = new Set(['third-party', 'community', 'experimental']);
+const LOCAL_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
+
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+// Rejects requests not addressed to this server (DNS rebinding) and cross-site writes.
+function checkHost(req, port) {
+  const host = String(req.headers.host || '');
+  const name = host.replace(/:\d+$/, '');
+  const hostPort = Number(host.match(/:(\d+)$/)?.[1] || 80);
+  if (!LOCAL_HOSTS.has(name) || hostPort !== port) throw new HttpError(403, 'host not allowed');
+}
+
+function checkWrite(req, port) {
+  const origin = req.headers.origin;
+  if (origin) {
+    let url;
+    try {
+      url = new URL(origin);
+    } catch {
+      throw new HttpError(403, 'origin not allowed');
+    }
+    if (!LOCAL_HOSTS.has(url.hostname === '::1' ? '[::1]' : url.hostname) || Number(url.port || 80) !== port) throw new HttpError(403, 'origin not allowed');
+  }
+  // A JSON content type forces a CORS preflight for cross-site requests, which this server never grants.
+  if (!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
+    throw new HttpError(415, 'content-type must be application/json');
+  }
+}
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     const chunks = [];
-    req.on('data', (c) => chunks.push(c));
+    let size = 0;
+    let tooLarge = false;
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > MAX_BODY) tooLarge = true;
+      else chunks.push(c);
+    });
     req.on('end', () => {
+      if (tooLarge) return reject(new HttpError(413, 'request body too large'));
       if (!chunks.length) return resolve({});
       try {
         resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
@@ -32,6 +76,9 @@ function readBody(req) {
 export function createUiServer(eco, { host = '127.0.0.1', port = 4173 } = {}) {
   const server = http.createServer(async (req, res) => {
     try {
+      const port = server.address().port;
+      checkHost(req, port);
+      if (req.method === 'POST') checkWrite(req, port);
       const url = new URL(req.url, `http://${host}`);
       if (req.method === 'GET' && url.pathname === '/api/overview') {
         eco.registry.load();
@@ -53,6 +100,7 @@ export function createUiServer(eco, { host = '127.0.0.1', port = 4173 } = {}) {
       if (req.method === 'POST' && url.pathname === '/api/approve') {
         const body = await readBody(req);
         if (!body.id || !body.by) return send(res, 400, { error: 'approve needs id and by' });
+        if (body.to !== undefined && !UI_APPROVE_TARGETS.has(body.to)) return send(res, 400, { error: `approve "to" must be one of ${[...UI_APPROVE_TARGETS].join(', ')}` });
         return send(res, 200, eco.manager.approve(body.id, { by: body.by, to: body.to, acceptLicence: Boolean(body.acceptLicence) }));
       }
       if (req.method === 'POST' && url.pathname === '/api/revoke') {
@@ -68,7 +116,7 @@ export function createUiServer(eco, { host = '127.0.0.1', port = 4173 } = {}) {
       }
       return send(res, 405, { error: 'method not allowed' });
     } catch (err) {
-      return send(res, 400, { error: err.message });
+      return send(res, err.status || 400, { error: err.message });
     }
   });
   return {

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { parseFrontmatter } from '../core/frontmatter.js';
 import { COLLECTIONS } from '../core/schema.js';
 import { readJson, writeJson, statePaths } from '../core/paths.js';
-import { checkLicence, scanFiles, scanSkillDir } from '../security/scanner.js';
+import { checkLicence, isTextFile, scanFiles, scanSkillDir } from '../security/scanner.js';
 import { assertNoSymlinks } from '../security/symlinks.js';
 import { logSecurityEvent } from '../security/events.js';
 import { projectPins, setProjectPin } from '../profiles/profiles.js';
@@ -14,6 +14,24 @@ const slug = (s) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+
+// Skill ids become directory names, so an empty or traversal-shaped id is refused.
+function skillId(...candidates) {
+  for (const c of candidates) {
+    if (c === undefined || c === null || c === '') continue;
+    const id = slug(c);
+    if (id) return id;
+  }
+  throw new Error(`Cannot derive a skill id from ${JSON.stringify(candidates.filter(Boolean))}; pass --as <name>.`);
+}
+
+function assertPartialAllowed({ omitted = [], truncated = false }, allowPartial) {
+  if (allowPartial || (!omitted.length && !truncated)) return;
+  const parts = omitted.slice(0, 5).map((o) => `${o.path} (${o.reason})`);
+  if (omitted.length > 5) parts.push(`… ${omitted.length - 5} more`);
+  if (truncated) parts.push('GitHub truncated the tree listing');
+  throw new Error(`Not every file of this skill could be fetched: ${parts.join('; ')}. Clone the repository and install the local directory, or pass --allow-partial.`);
+}
 
 // Accepts "github:owner/repo/path/to/skill@ref", "owner/repo/skill-name"
 // (resolved through the external catalogue) or a local directory.
@@ -85,18 +103,24 @@ export class SkillManager {
             throw new Error(`Skill directory contains symlink(s): ${path.relative(spec.path, full).split(path.sep).join('/')}`);
           }
           if (e.isDirectory()) walk(full);
-          else files[path.relative(spec.path, full).split(path.sep).join('/')] = fs.readFileSync(full, 'utf8');
+          else {
+            // Binary files stay Buffers so images and fonts are copied byte for byte.
+            const rel = path.relative(spec.path, full).split(path.sep).join('/');
+            files[rel] = isTextFile(rel) ? fs.readFileSync(full, 'utf8') : fs.readFileSync(full);
+          }
         }
       };
       walk(spec.path);
-      return { files, source: { type: 'local', path: spec.path } };
+      return { files, omitted: [], truncated: false, source: { type: 'local', path: spec.path } };
     }
-    const { files, ref, treeSha, commit } = await this.github.fetchSkillFiles(spec.repo, spec.ref, spec.path);
+    const { files, ref, treeSha, commit, omitted = [], truncated = false } = await this.github.fetchSkillFiles(spec.repo, spec.ref, spec.path);
     const repoMeta = await this.github.repoMeta(spec.repo).catch(() => ({}));
     const resolvedCommit = commit || (await this.github.resolveCommit?.(spec.repo, ref).catch(() => null));
     if (!resolvedCommit) throw new Error(`Could not resolve commit for ${spec.repo}@${ref || 'HEAD'}`);
     return {
       files,
+      omitted,
+      truncated,
       source: {
         type: 'github',
         repo: spec.repo,
@@ -115,21 +139,24 @@ export class SkillManager {
    * a blocked security verdict is still stored in quarantine for inspection
    * but can never be approved without remediation.
    */
-  async install(specString, { collection = 'quarantine', as, catalog = [], force = false } = {}) {
+  async install(specString, { collection = 'quarantine', as, catalog = [], force = false, allowPartial = false } = {}) {
     const spec = parseSpec(specString, catalog);
-    let files;
-    let source;
+    let fetched;
     try {
-      ({ files, source } = await this.fetch(spec));
+      fetched = await this.fetch(spec);
     } catch (err) {
       if (/symlink/i.test(err.message)) logSecurityEvent(this.root, { type: 'symlink-refused', spec: specString, reason: err.message });
       throw err;
     }
-    if (!files['SKILL.md']) throw new Error('No SKILL.md found at the given location; this is not an agent skill (see `infaix-skills classify`).');
+    const { files, source } = fetched;
+    if (typeof files['SKILL.md'] !== 'string') throw new Error('No SKILL.md found at the given location; this is not an agent skill (see `infaix-skills classify`).');
+    assertPartialAllowed(fetched, allowPartial);
 
     const { data: fm } = parseFrontmatter(files['SKILL.md']);
-    const id = slug(as || fm.name || path.basename(spec.path));
-    if (this.locate(id) && !force) throw new Error(`Skill "${id}" is already installed (use --as to rename or update to replace).`);
+    const id = skillId(as, fm.name, path.basename(spec.path));
+    const existing = this.locate(id);
+    if (existing && !force) throw new Error(`Skill "${id}" is already installed (use --as to rename or update to replace).`);
+    if (existing?.collection === 'official') throw new Error(`Skill "${id}" is an official skill; install the new copy under another name with --as.`);
 
     const scan = scanFiles(files);
     if (scan.verdict === 'block') logSecurityEvent(this.root, { type: 'scan-block', spec: specString, findings: scan.findings.filter((f) => f.severity === 'critical').map((f) => f.rule) });
@@ -154,12 +181,16 @@ export class SkillManager {
       source: { ...source, fetchedAt: new Date().toISOString(), originalName: fm.name || null },
     };
     const dir = path.join(this.collectionDir(target), id);
-    if (force && this.locate(id)) this.removeDir(id);
+    // A forced reinstall keeps the replaced copy as a backup in the lock history.
+    const replaced = existing ? this.backup(id) : null;
+    if (existing) this.removeDir(id);
     fs.mkdirSync(dir, { recursive: true });
     this.writeFiles(dir, { ...files, 'skill.json': `${JSON.stringify(sidecar, null, 2)}\n` });
 
     const lock = this.lock();
-    lock.skills[id] = { collection: target, version: sidecar.version, source: sidecar.source, commit: sidecar.source.commit || null, contentHash: hashSkillDir(dir), pinned: false, installedAt: sidecar.source.fetchedAt, scan: scan.verdict, licence: licence.status, history: lock.skills[id]?.history || [] };
+    const history = [...(lock.skills[id]?.history || [])];
+    if (replaced) history.push({ version: replaced.version, collection: replaced.collection, backup: replaced.dest, at: new Date().toISOString(), action: 'force-install' });
+    lock.skills[id] = { collection: target, version: sidecar.version, source: sidecar.source, commit: sidecar.source.commit || null, contentHash: hashSkillDir(dir), pinned: false, installedAt: sidecar.source.fetchedAt, scan: scan.verdict, licence: licence.status, history };
     this.saveLock(lock);
     this.registry.rebuild();
     return { id, collection: target, scan, licence, scripts: scan.scripts, note: target === 'quarantine' ? 'Quarantined: run `infaix-skills approve` after review.' : undefined };
@@ -265,7 +296,7 @@ export class SkillManager {
     return projectPins(projectDir)[id] || null;
   }
 
-  async update(id, { ref, force = false } = {}) {
+  async update(id, { ref, force = false, allowPartial = false } = {}) {
     const lock = this.lock();
     const entry = lock.skills[id];
     const loc = this.locate(id);
@@ -277,7 +308,8 @@ export class SkillManager {
       throw new Error(`Skill "${id}" content hash mismatch: installed files changed since the lock was written.`);
     }
     const requested = ref || entry.source?.ref;
-    const { files, source } = await this.fetch({ type: 'github', repo: entry.source.repo, path: entry.source.path, ref: requested });
+    const fetched = await this.fetch({ type: 'github', repo: entry.source.repo, path: entry.source.path, ref: requested });
+    const { files, source } = fetched;
     if (requested && /^[0-9a-f]{7,40}$/i.test(requested) && source.commit && !source.commit.startsWith(requested) && source.commit !== requested) {
       throw new Error(`Pinned commit ${requested} for "${id}" resolved to ${source.commit}; refusing a moved ref.`);
     }
@@ -286,18 +318,29 @@ export class SkillManager {
     }
     if (source.treeSha && source.treeSha === entry.source.treeSha) return { id, updated: false, version: entry.version };
 
+    // Everything that can fail is checked before the installed copy is touched.
+    if (typeof files['SKILL.md'] !== 'string') throw new Error(`Update of "${id}" found no SKILL.md upstream; the installed copy is unchanged.`);
+    assertPartialAllowed(fetched, allowPartial);
     const scan = scanFiles(files);
-    const backup = this.backup(id);
     // A changed skill that no longer scans clean loses its trust status.
     const target = scan.verdict === 'pass' ? loc.collection : 'quarantine';
-    this.removeDir(id);
-    const { data: fm } = parseFrontmatter(files['SKILL.md'] || '');
-    const prev = readJson(path.join(backup.dest, 'skill.json'), {});
-    const version = fm.metadata?.version || fm.version || `${source.ref}+${source.treeSha.slice(0, 7)}`;
+    const { data: fm } = parseFrontmatter(files['SKILL.md']);
+    const shortTree = source.treeSha ? source.treeSha.slice(0, 7) : (source.commit || '').slice(0, 7) || 'unknown';
+    const version = fm.metadata?.version || fm.version || `${source.ref || 'HEAD'}+${shortTree}`;
+    const prev = readJson(path.join(loc.dir, 'skill.json'), {});
     const sidecar = { ...prev, version, source: { ...source, fetchedAt: new Date().toISOString(), originalName: fm.name || null } };
+
+    const backup = this.backup(id);
+    this.removeDir(id);
     const dir = path.join(this.collectionDir(target), id);
-    fs.mkdirSync(dir, { recursive: true });
-    this.writeFiles(dir, { ...files, 'skill.json': `${JSON.stringify(sidecar, null, 2)}\n` });
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+      this.writeFiles(dir, { ...files, 'skill.json': `${JSON.stringify(sidecar, null, 2)}\n` });
+    } catch (err) {
+      fs.rmSync(dir, { recursive: true, force: true });
+      fs.cpSync(backup.dest, loc.dir, { recursive: true });
+      throw new Error(`Update of "${id}" failed and the previous version was restored: ${err.message}`);
+    }
 
     const next = this.lock();
     next.skills[id] = { ...entry, collection: target, version, source: sidecar.source, commit: sidecar.source.commit || null, contentHash: hashSkillDir(dir), scan: scan.verdict, history: [...(entry.history || []), { version: backup.version, collection: backup.collection, backup: backup.dest, at: new Date().toISOString(), action: 'update' }] };
@@ -320,6 +363,13 @@ export class SkillManager {
     if (current) entry.history.push({ version: current.version, collection: current.collection, backup: current.dest, at: new Date().toISOString(), action: 'rollback' });
     entry.collection = point.collection;
     entry.version = point.version;
+    // The lock must describe the restored files, or the next update refuses or no-ops.
+    const restored = readJson(path.join(dest, 'skill.json'), {});
+    entry.contentHash = hashSkillDir(dest);
+    if (restored.source) {
+      entry.source = restored.source;
+      entry.commit = restored.source.commit || null;
+    }
     delete entry.removed;
     lock.skills[id] = entry;
     this.saveLock(lock);
@@ -330,7 +380,7 @@ export class SkillManager {
   fork(id, newId) {
     const loc = this.locate(id);
     if (!loc) throw new Error(`Skill "${id}" not installed`);
-    const forkId = slug(newId || `${id}-infaix`);
+    const forkId = skillId(newId, `${id}-infaix`);
     if (this.locate(forkId)) throw new Error(`Skill "${forkId}" already exists`);
     const dest = path.join(this.collectionDir('experimental'), forkId);
     fs.cpSync(loc.dir, dest, { recursive: true });

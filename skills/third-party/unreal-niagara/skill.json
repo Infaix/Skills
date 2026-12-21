@@ -1,0 +1,58 @@
+{
+  "id": "unreal-niagara",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-niagara",
+    "fetchedAt": "2026-12-21T09:40:07.197Z",
+    "originalName": "unreal-niagara"
+  },
+  "category": "game-development",
+  "tags": [
+    "unreal",
+    "vfx",
+    "particles"
+  ],
+  "capabilities": [
+    "unreal",
+    "creative-media"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unreal niagara"
+  ],
+  "keywords": [
+    "niagara",
+    "unreal vfx",
+    "unreal particles",
+    "muzzle flash in unreal",
+    "ns_ asset"
+  ],
+  "useWhen": [
+    "niagara",
+    "unreal vfx",
+    "unreal particles",
+    "muzzle flash in unreal",
+    "ns_ asset"
+  ],
+  "notWhen": [
+    "godot, unity or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Unreal Engine 5 Niagara VFX: systems, emitters, parameters, spawning and GPU vs CPU simulation.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unreal/unreal-niagara",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unreal/unreal-niagara",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

@@ -36,8 +36,10 @@ export function fakeFetch(routes = {}) {
     calls.push(url);
     const key = Object.keys(routes).find((k) => url.includes(k));
     if (!key) return { ok: false, status: 404, text: async () => 'not found' };
-    const body = typeof routes[key] === 'string' ? routes[key] : JSON.stringify(routes[key]);
-    return { ok: true, status: 200, text: async () => body };
+    const value = routes[key];
+    const body = typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value);
+    const bytes = Buffer.isBuffer(body) ? body : Buffer.from(body, 'utf8');
+    return { ok: true, status: 200, text: async () => bytes.toString('utf8'), arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length) };
   };
   impl.calls = calls;
   return impl;

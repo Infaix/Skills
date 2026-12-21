@@ -209,3 +209,20 @@ test('trivial tasks with no matching skill metadata still skip routing', async (
   assert.equal(result.outcome, 'NO_ROUTE');
   assert.equal(result.selected.length, 0);
 });
+
+test('Unity and Unreal tasks route to their engine skills and leave Godot alone', async () => {
+  const eco = createEcosystem({ root: REPO_ROOT, projectDir: REPO_ROOT, http: offlineHttp });
+  const cases = [
+    ['add a NavMeshAgent so the unity enemy chases the player', 'unity-navmesh'],
+    ['my unreal behavior tree AI just stands there', 'unreal-behavior-trees'],
+    ['package the unreal shipping build', 'unreal-packaging'],
+  ];
+  for (const [task, id] of cases) {
+    const result = await eco.router.route(task, { external: 'never', cache: false, project: { traits: [] } });
+    const ids = result.selected.map((s) => s.id);
+    assert.ok(ids.includes(id), `${task} -> ${result.outcome} ${ids.join(',')}`);
+    assert.ok(!ids.includes('godot-development'), `${task} -> ${ids.join(',')}`);
+  }
+  const godot = await eco.router.route('write a godot multiplayer lobby', { external: 'never', cache: false, project: { traits: [] } });
+  assert.ok(!godot.selected.some((s) => /^(unity|unreal)-/.test(s.id)), godot.selected.map((s) => s.id).join(','));
+});

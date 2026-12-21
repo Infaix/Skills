@@ -1,0 +1,58 @@
+{
+  "id": "unity-navmesh",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-navmesh",
+    "fetchedAt": "2026-12-21T09:39:14.787Z",
+    "originalName": "unity-navmesh"
+  },
+  "category": "game-development",
+  "tags": [
+    "unity",
+    "pathfinding",
+    "ai-navigation"
+  ],
+  "capabilities": [
+    "unity",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unity navmesh"
+  ],
+  "keywords": [
+    "unity navmesh",
+    "navmeshagent",
+    "navmeshsurface",
+    "unity pathfinding",
+    "navmeshlink"
+  ],
+  "useWhen": [
+    "unity navmesh",
+    "navmeshagent",
+    "navmeshsurface",
+    "unity pathfinding",
+    "navmeshlink"
+  ],
+  "notWhen": [
+    "godot, unreal or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Unity pathfinding with the AI Navigation package: NavMeshSurface baking, NavMeshAgent, links and runtime rebakes.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-navmesh",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unity/unity-navmesh",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

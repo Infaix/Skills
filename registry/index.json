@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T08:26:15.879Z",
-  "count": 71,
+  "generatedAt": "2026-12-21T09:43:51.583Z",
+  "count": 86,
   "skills": [
     {
       "id": "accessibility-audit",
@@ -1095,7 +1095,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:25:36.000Z",
+      "updatedAt": "2026-12-21T08:35:20.000Z",
       "path": "skills/third-party/diagram-design",
       "references": {},
       "aliases": [
@@ -1162,12 +1162,12 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "27f7b24eaae007c8a1a6fb27a3563a67cf9f762ebeb914efce5ad9c53e77467a",
+      "fingerprint": "37601acc40cf43c8c5a692055eaadca0f3cf5967e4034820f398d6fc1c27d463",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 269,
         "summary": 33,
-        "full": 9978,
+        "full": 10081,
         "references": 0
       }
     },
@@ -1873,7 +1873,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "d5255371670e455bc28c52afc7f90298cabf95cd34eaabf71675e5abc53e6796",
+      "fingerprint": "138ced0841ed0dcd600af2cbc51f9c52820387b5f8ba79af99deba78676cc2f1",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 102,
@@ -1921,7 +1921,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:23:52.000Z",
+      "updatedAt": "2026-12-21T08:35:32.000Z",
       "path": "skills/third-party/hallmark",
       "references": {},
       "aliases": [
@@ -1979,12 +1979,12 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "42715d4c17615548ca7622d39ae77fdcd0d6f66126519ad48c26b12c599a8aac",
+      "fingerprint": "3c85ea4502e6bcf0893f8d489634326d9e28191131c43ba78a019d351645ba81",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 75,
         "summary": 33,
-        "full": 4560,
+        "full": 4599,
         "references": 0
       }
     },
@@ -2024,7 +2024,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:24:40.000Z",
+      "updatedAt": "2026-12-21T08:35:38.000Z",
       "path": "skills/third-party/humanizer",
       "references": {},
       "aliases": [
@@ -2092,7 +2092,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "757195ab25774b8dab0e7bbd4d510f7c3631391a2bd0fe3bab95bca9c4bb1695",
+      "fingerprint": "1ac3827edbbb6cc804eff6b02da5edddc2744bd1e5b1ddd08036c2498612b0c6",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 87,
@@ -2143,7 +2143,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:24:44.000Z",
+      "updatedAt": "2026-12-21T08:35:38.000Z",
       "path": "skills/third-party/impeccable",
       "references": {},
       "aliases": [
@@ -2209,7 +2209,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "5268b3303cbc43e8cb6e150641dd8abbda3c480b06c85cba4f4cce567617974e",
+      "fingerprint": "2e7d72fc6d6aedce6e731113641f60a27fc58e411ec64c179e258a3abd1399dd",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 166,
@@ -2531,7 +2531,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:24:34.000Z",
+      "updatedAt": "2026-12-21T08:35:40.000Z",
       "path": "skills/third-party/last30days",
       "references": {},
       "aliases": [
@@ -2584,12 +2584,12 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "a909fc960fa21044d40fc857b28fefa08af9f2579f00a7c7bde5f92704e2a246",
+      "fingerprint": "f1d19f6e935b346bfc35ca5255e4c785583228c3c62db8a24bcea198b01faf29",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 31,
         "summary": 35,
-        "full": 7964,
+        "full": 8030,
         "references": 0
       }
     },
@@ -3206,7 +3206,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "c0c5ecc87c11c4654e88399fe2d1cba44d19208bf83f86b654272858507cb8ed",
+      "fingerprint": "99801d0341a30624efcd92b4e88855a64e073f31f78a25e02cb1518a67dc7097",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 100,
@@ -3252,7 +3252,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "updatedAt": "2026-12-21T08:36:12.000Z",
       "path": "skills/third-party/ponytail-audit",
       "references": {},
       "aliases": [
@@ -3314,7 +3314,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "fad8973038bfa28b8e9fb05e5d8cb3ffb9f4ff370206f49a36a6ab8164e17a47",
+      "fingerprint": "3a585aeb045137a98ee92855fe63aa3566c921288a915685a33d2194733048b3",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 100,
@@ -3358,7 +3358,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "updatedAt": "2026-12-21T08:36:12.000Z",
       "path": "skills/third-party/ponytail-debt",
       "references": {},
       "aliases": [
@@ -3407,7 +3407,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "493c5bc33517fde63564d88bb5520cd303ee874051ab2a743f7bc3f763550207",
+      "fingerprint": "8a25e84ca70642a20bee2536ef13ea1aa10056d6303e923c9e3cd85f98c131f6",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 60,
@@ -3450,7 +3450,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "updatedAt": "2026-12-21T08:36:12.000Z",
       "path": "skills/third-party/ponytail-gain",
       "references": {},
       "aliases": [
@@ -3494,7 +3494,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "8834a9998e1336f928d6e1e559da26f35dac6c027e30b6b6a5f6ca9e24f50e16",
+      "fingerprint": "d12dc0b8e37d6073f3d981d6489f79b7c4716e10afdd437e9c850725a590b35a",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 52,
@@ -3535,7 +3535,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "updatedAt": "2026-12-21T08:36:12.000Z",
       "path": "skills/third-party/ponytail-help",
       "references": {},
       "aliases": [
@@ -3572,7 +3572,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "fd15857a8c40f248471f7a563e9e2fb583496aa5c5ccd03e51ebcf4091ddd7a6",
+      "fingerprint": "4b71e01409b4fdcec2f40cc14ccf20b9833867caa63ae3bd6cd75695c8060856",
       "qualityScore": 0.67,
       "contextTokens": {
         "level0": 42,
@@ -3618,7 +3618,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "updatedAt": "2026-12-21T08:36:14.000Z",
       "path": "skills/third-party/ponytail-review",
       "references": {},
       "aliases": [
@@ -3675,7 +3675,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "13d1cf7880cf45322c6f9875dda0f9a55032d4d82360a9a418b1d49b68aa7f8f",
+      "fingerprint": "3c24c12b1ffb0c90577b50e5ff4682a39a0e7c423cf6b4431fb4ec4301df7c8c",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 103,
@@ -3720,7 +3720,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:23:46.000Z",
+      "updatedAt": "2026-12-21T08:36:14.000Z",
       "path": "skills/third-party/ponytail-task-to-pr",
       "references": {},
       "aliases": [
@@ -3773,7 +3773,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "a05eb3f61190fceb46cea4632d6781b29e98098b5cea74d7957d3652fa58405c",
+      "fingerprint": "bff2d0cf9ab115ad8cf027dd443510a4a6be05909f93ddfd27646ca3f300127e",
       "qualityScore": 0.83,
       "contextTokens": {
         "level0": 139,
@@ -4335,7 +4335,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:24:56.000Z",
+      "updatedAt": "2026-12-21T08:36:14.000Z",
       "path": "skills/third-party/reverse-engineer-anything",
       "references": {},
       "aliases": [
@@ -4398,12 +4398,12 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "4a8fdd372b4c6e2333e22906c87e3020bfe2c0a72da54ca91bf3c7a3e05fd80e",
+      "fingerprint": "c546965d34797b24ae1738ef96a018a34b2074ba03d8c85ddb61ae8907d4616d",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 134,
         "summary": 33,
-        "full": 8837,
+        "full": 8965,
         "references": 0
       }
     },
@@ -4818,7 +4818,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:25:28.000Z",
+      "updatedAt": "2026-12-21T08:36:16.000Z",
       "path": "skills/third-party/scrapling-official",
       "references": {},
       "aliases": [
@@ -4881,7 +4881,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "51ab09b234188571f018c78af790d64975d26bc21bdcb1f29cc26442f2dbb59e",
+      "fingerprint": "b53fd8cc3e9b080a04b740232e657d2298f1f9b7ea4abaf35944850b058d5d4b",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 99,
@@ -5376,7 +5376,7 @@
       "trust": "approved",
       "installed": true,
       "generated": false,
-      "updatedAt": "2026-12-21T07:25:18.000Z",
+      "updatedAt": "2026-12-21T08:36:18.000Z",
       "path": "skills/third-party/taste",
       "references": {},
       "aliases": [
@@ -5441,7 +5441,7 @@
         "cursor",
         "generic"
       ],
-      "fingerprint": "6fed7d6fa70824cbad081aa81fb7d28721b04a2da5801b761a32883906e3ca56",
+      "fingerprint": "518ea516340167aa7d06b81a9fcff233f866c741dd0b0770c1cc29835e7baee8",
       "qualityScore": 1,
       "contextTokens": {
         "level0": 253,
@@ -5975,6 +5975,423 @@
       }
     },
     {
+      "id": "unity-animation",
+      "name": "unity-animation",
+      "description": "Unity 6.7 and 6.3 LTS character animation with the Animator (Mecanim): states and transitions, blend trees, Avatar Mask layers, root motion and humanoid IK. Use for SetTrigger wiring, a transition that lags or never fires, sliding root motion, or an upper-body layer overriding the legs. Not for AI state machines (`game-ai`), juice (`game-feel`) or Godot (`godot-animation`).",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "animation",
+        "mecanim"
+      ],
+      "capabilities": [
+        "unity",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unity Animator (Mecanim): states, transitions, blend trees, avatar masks, root motion and humanoid IK.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-animation",
+        "fetchedAt": "2026-12-21T09:37:28.783Z",
+        "originalName": "unity-animation"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:37:50.000Z",
+      "path": "skills/third-party/unity-animation",
+      "references": {},
+      "aliases": [
+        "unity animation",
+        "unity-animation"
+      ],
+      "keywords": [
+        "unity animator",
+        "unity animation",
+        "mecanim",
+        "blend tree",
+        "root motion",
+        "unity humanoid ik",
+        "avatar mask",
+        "unity",
+        "animation",
+        "gameplay-systems",
+        "animate",
+        "6.7",
+        "6.3",
+        "lt",
+        "character",
+        "animator",
+        "stat",
+        "transition",
+        "blend",
+        "tre",
+        "avatar",
+        "mask",
+        "layer",
+        "root",
+        "motion",
+        "humanoid",
+        "ik",
+        "settrigger",
+        "wir"
+      ],
+      "useWhen": [
+        "unity animator",
+        "unity animation",
+        "mecanim",
+        "blend tree",
+        "root motion",
+        "unity humanoid ik",
+        "avatar mask"
+      ],
+      "notWhen": [
+        "godot, unreal or roblox projects",
+        "AI state machines (game-ai), juice (game-feel) or Godot (godot-animation)"
+      ],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "b3df5fc387b84cf68b758a742d2694bb36162d64104fa85d2a77808e221685a4",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 108,
+        "summary": 26,
+        "full": 2404,
+        "references": 0
+      }
+    },
+    {
+      "id": "unity-build-pipeline",
+      "name": "unity-build-pipeline",
+      "description": "Builds and ships Unity 6.7 and 6.3 LTS players: Build Profiles, IL2CPP vs Mono, managed stripping with link.xml, scripted BuildPlayer, Addressables and CI or headless builds. Use when automating a Unity build or MissingMethodException appears only in the player. Not for a build that is too big (`unity-build-size`) or store uploads (`steam-publish`, `itch-publish`).",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "build",
+        "il2cpp",
+        "addressables"
+      ],
+      "capabilities": [
+        "unity",
+        "ci-cd"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Builds and ships Unity players: Build Profiles, IL2CPP vs Mono, stripping, scripted builds, Addressables and CI.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-build-pipeline",
+        "fetchedAt": "2026-12-21T09:38:36.013Z",
+        "originalName": "unity-build-pipeline"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:38:38.000Z",
+      "path": "skills/third-party/unity-build-pipeline",
+      "references": {},
+      "aliases": [
+        "unity build pipeline",
+        "unity-build-pipeline"
+      ],
+      "keywords": [
+        "unity build",
+        "build profiles",
+        "il2cpp",
+        "link.xml",
+        "addressables",
+        "headless unity build",
+        "unity ci",
+        "unity",
+        "build",
+        "ci-cd",
+        "pipeline",
+        "ship",
+        "6.7",
+        "6.3",
+        "lt",
+        "player",
+        "profil",
+        "v",
+        "mono",
+        "manag",
+        "stripp",
+        "script",
+        "buildplayer",
+        "addressabl",
+        "ci",
+        "headles"
+      ],
+      "useWhen": [
+        "unity build",
+        "build profiles",
+        "il2cpp",
+        "link.xml",
+        "addressables",
+        "headless unity build",
+        "unity ci"
+      ],
+      "notWhen": [
+        "godot, unreal or roblox projects",
+        "a build that is too big (unity-build-size) or store uploads (steam-publish, itch-publ"
+      ],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "329b5625b1eab1e5690bd12c5454b58188925f3b6426a08faac7907e53b2d850",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 105,
+        "summary": 28,
+        "full": 2383,
+        "references": 0
+      }
+    },
+    {
+      "id": "unity-build-size",
+      "name": "unity-build-size",
+      "description": "Finds and shrinks what makes a Unity 6.7 or 6.3 LTS build too big: Build Report reading, uncompressed textures, glTFast models, PCM audio and per-platform levers. Use when an APK, AAB, WebGL build or Steam depot is over a size limit or the download is too big. Not for frame rate (`performance-optimization`), build scripts or stripping (`unity-build-pipeline`) or store uploads (`steam-publish`).",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "build-size",
+        "optimization"
+      ],
+      "capabilities": [
+        "unity",
+        "performance-profiling"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Finds and shrinks what makes a Unity build too big, from Build Report reading to per-platform texture and audio levers.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-build-size",
+        "fetchedAt": "2026-12-21T09:38:46.095Z",
+        "originalName": "unity-build-size"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:38:50.000Z",
+      "path": "skills/third-party/unity-build-size",
+      "references": {},
+      "aliases": [
+        "unity build size",
+        "unity-build-size"
+      ],
+      "keywords": [
+        "unity build size",
+        "unity build too big",
+        "apk too big",
+        "aab size",
+        "webgl build size",
+        "build report",
+        "unity",
+        "build-size",
+        "optimization",
+        "performance-profiling",
+        "build",
+        "size",
+        "find",
+        "shrink",
+        "mak",
+        "6.7",
+        "6.3",
+        "lt",
+        "too",
+        "big",
+        "report",
+        "read",
+        "uncompress",
+        "textur",
+        "gltfast",
+        "model",
+        "pcm",
+        "audio",
+        "per",
+        "platform"
+      ],
+      "useWhen": [
+        "unity build size",
+        "unity build too big",
+        "apk too big",
+        "aab size",
+        "webgl build size",
+        "build report"
+      ],
+      "notWhen": [
+        "godot, unreal or roblox projects",
+        "frame rate (performance-optimization), build scripts or stripping (unity-build-pipeline"
+      ],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "184de25556334574b4e162f68449ff1ed7ceb50837eac7300d4b94bb49db3335",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 115,
+        "summary": 30,
+        "full": 3239,
+        "references": 0
+      }
+    },
+    {
+      "id": "unity-csharp-scripting",
+      "name": "unity-csharp-scripting",
+      "description": "Writes and fixes Unity 6.7 and 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame allocations and GC spikes, serialized fields, missing scripts, .meta/GUID issues or command-line tests. Not for physics (`unity-physics`), input (`unity-input-system`), data assets (`unity-scriptableobjects`) or builds (`unity-build-pipeline`).",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "csharp",
+        "monobehaviour"
+      ],
+      "capabilities": [
+        "unity",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Writes and fixes Unity C# gameplay scripts: MonoBehaviour lifecycle, allocations, serialized fields, missing scripts and tests.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-csharp-scripting",
+        "fetchedAt": "2026-12-21T09:38:57.385Z",
+        "originalName": "unity-csharp-scripting"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:39:00.000Z",
+      "path": "skills/third-party/unity-csharp-scripting",
+      "references": {},
+      "aliases": [
+        "unity csharp scripting",
+        "unity-csharp-scripting"
+      ],
+      "keywords": [
+        "unity c#",
+        "unity csharp",
+        "monobehaviour",
+        "unity script",
+        "missing script",
+        "serializefield",
+        "unity gc spikes",
+        "unity",
+        "csharp",
+        "gameplay-systems",
+        "script",
+        "writ",
+        "fix",
+        "6.7",
+        "6.3",
+        "lt",
+        "c#",
+        "gameplay",
+        "lifecycle",
+        "per",
+        "frame",
+        "allocate",
+        "gc",
+        "spik",
+        "serializ",
+        "field",
+        "miss",
+        "meta"
+      ],
+      "useWhen": [
+        "unity c#",
+        "unity csharp",
+        "monobehaviour",
+        "unity script",
+        "missing script",
+        "serializefield",
+        "unity gc spikes"
+      ],
+      "notWhen": [
+        "godot, unreal or roblox projects",
+        "physics (unity-physics), input (unity-input-system), data assets (unity-scriptableobj"
+      ],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "0719f240c6ad7377dffa704c01935150df7cae97771e4eea5ab03ac4645fd16d",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 103,
+        "summary": 32,
+        "full": 2997,
+        "references": 0
+      }
+    },
+    {
       "id": "unity-development",
       "name": "unity-development",
       "description": "Use when building games in Unity with C#, including MonoBehaviours, ScriptableObjects, prefabs, the new Input System, physics and editor tooling.",
@@ -6056,6 +6473,821 @@
         "level0": 51,
         "summary": 30,
         "full": 406,
+        "references": 0
+      }
+    },
+    {
+      "id": "unity-input-system",
+      "name": "unity-input-system",
+      "description": "Wires Unity 6.7 and 6.3 LTS player input with the Input System package: .inputactions assets, action maps, PlayerInput and control schemes. Use when input does nothing or fires under a menu, FindAction returns null, the old Input class throws, or Input.GetAxis code needs porting. Not for engine-neutral buffering, remapping or deadzones (`input-systems`) or jump feel (`platformer`).",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "input"
+      ],
+      "capabilities": [
+        "unity",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Wires Unity player input with the Input System package: action assets, action maps, PlayerInput and control schemes.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-input-system",
+        "fetchedAt": "2026-12-21T09:39:06.657Z",
+        "originalName": "unity-input-system"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:39:08.000Z",
+      "path": "skills/third-party/unity-input-system",
+      "references": {},
+      "aliases": [
+        "unity input system",
+        "unity-input-system"
+      ],
+      "keywords": [
+        "unity input system",
+        "inputactions",
+        "playerinput",
+        "action map",
+        "control schemes",
+        "input.getaxis",
+        "unity",
+        "input",
+        "gameplay-systems",
+        "system",
+        "wir",
+        "6.7",
+        "6.3",
+        "lt",
+        "player",
+        "package",
+        "inputaction",
+        "asset",
+        "action",
+        "map",
+        "control",
+        "schem",
+        "doe",
+        "noth",
+        "fir"
+      ],
+      "useWhen": [
+        "unity input system",
+        "inputactions",
+        "playerinput",
+        "action map",
+        "control schemes",
+        "input.getaxis"
+      ],
+      "notWhen": [
+        "godot, unreal or roblox projects",
+        "engine-neutral buffering, remapping or deadzones (input-systems) or jump feel (platform"
+      ],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "6933bbfcc98ca0b1b8afa547092aa4d089320231787f6bbc8a9aff78e2e93469",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 111,
+        "summary": 29,
+        "full": 2539,
+        "references": 0
+      }
+    },
+    {
+      "id": "unity-navmesh",
+      "name": "unity-navmesh",
+      "description": "Unity 6.7 and 6.3 LTS pathfinding with the AI Navigation package: NavMeshSurface baking, NavMeshAgent, NavMeshLink jumps and runtime rebakes. Use when a Unity enemy should chase or patrol, an agent will not move or warps, a path is partial, or the Bake tab is missing. Not for deciding when NPCs move (`game-ai`, `ai-behavior-trees-utility-ai`) or force-driven movement (`unity-physics`).",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "pathfinding",
+        "ai-navigation"
+      ],
+      "capabilities": [
+        "unity",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unity pathfinding with the AI Navigation package: NavMeshSurface baking, NavMeshAgent, links and runtime rebakes.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-navmesh",
+        "fetchedAt": "2026-12-21T09:39:14.787Z",
+        "originalName": "unity-navmesh"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:39:16.000Z",
+      "path": "skills/third-party/unity-navmesh",
+      "references": {},
+      "aliases": [
+        "unity navmesh",
+        "unity-navmesh"
+      ],
+      "keywords": [
+        "unity navmesh",
+        "navmeshagent",
+        "navmeshsurface",
+        "unity pathfinding",
+        "navmeshlink",
+        "unity",
+        "pathfinding",
+        "ai-navigation",
+        "gameplay-systems",
+        "navmesh",
+        "6.7",
+        "6.3",
+        "lt",
+        "pathfind",
+        "ai",
+        "navigate",
+        "package",
+        "bak",
+        "jump",
+        "runtime",
+        "rebak",
+        "enemy",
+        "chase",
+        "patrol",
+        "agent",
+        "not",
+        "move"
+      ],
+      "useWhen": [
+        "unity navmesh",
+        "navmeshagent",
+        "navmeshsurface",
+        "unity pathfinding",
+        "navmeshlink"
+      ],
+      "notWhen": [
+        "godot, unreal or roblox projects",
+        "deciding when NPCs move (game-ai, ai-behavior-trees-utility-ai) or force-driven moveme"
+      ],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "5ebd48a7e9dbcc9f7fa92fc8a882459fffdfd02cbd3498190ba9d2a3f7c44895",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 111,
+        "summary": 29,
+        "full": 2813,
+        "references": 0
+      }
+    },
+    {
+      "id": "unity-physics",
+      "name": "unity-physics",
+      "description": "Unity 6.7 and 6.3 LTS dynamic bodies in 3D and 2D. Use when an enemy or object falls through the floor, OnTriggerEnter never fires or a ground ray hits the player, and for Rigidbody and Rigidbody2D forces, linearVelocity, the layer collision matrix and raycasts. For a TilemapCollider2D problem start with `unity-tilemap-2d`. Not for general tunnelling trade-offs (`physics-tuning`) or pathfinding (`unity-navmesh`).",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "physics",
+        "rigidbody"
+      ],
+      "capabilities": [
+        "unity",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unity 3D and 2D physics: rigidbodies, triggers, raycasts and the layer collision matrix.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-physics",
+        "fetchedAt": "2026-12-21T09:39:24.412Z",
+        "originalName": "unity-physics"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:39:26.000Z",
+      "path": "skills/third-party/unity-physics",
+      "references": {},
+      "aliases": [
+        "unity physics",
+        "unity-physics"
+      ],
+      "keywords": [
+        "unity physics",
+        "rigidbody2d",
+        "unity rigidbody",
+        "ontriggerenter",
+        "falls through the floor in unity",
+        "unity raycast",
+        "layer collision matrix",
+        "unity",
+        "physics",
+        "rigidbody",
+        "gameplay-systems",
+        "physic",
+        "6.7",
+        "6.3",
+        "lt",
+        "dynamic",
+        "body",
+        "3d",
+        "2d",
+        "enemy",
+        "object",
+        "fall",
+        "through",
+        "floor",
+        "never",
+        "fir",
+        "ground",
+        "ray",
+        "hit",
+        "player"
+      ],
+      "useWhen": [
+        "unity physics",
+        "rigidbody2d",
+        "unity rigidbody",
+        "ontriggerenter",
+        "falls through the floor in unity",
+        "unity raycast",
+        "layer collision matrix"
+      ],
+      "notWhen": [
+        "godot, unreal or roblox projects",
+        "general tunnelling trade-offs (physics-tuning) or pathfinding (unity-navmesh)"
+      ],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "f1defb3d99dd448925558f0d525085402e48a36468e9c2a7f0e00c778955f00b",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 118,
+        "summary": 22,
+        "full": 3386,
+        "references": 0
+      }
+    },
+    {
+      "id": "unity-scriptableobjects",
+      "name": "unity-scriptableobjects",
+      "description": "Unity 6.7 and 6.3 LTS data and decoupling with ScriptableObjects: CreateAssetMenu config assets, shared runtime variables, event channels and .asset files made from code. Use for replacing singletons, data-driven items or cards, or values that persist after leaving Play mode. Not for saving progress (`save-systems`) or Godot Resources (`godot-resources`).",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "scriptableobject",
+        "data-driven"
+      ],
+      "capabilities": [
+        "unity",
+        "architecture-design"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unity data and decoupling with ScriptableObjects: config assets, shared variables and event channels.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-scriptableobjects",
+        "fetchedAt": "2026-12-21T09:39:38.653Z",
+        "originalName": "unity-scriptableobjects"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:39:40.000Z",
+      "path": "skills/third-party/unity-scriptableobjects",
+      "references": {},
+      "aliases": [
+        "unity scriptableobjects",
+        "unity-scriptableobjects"
+      ],
+      "keywords": [
+        "scriptableobject",
+        "scriptable object",
+        "createassetmenu",
+        "unity event channel",
+        "replace singletons in unity",
+        "unity",
+        "data-driven",
+        "architecture-design",
+        "6.7",
+        "6.3",
+        "lt",
+        "data",
+        "decoupl",
+        "config",
+        "asset",
+        "shar",
+        "runtime",
+        "variabl",
+        "event",
+        "channel",
+        "fil",
+        "made",
+        "code",
+        "replac",
+        "singleton"
+      ],
+      "useWhen": [
+        "scriptableobject",
+        "scriptable object",
+        "createassetmenu",
+        "unity event channel",
+        "replace singletons in unity"
+      ],
+      "notWhen": [
+        "godot, unreal or roblox projects",
+        "saving progress (save-systems) or Godot Resources (godot-resources)"
+      ],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "1b2fa2411d1c98e0f51c4e73f6789e6b4f24139a56ac747f4f28e81835e679da",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 106,
+        "summary": 26,
+        "full": 2157,
+        "references": 0
+      }
+    },
+    {
+      "id": "unity-tilemap-2d",
+      "name": "unity-tilemap-2d",
+      "description": "Unity 6.7 and 6.3 LTS 2D tilemaps. Use for the Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and TilemapCollider2D issues including gaps, characters falling through tiles and Composite Collider setup. Not for level design (`level-design`), algorithms (`procedural-gen`) or Godot tile layers (`godot-tilemap`).",
+      "category": "game-development",
+      "tags": [
+        "unity",
+        "tilemap",
+        "2d"
+      ],
+      "capabilities": [
+        "unity",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unity 2D tilemaps: Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and tilemap colliders.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-tilemap-2d",
+        "fetchedAt": "2026-12-21T09:39:43.707Z",
+        "originalName": "unity-tilemap-2d"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:39:44.000Z",
+      "path": "skills/third-party/unity-tilemap-2d",
+      "references": {},
+      "aliases": [
+        "unity tilemap 2d",
+        "unity-tilemap-2d"
+      ],
+      "keywords": [
+        "unity tilemap",
+        "tile palette",
+        "rule tile",
+        "tilemapcollider2d",
+        "settile",
+        "unity isometric grid",
+        "unity",
+        "tilemap",
+        "2d",
+        "gameplay-systems",
+        "6.7",
+        "6.3",
+        "lt",
+        "tile",
+        "palette",
+        "rule",
+        "til",
+        "runtime",
+        "hex",
+        "isometric",
+        "grid",
+        "issu",
+        "includ",
+        "gap",
+        "character",
+        "fall"
+      ],
+      "useWhen": [
+        "unity tilemap",
+        "tile palette",
+        "rule tile",
+        "tilemapcollider2d",
+        "settile",
+        "unity isometric grid"
+      ],
+      "notWhen": [
+        "godot, unreal or roblox projects",
+        "level design (level-design), algorithms (procedural-gen) or Godot tile layers (godot-"
+      ],
+      "subcategory": "unity",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "d34659876f6b5e68b16945187748240625a6f57bd6e6ea56a7f6ade2b1cea4dc",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 97,
+        "summary": 27,
+        "full": 2416,
+        "references": 0
+      }
+    },
+    {
+      "id": "unreal-behavior-trees",
+      "name": "unreal-behavior-trees",
+      "description": "Unreal Engine 5 NPC AI with Behavior Trees, Blackboards, EQS and StateTree: decorators with Observer Aborts, C++ BTTask nodes and running trees from an AIController. Use for UE enemy AI, BT_, BB_ or EQS_ assets, \"my AI just stands there\" or \"MoveTo fails\". Not for engine-neutral BT or utility code (`ai-behavior-trees-utility-ai`) or choosing FSM vs BT (`game-ai`).",
+      "category": "game-development",
+      "tags": [
+        "unreal",
+        "ai",
+        "behavior-trees"
+      ],
+      "capabilities": [
+        "unreal",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unreal Engine 5 NPC AI with Behavior Trees, Blackboards, EQS and StateTree.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-behavior-trees",
+        "fetchedAt": "2026-12-21T09:39:46.918Z",
+        "originalName": "unreal-behavior-trees"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:39:48.000Z",
+      "path": "skills/third-party/unreal-behavior-trees",
+      "references": {},
+      "aliases": [
+        "unreal behavior trees",
+        "unreal-behavior-trees"
+      ],
+      "keywords": [
+        "unreal behavior tree",
+        "unreal ai",
+        "blackboard",
+        "eqs",
+        "statetree",
+        "aicontroller",
+        "moveto fails",
+        "unreal",
+        "ai",
+        "behavior-trees",
+        "gameplay-systems",
+        "behavior",
+        "tre",
+        "engine",
+        "5",
+        "npc",
+        "eq",
+        "decorator",
+        "observer",
+        "abort",
+        "c++",
+        "bttask",
+        "nod",
+        "runn",
+        "ue",
+        "enemy"
+      ],
+      "useWhen": [
+        "unreal behavior tree",
+        "unreal ai",
+        "blackboard",
+        "eqs",
+        "statetree",
+        "aicontroller",
+        "moveto fails"
+      ],
+      "notWhen": [
+        "godot, unity or roblox projects",
+        "engine-neutral BT or utility code (ai-behavior-trees-utility-ai) or choosing FSM vs BT ("
+      ],
+      "subcategory": "unreal",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "3db411a0aa0b10a2fad89a168f32896ce8b584bff0184f37c6c469a39b092ac3",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 108,
+        "summary": 19,
+        "full": 2701,
+        "references": 0
+      }
+    },
+    {
+      "id": "unreal-blueprints",
+      "name": "unreal-blueprints",
+      "description": "Unreal Engine 5 Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, Interfaces and Event Dispatchers. Use for BP graphs, how one Blueprint calls another, \"cast failed\", slow Event Tick or Blueprint compile errors. Not for C++ (`unreal-cpp-gameplay`), input assets (`unreal-enhanced-input`) or AI trees (`unreal-behavior-trees`).",
+      "category": "game-development",
+      "tags": [
+        "unreal",
+        "blueprints",
+        "visual-scripting"
+      ],
+      "capabilities": [
+        "unreal",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unreal Engine 5 Blueprint visual scripting: classes, Event Graph, casts, interfaces and dispatchers.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-blueprints",
+        "fetchedAt": "2026-12-21T09:39:51.556Z",
+        "originalName": "unreal-blueprints"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:39:52.000Z",
+      "path": "skills/third-party/unreal-blueprints",
+      "references": {},
+      "aliases": [
+        "unreal blueprints",
+        "unreal-blueprints"
+      ],
+      "keywords": [
+        "unreal blueprint",
+        "blueprints",
+        "event graph",
+        "event dispatcher",
+        "cast failed",
+        "level blueprint",
+        "unreal",
+        "visual-scripting",
+        "gameplay-systems",
+        "blueprint",
+        "engine",
+        "5",
+        "visual",
+        "script",
+        "class",
+        "v",
+        "level",
+        "event",
+        "graph",
+        "cast",
+        "interfac",
+        "dispatcher",
+        "bp",
+        "one",
+        "call"
+      ],
+      "useWhen": [
+        "unreal blueprint",
+        "blueprints",
+        "event graph",
+        "event dispatcher",
+        "cast failed",
+        "level blueprint"
+      ],
+      "notWhen": [
+        "godot, unity or roblox projects",
+        "C++ (unreal-cpp-gameplay), input assets (unreal-enhanced-input) or AI trees (unreal-b"
+      ],
+      "subcategory": "unreal",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "fb342cf82a79b2a8571cd27a8fbe65769150d1a21fbf8426ec9875ae0ef3fa0b",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 107,
+        "summary": 25,
+        "full": 1931,
+        "references": 0
+      }
+    },
+    {
+      "id": "unreal-cpp-gameplay",
+      "name": "unreal-cpp-gameplay",
+      "description": "Unreal Engine 5 C++ gameplay code: UCLASS and UPROPERTY reflection, the Gameplay Framework, GC-safe pointers, Build.cs and command-line builds. Use for GENERATED_BODY, Live Coding, \"unresolved external symbol\" or UHT errors. Not for Blueprints (`unreal-blueprints`), Enhanced Input (`unreal-enhanced-input`) or packaging (`unreal-packaging`); engine source builds are out of scope.",
+      "category": "game-development",
+      "tags": [
+        "unreal",
+        "cpp",
+        "gameplay-framework"
+      ],
+      "capabilities": [
+        "unreal",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unreal Engine 5 C++ gameplay code: reflection macros, Gameplay Framework, GC-safe pointers and command-line builds.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-cpp-gameplay",
+        "fetchedAt": "2026-12-21T09:39:56.233Z",
+        "originalName": "unreal-cpp-gameplay"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:39:58.000Z",
+      "path": "skills/third-party/unreal-cpp-gameplay",
+      "references": {},
+      "aliases": [
+        "unreal cpp gameplay",
+        "unreal-cpp-gameplay"
+      ],
+      "keywords": [
+        "unreal c++",
+        "unreal cpp",
+        "uclass",
+        "uproperty",
+        "generated_body",
+        "live coding",
+        "build.cs",
+        "uht error",
+        "unreal",
+        "cpp",
+        "gameplay-framework",
+        "gameplay-systems",
+        "gameplay",
+        "engine",
+        "5",
+        "c++",
+        "code",
+        "uclas",
+        "reflection",
+        "framework",
+        "gc",
+        "safe",
+        "pointer",
+        "build.c",
+        "command",
+        "line",
+        "build",
+        "generat",
+        "body",
+        "live"
+      ],
+      "useWhen": [
+        "unreal c++",
+        "unreal cpp",
+        "uclass",
+        "uproperty",
+        "generated_body",
+        "live coding",
+        "build.cs",
+        "uht error"
+      ],
+      "notWhen": [
+        "godot, unity or roblox projects",
+        "Blueprints (unreal-blueprints), Enhanced Input (unreal-enhanced-input) or packaging ("
+      ],
+      "subcategory": "unreal",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "65d1c8350dcd07984e096cc8b1a2a2c796c046d819de411cae25a4e47b423d41",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 111,
+        "summary": 29,
+        "full": 2427,
         "references": 0
       }
     },
@@ -6144,6 +7376,308 @@
         "level0": 59,
         "summary": 28,
         "full": 433,
+        "references": 0
+      }
+    },
+    {
+      "id": "unreal-enhanced-input",
+      "name": "unreal-enhanced-input",
+      "description": "Unreal Engine 5 player input with Enhanced Input: Input Actions (IA_), Mapping Contexts (IMC_), ETriggerEvent bindings and remappable keys. Use when wiring move, look or fire, building a rebind menu, or input does nothing, stops after respawn or fires every frame. Not for engine-neutral input design (`input-systems`) or the Character class (`unreal-cpp-gameplay`).",
+      "category": "game-development",
+      "tags": [
+        "unreal",
+        "input"
+      ],
+      "capabilities": [
+        "unreal",
+        "gameplay-systems"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unreal Engine 5 player input with Enhanced Input: actions, mapping contexts, trigger events and remapping.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-enhanced-input",
+        "fetchedAt": "2026-12-21T09:40:02.303Z",
+        "originalName": "unreal-enhanced-input"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:40:04.000Z",
+      "path": "skills/third-party/unreal-enhanced-input",
+      "references": {},
+      "aliases": [
+        "unreal enhanced input",
+        "unreal-enhanced-input"
+      ],
+      "keywords": [
+        "enhanced input",
+        "unreal input",
+        "input mapping context",
+        "etriggerevent",
+        "rebind menu in unreal",
+        "unreal",
+        "input",
+        "gameplay-systems",
+        "enhanc",
+        "engine",
+        "5",
+        "player",
+        "action",
+        "ia",
+        "mapp",
+        "context",
+        "imc",
+        "binding",
+        "remappable",
+        "key",
+        "wir",
+        "move",
+        "look",
+        "fire"
+      ],
+      "useWhen": [
+        "enhanced input",
+        "unreal input",
+        "input mapping context",
+        "etriggerevent",
+        "rebind menu in unreal"
+      ],
+      "notWhen": [
+        "godot, unity or roblox projects",
+        "engine-neutral input design (input-systems) or the Character class (unreal-cpp-gameplay"
+      ],
+      "subcategory": "unreal",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "14b22d19776cd6da3d06967d3121727cf122fad7160a1c4edb5cc24d2956bf4f",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 108,
+        "summary": 27,
+        "full": 2205,
+        "references": 0
+      }
+    },
+    {
+      "id": "unreal-niagara",
+      "name": "unreal-niagara",
+      "description": "Unreal Engine 5 Niagara VFX: systems, emitters, User parameters, spawning from C++ or Blueprints, bounds and GPU vs CPU sim. Use for any Unreal particle effect, NS_ assets, muzzle flashes or impacts, or effects that do not show, vanish at the screen edge or never stop. Not for Unity VFX Graph, shader authoring (`shader-programming`) or hit-stop (`game-feel`).",
+      "category": "game-development",
+      "tags": [
+        "unreal",
+        "vfx",
+        "particles"
+      ],
+      "capabilities": [
+        "unreal",
+        "creative-media"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Unreal Engine 5 Niagara VFX: systems, emitters, parameters, spawning and GPU vs CPU simulation.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-niagara",
+        "fetchedAt": "2026-12-21T09:40:07.197Z",
+        "originalName": "unreal-niagara"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:40:08.000Z",
+      "path": "skills/third-party/unreal-niagara",
+      "references": {},
+      "aliases": [
+        "unreal niagara",
+        "unreal-niagara"
+      ],
+      "keywords": [
+        "niagara",
+        "unreal vfx",
+        "unreal particles",
+        "muzzle flash in unreal",
+        "ns_ asset",
+        "unreal",
+        "vfx",
+        "particles",
+        "creative-media",
+        "engine",
+        "5",
+        "system",
+        "emitter",
+        "user",
+        "parameter",
+        "spawn",
+        "c++",
+        "blueprint",
+        "bound",
+        "gpu",
+        "v",
+        "cpu",
+        "sim",
+        "any",
+        "particle",
+        "effect",
+        "n"
+      ],
+      "useWhen": [
+        "niagara",
+        "unreal vfx",
+        "unreal particles",
+        "muzzle flash in unreal",
+        "ns_ asset"
+      ],
+      "notWhen": [
+        "godot, unity or roblox projects",
+        "Unity VFX Graph, shader authoring (shader-programming) or hit-stop (game-feel)"
+      ],
+      "subcategory": "unreal",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "0dba23f380a1f8f4d55fecdc5fa62492521538089f4994aeb7828ba8de8eb61c",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 104,
+        "summary": 24,
+        "full": 2214,
+        "references": 0
+      }
+    },
+    {
+      "id": "unreal-packaging",
+      "name": "unreal-packaging",
+      "description": "Packages and ships Unreal Engine 5 projects: Shipping builds, cooking, pak/IoStore and RunUAT BuildCookRun with UAT and cook log reading. Use for a packaged game with a black screen, a map missing in the build, \"BUILD FAILED\" or an AutomationTool exit code. Not for store uploads (`steam-publish`, `itch-publish`) or gameplay compile errors (`unreal-cpp-gameplay`).",
+      "category": "game-development",
+      "tags": [
+        "unreal",
+        "packaging",
+        "shipping"
+      ],
+      "capabilities": [
+        "unreal",
+        "ci-cd"
+      ],
+      "platforms": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "dependencies": [],
+      "conflicts": [],
+      "summary": "Packages and ships Unreal Engine 5 projects: Shipping builds, cooking, pak/IoStore and BuildCookRun.",
+      "version": "0.0.0",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "local",
+        "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-packaging",
+        "fetchedAt": "2026-12-21T09:40:10.826Z",
+        "originalName": "unreal-packaging"
+      },
+      "collection": "third-party",
+      "trust": "approved",
+      "installed": true,
+      "generated": false,
+      "updatedAt": "2026-12-21T09:40:12.000Z",
+      "path": "skills/third-party/unreal-packaging",
+      "references": {},
+      "aliases": [
+        "unreal packaging",
+        "unreal-packaging"
+      ],
+      "keywords": [
+        "package unreal",
+        "unreal packaging",
+        "buildcookrun",
+        "runuat",
+        "cook log",
+        "unreal shipping build",
+        "automationtool",
+        "unreal",
+        "packaging",
+        "shipping",
+        "ci-cd",
+        "packag",
+        "ship",
+        "engine",
+        "5",
+        "project",
+        "shipp",
+        "build",
+        "cook",
+        "pak",
+        "iostore",
+        "uat",
+        "log",
+        "read",
+        "game",
+        "black",
+        "screen",
+        "map"
+      ],
+      "useWhen": [
+        "package unreal",
+        "unreal packaging",
+        "buildcookrun",
+        "runuat",
+        "cook log",
+        "unreal shipping build",
+        "automationtool"
+      ],
+      "notWhen": [
+        "godot, unity or roblox projects",
+        "store uploads (steam-publish, itch-publish) or gameplay compile errors (unreal-cpp-ga"
+      ],
+      "subcategory": "unreal",
+      "projectCompatibility": [],
+      "environments": [
+        "opencode",
+        "claude-code",
+        "codex",
+        "cursor",
+        "generic"
+      ],
+      "fingerprint": "76bbbe15a5082832a700963b540cc867d97cd5c7d8d09b68e5ea10991e4221fa",
+      "qualityScore": 0.83,
+      "contextTokens": {
+        "level0": 103,
+        "summary": 25,
+        "full": 2115,
         "references": 0
       }
     },

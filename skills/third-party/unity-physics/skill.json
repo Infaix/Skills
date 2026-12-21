@@ -1,0 +1,62 @@
+{
+  "id": "unity-physics",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-physics",
+    "fetchedAt": "2026-12-21T09:39:24.412Z",
+    "originalName": "unity-physics"
+  },
+  "category": "game-development",
+  "tags": [
+    "unity",
+    "physics",
+    "rigidbody"
+  ],
+  "capabilities": [
+    "unity",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unity physics"
+  ],
+  "keywords": [
+    "unity physics",
+    "rigidbody2d",
+    "unity rigidbody",
+    "ontriggerenter",
+    "falls through the floor in unity",
+    "unity raycast",
+    "layer collision matrix"
+  ],
+  "useWhen": [
+    "unity physics",
+    "rigidbody2d",
+    "unity rigidbody",
+    "ontriggerenter",
+    "falls through the floor in unity",
+    "unity raycast",
+    "layer collision matrix"
+  ],
+  "notWhen": [
+    "godot, unreal or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Unity 3D and 2D physics: rigidbodies, triggers, raycasts and the layer collision matrix.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-physics",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unity/unity-physics",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

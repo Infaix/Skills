@@ -1,0 +1,59 @@
+{
+  "id": "unity-input-system",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-input-system",
+    "fetchedAt": "2026-12-21T09:39:06.657Z",
+    "originalName": "unity-input-system"
+  },
+  "category": "game-development",
+  "tags": [
+    "unity",
+    "input"
+  ],
+  "capabilities": [
+    "unity",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unity input system"
+  ],
+  "keywords": [
+    "unity input system",
+    "inputactions",
+    "playerinput",
+    "action map",
+    "control schemes",
+    "input.getaxis"
+  ],
+  "useWhen": [
+    "unity input system",
+    "inputactions",
+    "playerinput",
+    "action map",
+    "control schemes",
+    "input.getaxis"
+  ],
+  "notWhen": [
+    "godot, unreal or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Wires Unity player input with the Input System package: action assets, action maps, PlayerInput and control schemes.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-input-system",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unity/unity-input-system",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

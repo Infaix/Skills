@@ -2,7 +2,7 @@
 
 An intelligent skill ecosystem for AI coding agents. Instead of loading every skill into the context window, Infaix Skills discovers, evaluates and routes to the smallest set of skills a task actually needs, and loads their instructions only at execution time. When a task doesn't need a skill, it says so.
 
-- **Registry**: lightweight metadata for 44 official skills and 13 approved third-party skills across 17 categories. New imports still enter quarantine until a human approves them.
+- **Registry**: lightweight metadata for 44 official skills and 42 approved third-party skills across 17 categories. New imports still enter quarantine until a human approves them.
 - **Discovery**: tiered metadata search across installed skills, local skill folders, a harvested catalogue of external skills, well-known skill indexes, skills.sh and GitHub. External tiers are queried only when local results are weak.
 - **Evaluator**: a 10-criterion score. Popularity is never a factor.
 - **Router**: metadata-first staged retrieval, set cover, conflict and dependency resolution, context budgets, and a three-way outcome (`ROUTE`, `AMBIGUOUS`, `NO_ROUTE`). Full instructions stay unloaded until execution.
@@ -18,7 +18,7 @@ Zero runtime dependencies. Requires Node.js 20 or later.
 ## Quick start
 
 ```bash
-npm test
+npm test                                   # or: npm run check (tests, gold set, validation)
 node src/cli.js coverage "Godot C#"
 node src/cli.js inventory
 node src/cli.js route "add a REST endpoint with integration tests" --inspect
@@ -41,10 +41,14 @@ Measured over 35 benchmark tasks (6 of which need no skill), estimating about 4 
 
 | Scope | Load everything | Metadata only | Selective (average) |
 |---|---|---|---|
-| Installed (57 skills) | see `npm run bench` | metadata only | selective |
+| Installed (86 skills) | see `npm run bench` | metadata only | selective |
 | Ecosystem (catalogue + installed) | see `npm run bench` | metadata only | selective |
 
 The selective figure is router overhead plus loaded instructions. It does not grow with catalogue size. Approved third-party skills route only when the task matches their metadata. Quarantined imports are not loaded. Run `npm run bench` for the current token counts.
+
+## Search backends
+
+Catalogue search uses BM25 by default. `INFAIX_SEARCH=fts5` narrows candidates with a SQLite FTS5 index first (Node 22.13+ with `node:sqlite`). The index is cached in `.infaix/search-<tier>.db` and rebuilt only when the corpus changes, which cuts a cold catalogue search from about 185 ms to 45 ms. The default, `auto`, switches to FTS5 at 10,000 documents. See [ADR 0002](docs/architecture/adr/0002-storage-json-before-sqlite.md).
 
 ## Lazy loading
 
@@ -64,6 +68,9 @@ Each level's cost is recorded in a `TokenLedger`, and full instructions are load
 - Symlinked skill files are refused on index, scan and install. Blocked scans, symlink refusals, refused loads and revocations are written to `.infaix/security.jsonl`.
 - Promotion (`approve`) rescans, checks the licence and is logged to `.infaix/approvals.jsonl`.
 - Feedback from a single execution never modifies a trusted skill.
+- GitHub installs refuse a partial fetch (files over the size or count limits, or a truncated tree) unless `--allow-partial` is passed. For large skills, clone the repository and install the local folder.
+- The local UI (`infaix-skills ui`) listens on 127.0.0.1 only and accepts writes only as same-origin JSON requests. It cannot approve into `official`.
+- The GitHub token (`GITHUB_TOKEN` or `GH_TOKEN`) is sent only to `https://api.github.com`.
 
 ## Layout
 
@@ -111,3 +118,7 @@ node src/cli.js evolve approve <candidate> --by cedric   # refused unless valida
 ```
 
 A runner module exports `run({ task, condition, repetition, skill, workdir })` and returns `{ tokens, toolCalls, durationMs, model }`. The benchmark checks the task's expectations itself.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Third-party skills under `skills/third-party/` keep their own licences, recorded in each `skill.json`.

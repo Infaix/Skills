@@ -1,0 +1,58 @@
+{
+  "id": "unity-scriptableobjects",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-scriptableobjects",
+    "fetchedAt": "2026-12-21T09:39:38.653Z",
+    "originalName": "unity-scriptableobjects"
+  },
+  "category": "game-development",
+  "tags": [
+    "unity",
+    "scriptableobject",
+    "data-driven"
+  ],
+  "capabilities": [
+    "unity",
+    "architecture-design"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unity scriptableobjects"
+  ],
+  "keywords": [
+    "scriptableobject",
+    "scriptable object",
+    "createassetmenu",
+    "unity event channel",
+    "replace singletons in unity"
+  ],
+  "useWhen": [
+    "scriptableobject",
+    "scriptable object",
+    "createassetmenu",
+    "unity event channel",
+    "replace singletons in unity"
+  ],
+  "notWhen": [
+    "godot, unreal or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Unity data and decoupling with ScriptableObjects: config assets, shared variables and event channels.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-scriptableobjects",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unity/unity-scriptableobjects",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "unity-build-size",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-build-size",
+    "fetchedAt": "2026-12-21T09:38:46.095Z",
+    "originalName": "unity-build-size"
+  },
+  "category": "game-development",
+  "tags": [
+    "unity",
+    "build-size",
+    "optimization"
+  ],
+  "capabilities": [
+    "unity",
+    "performance-profiling"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unity build size"
+  ],
+  "keywords": [
+    "unity build size",
+    "unity build too big",
+    "apk too big",
+    "aab size",
+    "webgl build size",
+    "build report"
+  ],
+  "useWhen": [
+    "unity build size",
+    "unity build too big",
+    "apk too big",
+    "aab size",
+    "webgl build size",
+    "build report"
+  ],
+  "notWhen": [
+    "godot, unreal or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Finds and shrinks what makes a Unity build too big, from Build Report reading to per-platform texture and audio levers.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-build-size",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unity/unity-build-size",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

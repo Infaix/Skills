@@ -86,15 +86,28 @@ export function verdictFor(findings) {
   return 'pass';
 }
 
-// files: { relativePath: content } — used for remote candidates fetched on demand.
+// True for files the scanner reads as text; everything else is handled as raw bytes.
+export function isTextFile(file) {
+  return TEXT_EXT.has(path.extname(file).toLowerCase());
+}
+
+// files: { relativePath: string | Buffer } — used for remote candidates fetched on demand.
+// Binary (Buffer) content cannot be scanned; like scanSkillDir, it lifts a pass to review.
 export function scanFiles(files) {
   const findings = [];
   const scripts = [];
-  for (const [file, text] of Object.entries(files)) {
+  const skipped = [];
+  for (const [file, content] of Object.entries(files)) {
     if (SCRIPT_EXT.has(path.extname(file).toLowerCase())) scripts.push(file);
-    findings.push(...scanContent(file, text));
+    if (typeof content !== 'string') {
+      skipped.push(file);
+      continue;
+    }
+    findings.push(...scanContent(file, content));
   }
-  return { verdict: verdictFor(findings), findings, scripts };
+  let verdict = verdictFor(findings);
+  if (skipped.length && verdict === 'pass') verdict = 'review';
+  return { verdict, findings, scripts, skipped };
 }
 
 export function scanSkillDir(dir) {
@@ -130,12 +143,55 @@ export function scanSkillDir(dir) {
   return { ...result, skipped };
 }
 
+// Evaluates an SPDX expression: AND needs every operand allowed, OR needs one.
+// AND binds tighter than OR; "X WITH exception" is judged by X. Throws on malformed input.
+export function spdxAllowed(expr, allowlist = LICENCE_ALLOWLIST) {
+  const tokens = expr.match(/\(|\)|[^\s()]+/g) || [];
+  let i = 0;
+  const peek = () => tokens[i];
+  const isOp = (t, op) => typeof t === 'string' && t.toUpperCase() === op;
+  const primary = () => {
+    const t = tokens[i++];
+    if (t === undefined || t === ')' || isOp(t, 'AND') || isOp(t, 'OR')) throw new Error(`bad SPDX expression: ${expr}`);
+    if (t === '(') {
+      const v = orExpr();
+      if (tokens[i++] !== ')') throw new Error(`bad SPDX expression: ${expr}`);
+      return v;
+    }
+    if (isOp(peek(), 'WITH')) i += 2;
+    return allowlist.includes(t.replace(/\+$/, ''));
+  };
+  const andExpr = () => {
+    let v = primary();
+    while (isOp(peek(), 'AND')) {
+      i++;
+      v = primary() && v;
+    }
+    return v;
+  };
+  const orExpr = () => {
+    let v = andExpr();
+    while (isOp(peek(), 'OR')) {
+      i++;
+      v = andExpr() || v;
+    }
+    return v;
+  };
+  const result = orExpr();
+  if (i !== tokens.length) throw new Error(`bad SPDX expression: ${expr}`);
+  return result;
+}
+
 export function checkLicence(spdx, { allowlist = LICENCE_ALLOWLIST } = {}) {
   if (!spdx || /^(undeclared|unspecified|unknown|none)$/i.test(String(spdx).trim())) {
     return { status: 'unknown', compatible: false, note: 'No licence declared; treat as all rights reserved until confirmed.' };
   }
-  const ids = String(spdx).split(/\s+(?:OR|AND)\s+/i);
-  const ok = ids.some((id) => allowlist.includes(id.replace(/[()]/g, '')));
+  let ok;
+  try {
+    ok = spdxAllowed(String(spdx), allowlist);
+  } catch {
+    ok = false;
+  }
   return ok
     ? { status: 'allowed', compatible: true, note: `${spdx} is on the allowlist.` }
     : { status: 'restricted', compatible: false, note: `${spdx} is not on the allowlist; needs manual licence review.` };

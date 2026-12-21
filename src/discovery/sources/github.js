@@ -3,6 +3,7 @@ import { parseFrontmatter } from '../../core/frontmatter.js';
 import { tokensFromBytes } from '../../core/tokens.js';
 import { inferCapabilities, inferCategory } from '../../router/capabilities.js';
 import { declaredLicence, readInfaixMetadata } from '../../registry/infaix-meta.js';
+import { isTextFile } from '../../security/scanner.js';
 
 const API = 'https://api.github.com';
 const RAW = 'https://raw.githubusercontent.com';
@@ -59,8 +60,8 @@ export class GitHubSource {
     return { ref: branch, sha: t.sha, truncated: t.truncated, entries: t.tree || [] };
   }
 
-  raw(repo, ref, file, { range } = {}) {
-    return this.http.get(`${RAW}/${repo}/${ref}/${file.split('/').map(encodeURIComponent).join('/')}`, { range });
+  raw(repo, ref, file, { range, binary = false } = {}) {
+    return this.http.get(`${RAW}/${repo}/${ref}/${file.split('/').map(encodeURIComponent).join('/')}`, { range, binary });
   }
 
   // Metadata for one SKILL.md fetched with a byte range: only the frontmatter.
@@ -157,13 +158,22 @@ export class GitHubSource {
   }
 
   // Fetches every file of one skill directory for inspection (never execution).
+  // Text files come back as strings, everything else as Buffers. Files left out by the
+  // limits (or by a truncated tree listing) are reported in `omitted`, never dropped silently.
   async fetchSkillFiles(repo, ref, dir, { maxFiles = 40, maxBytes = 512 * 1024 } = {}) {
     const tree = await this.tree(repo, ref);
     const prefix = dir.endsWith('/') ? dir : `${dir}/`;
-    const blobs = tree.entries.filter((e) => e.type === 'blob' && e.path.startsWith(prefix) && e.size <= maxBytes).slice(0, maxFiles);
+    const all = tree.entries.filter((e) => e.type === 'blob' && e.path.startsWith(prefix));
+    const fitting = all.filter((e) => e.size <= maxBytes);
+    const blobs = fitting.slice(0, maxFiles);
+    const kept = new Set(blobs.map((b) => b.path));
+    const omitted = all.filter((e) => !kept.has(e.path)).map((e) => ({ path: e.path.slice(prefix.length), reason: e.size > maxBytes ? `larger than ${maxBytes} bytes` : `beyond the ${maxFiles}-file limit` }));
     const files = {};
-    for (const b of blobs) files[b.path.slice(prefix.length)] = await this.raw(repo, tree.ref, b.path);
+    for (const b of blobs) {
+      const rel = b.path.slice(prefix.length);
+      files[rel] = await this.raw(repo, tree.ref, b.path, { binary: !isTextFile(rel) });
+    }
     const commit = await this.resolveCommit(repo, tree.ref).catch(() => null);
-    return { files, ref: tree.ref, treeSha: tree.sha, commit };
+    return { files, ref: tree.ref, treeSha: tree.sha, commit, omitted, truncated: Boolean(tree.truncated) };
   }
 }

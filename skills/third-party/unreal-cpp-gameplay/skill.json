@@ -1,0 +1,64 @@
+{
+  "id": "unreal-cpp-gameplay",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unreal\\unreal-cpp-gameplay",
+    "fetchedAt": "2026-12-21T09:39:56.233Z",
+    "originalName": "unreal-cpp-gameplay"
+  },
+  "category": "game-development",
+  "tags": [
+    "unreal",
+    "cpp",
+    "gameplay-framework"
+  ],
+  "capabilities": [
+    "unreal",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unreal cpp gameplay"
+  ],
+  "keywords": [
+    "unreal c++",
+    "unreal cpp",
+    "uclass",
+    "uproperty",
+    "generated_body",
+    "live coding",
+    "build.cs",
+    "uht error"
+  ],
+  "useWhen": [
+    "unreal c++",
+    "unreal cpp",
+    "uclass",
+    "uproperty",
+    "generated_body",
+    "live coding",
+    "build.cs",
+    "uht error"
+  ],
+  "notWhen": [
+    "godot, unity or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Unreal Engine 5 C++ gameplay code: reflection macros, Gameplay Framework, GC-safe pointers and command-line builds.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unreal/unreal-cpp-gameplay",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unreal/unreal-cpp-gameplay",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

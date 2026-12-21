@@ -1,0 +1,72 @@
+# Changelog
+
+All notable changes to this project are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Security
+
+- Local UI: write endpoints refuse cross-site requests (Origin check and a
+  required JSON content type), requests addressed to another host (DNS
+  rebinding), approvals into `official`, and bodies over 64 KB.
+- OpenCode `infaix_load` now goes through the skill loader, so quarantined,
+  revoked and project-pinned skills are handled the same way as `infaix-skills load`.
+- The GitHub token is sent only to `https://api.github.com`, never to a URL that
+  merely contains that string.
+- Licence checks evaluate SPDX expressions: `AND` needs every term on the
+  allowlist, `OR` needs one.
+
+### Fixed
+
+- Installing from a local folder or from GitHub copies binary files (images,
+  fonts, models) byte for byte instead of re-encoding them as UTF-8.
+- `install --force` keeps a backup of the replaced copy in the lock history and
+  refuses to replace an official skill.
+- `update` validates the upstream copy before removing the installed one, and
+  restores the previous version if writing fails.
+- `rollback` updates the lock's content hash and commit, so a later `update`
+  works.
+- A skill whose name has no ASCII letters needs `--as` instead of being written
+  into the collection root.
+- GitHub installs and updates refuse to proceed when files were left out by the
+  size or count limits or by a truncated tree listing; `--allow-partial` opts in.
+- A corrupt HTTP cache entry is refetched instead of failing the request.
+- Trivial-looking tasks still route when they name an approved skill or match
+  its `useWhen` triggers.
+- FTS5 candidate narrowing now orders by relevance (`ORDER BY rank`); it kept
+  the first matching rows before. Top-5 agreement with BM25 rose from 39% to 89%.
+
+### Added
+
+- 15 approved Unity and Unreal skills from
+  `gamedev-skills/awesome-gamedev-agent-skills` (Apache-2.0), filling the engine
+  gaps in the capability taxonomy.
+- Persistent FTS5 index in `.infaix/search-<tier>.db`, reused across processes
+  while the corpus is unchanged. `INFAIX_SEARCH=auto` (default) switches to it
+  at 10,000 documents; cold catalogue search drops from about 185 ms to 45 ms.
+  See ADR 0002.
+
+- 14 approved third-party skills with routing metadata: hallmark, last30days,
+  humanizer, impeccable, reverse-engineer-anything, taste, scrapling-official,
+  diagram-design and six ponytail sub-skills.
+- MIT licence for the repository.
+- CI on Linux and Windows with Node 20 and 22: tests, routing gold set,
+  metadata validation and a package-contents check.
+- `npm run check` runs the same gates locally.
+
+### Changed
+
+- `npm test` uses `tests/run.js`, which works on Node 20 and on Windows shells.
+- The routing benchmark exits non-zero when a gold case fails.
+- The npm package no longer ships `registry/index.json`; it is rebuilt from the
+  installed skills on first use.
+
+## [0.1.0] - 2026-12-21
+
+### Added
+
+- Skill registry, discovery, evaluator, router, generator, manager, workflows,
+  benchmarking, local UI, OpenCode plugin and host adapters for Cursor, Claude
+  Code and InfaixCode.

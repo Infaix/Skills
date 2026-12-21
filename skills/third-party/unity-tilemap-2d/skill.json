@@ -1,0 +1,60 @@
+{
+  "id": "unity-tilemap-2d",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-tilemap-2d",
+    "fetchedAt": "2026-12-21T09:39:43.707Z",
+    "originalName": "unity-tilemap-2d"
+  },
+  "category": "game-development",
+  "tags": [
+    "unity",
+    "tilemap",
+    "2d"
+  ],
+  "capabilities": [
+    "unity",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unity tilemap 2d"
+  ],
+  "keywords": [
+    "unity tilemap",
+    "tile palette",
+    "rule tile",
+    "tilemapcollider2d",
+    "settile",
+    "unity isometric grid"
+  ],
+  "useWhen": [
+    "unity tilemap",
+    "tile palette",
+    "rule tile",
+    "tilemapcollider2d",
+    "settile",
+    "unity isometric grid"
+  ],
+  "notWhen": [
+    "godot, unreal or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Unity 2D tilemaps: Tile Palette, Rule Tiles, runtime SetTile, hex and isometric grids and tilemap colliders.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-tilemap-2d",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unity/unity-tilemap-2d",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

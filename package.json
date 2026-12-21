@@ -2,6 +2,7 @@
   "name": "@infaix/skills",
   "version": "0.1.0",
   "description": "Intelligent skill ecosystem for AI coding agents: discovery, evaluation, routing, generation, management and lazy loading of agent skills.",
+  "license": "MIT",
   "type": "module",
   "main": "src/index.js",
   "exports": {
@@ -14,18 +15,29 @@
   "files": [
     "src",
     "skills/official",
-    "registry",
+    "registry/capabilities.json",
+    "registry/external-catalog.json",
+    "registry/inventory.json",
+    "registry/profiles.json",
+    "registry/provenance.json",
+    "registry/relationships.json",
+    "registry/sources.json",
+    "registry/synonyms.json",
     "workflows",
-    ".opencode/command"
+    ".opencode/command",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "scripts": {
-    "test": "node --test \"tests/*.test.js\"",
+    "test": "node tests/run.js",
     "bench": "node bench/token-benchmark.js",
     "bench:route": "node bench/routing-benchmark.js",
     "index": "node src/cli.js index",
     "catalog:refresh": "node src/cli.js catalog refresh",
     "validate": "node src/cli.js validate",
-    "ui": "node src/cli.js ui"
+    "ui": "node src/cli.js ui",
+    "check": "npm test && node bench/routing-benchmark.js && node src/cli.js validate"
   },
   "engines": {
     "node": ">=20"
@@ -48,5 +60,9 @@
     "skills",
     "ai-agents",
     "skill-router"
-  ]
+  ],
+  "homepage": "https://github.com/Infaix/Skills#readme",
+  "bugs": {
+    "url": "https://github.com/Infaix/Skills/issues"
+  }
 }

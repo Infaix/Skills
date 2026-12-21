@@ -72,4 +72,6 @@ if (isMain) {
   const out = path.join(REPO_ROOT, 'bench', 'routing-results.json');
   fs.writeFileSync(out, `${JSON.stringify({ summary: report.summary, search: report.search, failures: report.failures }, null, 2)}\n`);
   console.log(JSON.stringify({ summary: report.summary, search: report.search, failures: report.failures }, null, 2));
+  // A failing gold case fails the run, so CI catches routing regressions.
+  if (report.failures.length) process.exitCode = 1;
 }

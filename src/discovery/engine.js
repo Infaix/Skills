@@ -7,7 +7,7 @@ import { toLevel0 } from '../core/schema.js';
 import { scanDirectory } from '../registry/indexer.js';
 import { renderLevel0 } from '../registry/registry.js';
 import { bm25Search } from './search.js';
-import { ftsCandidates } from './fts.js';
+import { chooseBackend, ftsCandidates } from './fts.js';
 import { reciprocalRankFusion } from './fusion.js';
 import { GitHubSource } from './sources/github.js';
 import { normalizeCatalogSkill } from './catalog.js';
@@ -79,7 +79,7 @@ export class DiscoveryEngine {
       tags = [],
       platform,
       exhaustive = false,
-      backend = process.env.INFAIX_SEARCH || 'bm25',
+      backend = process.env.INFAIX_SEARCH || 'auto',
     } = opts;
     const cacheKey = JSON.stringify({ query, limit, minResults, goodCoverage, tiers, external, category, capabilities, tags, platform, exhaustive, backend, offline: this.offline });
     if (this._searchCache.has(cacheKey)) return structuredClone(this._searchCache.get(cacheKey));
@@ -138,8 +138,9 @@ export class DiscoveryEngine {
           hits = docs.map((d) => ({ doc: d, score: 0, coverage: 0, matched: [] }));
         } else {
           const corpus = this.corpus(tier);
-          if (backend === 'fts5' && corpus.length > 200) {
-            const narrowed = await ftsCandidates(corpus, fullQuery, { limit: Math.max(limit * 4, 40) });
+          if (chooseBackend(backend, corpus.length) === 'fts5' && corpus.length > 200) {
+            const cacheFile = path.join(statePaths(this.root).base, `search-${tier}.db`);
+            const narrowed = await ftsCandidates(corpus, fullQuery, { limit: Math.max(limit * 40, 400), cacheFile });
             hits = bm25Search(narrowed || corpus, fullQuery, { limit, filter });
           } else {
             hits = bm25Search(corpus, fullQuery, { limit, filter });

@@ -1,0 +1,62 @@
+{
+  "id": "unity-csharp-scripting",
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "type": "local",
+    "path": "C:\\Users\\Cewet\\AppData\\Local\\Temp\\claude\\s\\300528338443\\scratchpad\\repos\\gamedev\\skills\\unity\\unity-csharp-scripting",
+    "fetchedAt": "2026-12-21T09:38:57.385Z",
+    "originalName": "unity-csharp-scripting"
+  },
+  "category": "game-development",
+  "tags": [
+    "unity",
+    "csharp",
+    "monobehaviour"
+  ],
+  "capabilities": [
+    "unity",
+    "gameplay-systems"
+  ],
+  "platforms": [
+    "opencode",
+    "claude-code",
+    "codex",
+    "cursor",
+    "generic"
+  ],
+  "aliases": [
+    "unity csharp scripting"
+  ],
+  "keywords": [
+    "unity c#",
+    "unity csharp",
+    "monobehaviour",
+    "unity script",
+    "missing script",
+    "serializefield",
+    "unity gc spikes"
+  ],
+  "useWhen": [
+    "unity c#",
+    "unity csharp",
+    "monobehaviour",
+    "unity script",
+    "missing script",
+    "serializefield",
+    "unity gc spikes"
+  ],
+  "notWhen": [
+    "godot, unreal or roblox projects"
+  ],
+  "conflicts": [],
+  "summary": "Writes and fixes Unity C# gameplay scripts: MonoBehaviour lifecycle, allocations, serialized fields, missing scripts and tests.",
+  "upstream": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "path": "skills/unity/unity-csharp-scripting",
+    "commit": "2edd54a2af7234030770e862b155057df79988be",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be/skills/unity/unity-csharp-scripting",
+    "license": "Apache-2.0",
+    "via": "local-clone"
+  }
+}

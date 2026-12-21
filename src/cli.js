@@ -46,7 +46,7 @@ Evaluation and security
   security                Recent security events
 
 Management
-  install <spec>          Install into quarantine (--collection, --as name)
+  install <spec>          Install into quarantine (--collection, --as name, --allow-partial)
   approve <id>            Promote after review (--to collection, --accept-licence)
   uninstall | update | pin | unpin | rollback [--version v] | fork <id> [newId] | export <id> <dir>
                           pin --scope project [--version v] stores a project-level version pin
@@ -260,13 +260,13 @@ async function main() {
     case 'security':
       return out(readSecurityEvents(eco.root, { limit: Number(args.limit || 50) }), true);
     case 'install':
-      return out(await manager.install(rest[0], { collection: args.collection, as: args.as, catalog: discovery.catalog(), force: Boolean(args.force) }), true);
+      return out(await manager.install(rest[0], { collection: args.collection, as: args.as, catalog: discovery.catalog(), force: Boolean(args.force), allowPartial: Boolean(args['allow-partial']) }), true);
     case 'approve':
       return out(manager.approve(rest[0], { to: args.to, acceptLicence: Boolean(args['accept-licence']) }), true);
     case 'uninstall':
       return out(manager.uninstall(rest[0]), true);
     case 'update':
-      return out(await manager.update(rest[0], { ref: args.ref, force: Boolean(args.force) }), true);
+      return out(await manager.update(rest[0], { ref: args.ref, force: Boolean(args.force), allowPartial: Boolean(args['allow-partial']) }), true);
     case 'pin':
     case 'unpin':
       return out(manager.pin(rest[0], cmd === 'pin', { projectDir: args.scope === 'project' ? projectDir : undefined, version: args.version }), true);

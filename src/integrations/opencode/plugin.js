@@ -93,8 +93,13 @@ async function buildTools(root) {
       description: 'Load the full instructions of a selected installed skill, or one named reference. Already-loaded content is not repeated.',
       args: { id: z.string(), reference: z.string().optional() },
       async execute(args, ctx) {
-        const reg = ecoFor(ctx.sessionID, ctx.directory).registry;
-        const r = args.reference ? reg.loadReference(args.id, args.reference) : reg.loadFull(args.id);
+        // The loader enforces quarantine, revocation and project pins; the registry alone does not.
+        let r;
+        try {
+          r = ecoFor(ctx.sessionID, ctx.directory).loader.load(args.id, { ref: args.reference });
+        } catch (err) {
+          return `Cannot load ${args.id}: ${err.message}`;
+        }
         if (r.alreadyLoaded) return `${args.id}${args.reference ? `/${args.reference}` : ''} is already loaded in this session.`;
         return r.content ?? JSON.stringify(r);
       },
