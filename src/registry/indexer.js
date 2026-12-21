@@ -57,6 +57,7 @@ export function readSkillMeta(dir, { collection, root } = {}) {
     trust: collection ? COLLECTIONS[collection] : 'local-unverified',
     installed: Boolean(collection),
     generated: Boolean(sidecar.generated),
+    licenceAccepted: Boolean(sidecar.licenceAcceptance),
     updatedAt: sidecar.updatedAt || fs.statSync(skillFile).mtime.toISOString(),
     path: root ? path.relative(root, dir).split(path.sep).join('/') : dir,
     references,

@@ -28,7 +28,7 @@ export class SkillsShSource {
   async resolve(entry) {
     const repo = entry.source.repo;
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return { ...entry, resolveError: `unsupported source ${repo}` };
-    const tree = await this.github.tree(repo);
+    const tree = await this.github.tree(repo, undefined, { pin: false });
     const skillFiles = tree.entries.filter((e) => /(^|\/)SKILL\.md$/.test(e.path));
     const want = entry.source.skillId.toLowerCase();
     // Directory names often drop the vendor prefix used in skill ids.

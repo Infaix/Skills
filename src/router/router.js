@@ -531,9 +531,15 @@ export class SkillRouter {
 
     result.plan = this.plan(finalSet, evaluations, depOrder);
     if (load) {
-      result.loaded = this.loader
-        ? finalSet.map((m) => this.loader.load(m.id))
-        : finalSet.map((m) => this.registry.loadFull(m.id));
+      // One refused skill (blocked scan, pin) must not lose the others' content.
+      result.loaded = finalSet.map((m) => {
+        if (!this.loader) return this.registry.loadFull(m.id);
+        try {
+          return this.loader.load(m.id);
+        } catch (err) {
+          return { id: m.id, error: err.message };
+        }
+      });
     }
     return finish();
   }

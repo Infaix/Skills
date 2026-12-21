@@ -249,7 +249,7 @@ async function main() {
       return out({ ...ev, ...extra }, json, (d) => `${renderReport(d, c.meta)}${extra.files ? `\nFiles: ${extra.files.join(', ')}\nScripts (not executed): ${extra.scripts.join(', ') || 'none'}` : ''}`);
     }
     case 'classify': {
-      const t = await discovery.github.tree(rest[0]);
+      const t = await discovery.github.tree(rest[0], undefined, { pin: false });
       const kinds = classifyTree(t.entries.map((e) => e.path));
       return out(kinds, json, (k) => Object.entries(k).map(([kind, v]) => (kind === 'layout' ? `layout        ${v.layout}  hermes=${v.hermes} openclaw=${v.openclaw}` : `${kind.padEnd(13)} ${String(v.count).padStart(4)}  ${v.sample.slice(0, 3).join(', ')}`)).join('\n'));
     }

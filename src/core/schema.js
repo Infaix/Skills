@@ -53,9 +53,10 @@ export function validateSkillMeta(meta) {
   }
   if (!meta.capabilities?.length) warnings.push('no capabilities declared');
   if (!meta.version) warnings.push('version missing');
-  // Official skills inherit the repository licence. Quarantine may still be undeclared.
+  // Official skills inherit the repository licence. Quarantine may still be undeclared, and so may a
+  // generated skill or one whose missing licence a person accepted on approval.
   if ((!meta.license || meta.license === 'undeclared') && meta.collection && meta.collection !== 'official') {
-    if (meta.collection === 'quarantine') warnings.push('license missing');
+    if (meta.collection === 'quarantine' || meta.generated || meta.licenceAccepted) warnings.push('license missing');
     else errors.push('license missing');
   }
   if (meta.collection && !(meta.collection in COLLECTIONS)) errors.push(`unknown collection "${meta.collection}"`);

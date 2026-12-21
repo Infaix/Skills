@@ -213,6 +213,10 @@ export class SkillManager {
     const licence = meta.generated ? { compatible: true, status: 'allowed' } : checkLicence(meta.license);
     if (!licence.compatible && !acceptLicence) throw new Error(`Licence "${meta.license}" needs explicit acceptance (--accept-licence) after manual review.`);
     const dest = to || (meta.generated ? 'official' : meta.source?.forkedFrom ? 'community' : 'third-party');
+    if (!licence.compatible) {
+      // Record who accepted an unverified licence so validation can tell it from an oversight.
+      writeJson(path.join(loc.dir, 'skill.json'), { ...meta, licenceAcceptance: { by, at: new Date().toISOString(), licence: meta.license || null } });
+    }
     this.move(id, dest);
     fs.mkdirSync(path.dirname(this.state.approvals), { recursive: true });
     fs.appendFileSync(this.state.approvals, `${JSON.stringify({ at: new Date().toISOString(), id, from: loc.collection, to: dest, by, scan: scan.verdict, findings: scan.findings.length })}\n`);

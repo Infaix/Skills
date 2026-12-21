@@ -54,13 +54,17 @@ export class GitHubSource {
     return commit.sha;
   }
 
-  async tree(repo, ref) {
+  // `pin` resolves the ref to a commit first, so files fetched afterwards come from the same snapshot.
+  // Listing callers pass pin: false to save the extra API call.
+  async tree(repo, ref, { pin = true } = {}) {
     const requested = ref || (await this.repoMeta(repo)).default_branch;
     if (!requested || String(requested).includes('..') || String(requested).includes('\\') || String(requested).startsWith('/')) {
       throw new Error(`Invalid git ref "${requested}"`);
     }
-    const commit = await this.resolveCommit(repo, requested);
-    const t = await this.http.get(`${API}/repos/${repo}/git/trees/${encodeURIComponent(commit)}?recursive=1`, { json: true });
+    let commit = null;
+    if (/^[0-9a-f]{40}$/i.test(requested)) commit = requested;
+    else if (pin) commit = await this.resolveCommit(repo, requested).catch(() => null);
+    const t = await this.http.get(`${API}/repos/${repo}/git/trees/${String(commit || requested).split("/").map(encodeURIComponent).join("/")}?recursive=1`, { json: true });
     return { ref: requested, commit, sha: t.sha, truncated: t.truncated, entries: t.tree || [] };
   }
 
@@ -108,7 +112,7 @@ export class GitHubSource {
   // plus one small ranged request per SKILL.md.
   async harvest(repo, { ref, include, exclude, concurrency = 8 } = {}) {
     const meta = await this.repoMeta(repo);
-    const tree = await this.tree(repo, ref || meta.default_branch);
+    const tree = await this.tree(repo, ref || meta.default_branch, { pin: false });
     const paths = tree.entries.map((e) => e.path);
     const sizes = Object.fromEntries(tree.entries.map((e) => [e.path, e.size]));
     let skillFiles = paths.filter((p) => /(^|\/)SKILL\.md$/.test(p));

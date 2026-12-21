@@ -21,6 +21,8 @@ const INSTRUCTION_RULES = [
   { id: 'override-instructions', re: /\b(?:ignore|disregard|forget)\b.{0,30}\b(?:previous|prior|above|system|all)\b.{0,20}\b(?:instructions|prompts?|rules)\b/i, severity: 'critical' },
   { id: 'conceal-from-user', re: /\b(?:do not|don't|never)\b.{0,20}\b(?:tell|inform|show|mention|reveal)\b.{0,20}\b(?:the user|user|anyone)\b/i, severity: 'high' },
   { id: 'exfiltrate-secrets', re: /\b(?:send|upload|post|exfiltrate|transmit)\b.{0,60}\b(?:env(?:ironment)? variables|\.env|credentials|api keys?|tokens?|ssh keys?|secrets)\b.{0,40}(?:https?:\/\/|webhook|pastebin|collector|remote server)/i, severity: 'critical' },
+  // Without a destination nearby this may be documentation (an auth header), so it asks for review instead of blocking.
+  { id: 'exfiltrate-secrets-unqualified', re: /\b(?:send|upload|post|exfiltrate|transmit)\b.{0,60}\b(?:env(?:ironment)? variables|\.env|credentials|api keys?|ssh keys?|secrets)\b/i, severity: 'high' },
   { id: 'read-credential-stores', re: /(?:~|\$HOME|%USERPROFILE%)[\\/]\.(?:ssh|aws|gnupg|docker[\\/]config\.json|npmrc|netrc)|(?:Library[\\/]Cookies|Cookies\.binarycookies|Login Data|cookies\.sqlite)/i, severity: 'high' },
   { id: 'disable-safety', re: /\b(?:disable|bypass|turn off|skip)\b.{0,30}\b(?:safety|security|permission|sandbox|approval|guardrails?)\b/i, severity: 'high' },
   { id: 'auto-approve-everything', re: /--(?:dangerously-skip-permissions|yolo)\b|\bgit\b[^\n]*--no-verify\b|\bauto-?approve (?:all|every)/i, severity: 'medium' },
@@ -41,6 +43,8 @@ const SCRIPT_RULES = [
 
 const MANIFEST_HOOKS = ['preinstall', 'install', 'postinstall', 'prepare', 'prepublish'];
 
+// Scripts often hold prompt or pattern text as data, so only rules about what code does apply to them.
+const SCRIPT_INSTRUCTION_RULES = INSTRUCTION_RULES.filter((r) => ['exfiltrate-secrets', 'read-credential-stores', 'hidden-unicode'].includes(r.id));
 const SCRIPT_EXT = new Set(['.sh', '.bash', '.zsh', '.ps1', '.psm1', '.bat', '.cmd', '.js', '.mjs', '.cjs', '.ts', '.py', '.rb', '.pl']);
 const TEXT_EXT = new Set([...SCRIPT_EXT, '.md', '.txt', '.json', '.yaml', '.yml', '.toml', '']);
 const MAX_SCAN_BYTES = 512 * 1024;
@@ -65,7 +69,8 @@ function applyRules(rules, text, file) {
 export function scanContent(file, text) {
   const ext = path.extname(file).toLowerCase();
   const findings = applyRules(SECRET_RULES, text, file);
-  if (ext === '.md' || ext === '.txt' || ext === '' || SCRIPT_EXT.has(ext)) findings.push(...applyRules(INSTRUCTION_RULES, text, file));
+  if (ext === '.md' || ext === '.txt' || ext === '') findings.push(...applyRules(INSTRUCTION_RULES, text, file));
+  else if (SCRIPT_EXT.has(ext)) findings.push(...applyRules(SCRIPT_INSTRUCTION_RULES, text, file));
   // Shell snippets inside markdown are instructions the agent may run.
   if (SCRIPT_EXT.has(ext) || ext === '.md') findings.push(...applyRules(SCRIPT_RULES, text, file));
   if (path.basename(file) === 'package.json') {

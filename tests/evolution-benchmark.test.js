@@ -8,8 +8,8 @@ import { SkillBenchmark, validateSuite } from '../src/benchmark/benchmark.js';
 
 const root = makeRoot({
   skills: [
-    { id: 'api-design', description: 'Use when designing REST API endpoints and OpenAPI contracts.', meta: { capabilities: ['api-design'], category: 'development', useWhen: ['design REST API endpoints', 'OpenAPI contracts'] } },
-    { id: 'api-design-lite', collection: 'community', description: 'Use when designing REST API endpoints quickly.', meta: { capabilities: ['api-design'], category: 'development', useWhen: ['design REST API endpoints', 'OpenAPI contracts'] } },
+    { id: 'api-design', description: 'Use when designing REST API endpoints and OpenAPI contracts.', meta: { capabilities: ['api-design'], category: 'development' } },
+    { id: 'api-design-lite', collection: 'community', description: 'Use when designing REST API endpoints quickly.', meta: { capabilities: ['api-design'], category: 'development' } },
     { id: 'flaky', collection: 'community', description: 'Use when migrating legacy cron schedules.', meta: { capabilities: [], category: 'devops' } },
     { id: 'huge', collection: 'community', description: 'Use when tuning a very large configuration.', meta: { capabilities: [], category: 'devops' }, body: 'x'.repeat(20000) },
     { id: 'unity-only', collection: 'community', description: 'Use when editing Unity prefabs.', meta: { capabilities: [], platforms: ['unity'] } },

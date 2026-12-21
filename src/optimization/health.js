@@ -31,6 +31,8 @@ function preferred(a, aStats, b, bStats) {
  * Labels: effective, redundant, outdated, expensive, incompatible,
  * needs-improvement, unproven.
  */
+const declaredTriggers = (skill) => (skill.useWhen || []).filter((t) => t !== skill.description);
+
 export class SkillHealth {
   constructor({ registry, feedback, benchmark, config = {} }) {
     this.registry = registry;
@@ -68,7 +70,9 @@ export class SkillHealth {
           o.id !== s.id &&
           s.capabilities?.length &&
           jaccard(s.capabilities, o.capabilities || []) >= cfg.redundantOverlap &&
-          jaccard(s.useWhen || [], o.useWhen || []) >= cfg.redundantOverlap &&
+          // Trigger phrases only separate two skills when both declare them; the indexer copies a
+          // "Use when …" description into useWhen, and two different descriptions never overlap.
+          (!declaredTriggers(s).length || !declaredTriggers(o).length || jaccard(declaredTriggers(s), declaredTriggers(o)) >= cfg.redundantOverlap) &&
           preferred(o, stats[o.id], s, st),
       );
       if (redundantWith) {

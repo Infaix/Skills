@@ -53,7 +53,7 @@ export class HttpClient {
     const h = { 'User-Agent': 'infaix-skills', ...headers };
     if (range) h.Range = `bytes=0-${range - 1}`;
     if (this.token && isGitHubApi(url)) h.Authorization = `Bearer ${this.token}`;
-    const res = await this.fetch(url, { headers: h, redirect: h.Authorization ? 'error' : 'follow' });
+    const res = await this.request(url, h);
     httpStats.requests++;
     if (!res.ok && res.status !== 206) throw new Error(`GET ${url} -> ${res.status}`);
     if (binary) {
@@ -74,5 +74,24 @@ export class HttpClient {
       fs.writeFileSync(file, JSON.stringify({ at: Date.now(), url, body }));
     }
     return json ? JSON.parse(body) : body;
+  }
+
+  // Follows redirects by hand when a token is attached, so it only travels to api.github.com
+  // (GitHub answers renamed or transferred repositories with a 301).
+  async request(url, headers) {
+    if (!headers.Authorization) return this.fetch(url, { headers, redirect: 'follow' });
+    let current = url;
+    let h = headers;
+    for (let hop = 0; hop <= 5; hop++) {
+      const res = await this.fetch(current, { headers: h, redirect: 'manual' });
+      const location = res.status >= 300 && res.status < 400 && res.headers?.get?.('location');
+      if (!location) return res;
+      current = new URL(location, current).toString();
+      if (!isGitHubApi(current)) {
+        const { Authorization, ...rest } = h;
+        h = rest;
+      }
+    }
+    throw new Error(`GET ${url} -> too many redirects`);
   }
 }
