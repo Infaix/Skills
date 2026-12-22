@@ -49,7 +49,9 @@
     "ai tells",
     "remove ai tells",
     "less like chatgpt",
-    "make this read naturally"
+    "make this read naturally",
+    "less like ai",
+    "sound less like ai"
   ],
   "notWhen": [
     "change the meaning or facts of the text",

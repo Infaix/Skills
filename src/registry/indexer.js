@@ -122,10 +122,11 @@ export function buildIndex(root, { previous } = {}) {
         continue;
       }
       const prior = prevByPath.get(meta.path);
-      const record = prior?.fingerprint && prior.fingerprint === meta.fingerprint
-        ? { ...prior, collection, trust: meta.trust, path: meta.path, fingerprint: meta.fingerprint }
-        : meta;
-      if (record !== meta) reused++;
+      // Unchanged files keep their timestamp, but the record is always the freshly derived one,
+      // so a change to the indexing rules reaches every skill.
+      const unchanged = Boolean(prior?.fingerprint && prior.fingerprint === meta.fingerprint);
+      const record = unchanged ? { ...meta, updatedAt: prior.updatedAt } : meta;
+      if (unchanged) reused++;
       const { errors, warnings } = validateSkillMeta(record);
       if (record.collection && record.collection !== 'official' && record.collection !== 'quarantine') {
         const dir = path.join(root, record.path);

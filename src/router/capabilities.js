@@ -36,6 +36,11 @@ export function extractCapabilities(text, taxonomy = loadTaxonomy(), { threshold
         if (containsPhrase(norm, kw)) matches.push({ cap, kw, key: tokenize(kw, { keepStopwords: true }).join(' '), weight });
       }
     }
+    // Patterns cover phrasings where words sit between the telling ones ("takes 8 seconds to load").
+    for (const source of cap.patterns || []) {
+      const hit = norm.match(new RegExp(source));
+      if (hit) matches.push({ cap, kw: hit[0].trim(), key: tokenize(hit[0], { keepStopwords: true }).join(' '), weight: STRONG });
+    }
   }
 
   // Longest match wins across capabilities: "sql" inside a matched

@@ -76,7 +76,7 @@ export function routingFields({ id, name, description, tags = [], capabilities =
   const useWhen = [...new Set([
     ...sidecarUseWhen,
     ...(!sidecarUseWhen.length && /\buse when\b/i.test(description) ? [description] : []),
-  ])].slice(0, 12);
+  ])].slice(0, 24);
   const notWhen = [...new Set([
     ...toList(sidecar.notWhen || sidecar.not_when || sidecar.negativeTriggers),
     ...extractNegativeTriggers(`${description}\n${bodyHead}`),

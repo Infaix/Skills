@@ -40,7 +40,8 @@
     "navmeshagent",
     "navmeshsurface",
     "unity pathfinding",
-    "navmeshlink"
+    "navmeshlink",
+    "pathfinding in unity"
   ],
   "notWhen": [
     "godot, unreal or roblox projects"

@@ -126,6 +126,7 @@ function renderRoute(r) {
   if (r.conflicts.length) lines.push(`Conflicts: ${r.conflicts.map((c) => `${c.between.join(' x ')} -> ${c.resolution}`).join('; ')}`);
   if (r.uncovered.length) lines.push(`Uncovered: ${r.uncovered.join(', ')}`);
   for (const s of r.suggestions.external) lines.push(`  ? ${s.id} (${s.tier}) ${s.description || ''} -> ${s.action}`);
+  if (r.suggestions.consider?.length) lines.push('Possibly relevant (not loaded; use `load <id>` if one fits):', ...r.suggestions.consider.map((s) => `  ~ ${s.id}: ${s.description}`));
   for (const s of r.suggestions.approval || []) lines.push(`  ! ${s.id} is quarantined -> ${s.action}`);
   if (r.suggestions.generate) lines.push(`  ! ${r.suggestions.generate.action}`);
   if (r.budget) lines.push(`Budget: ${r.budget.total}/${r.budget.limit} tokens, remaining ${r.budget.remaining}; references stay lazy (${r.budget.references})`);

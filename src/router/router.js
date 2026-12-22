@@ -10,10 +10,14 @@ import { estimateTokens } from '../core/tokens.js';
 import { evaluateSkill } from '../evaluator/evaluator.js';
 import { githubSkillFallback, hydrateSkillsSh, matchesNeed } from '../discovery/gap.js';
 import { extractCapabilities, isTrivialTask, loadTaxonomy } from './capabilities.js';
+import { bm25Search } from '../discovery/search.js';
 import { readRouteCache, routeCacheKey, writeRouteCache } from './cache.js';
 import { buildPlan, chooseWithinBudget, resolveConflicts, resolveDependencies } from './select.js';
 
 const BLOCKED_TRUST = new Set(['untrusted']);
+const ROUTER_SKILL = 'infaix-router';
+// Short messages ("push it", "revert the last commit") are instructions, not tasks that need a skill.
+const SHORTLIST_MIN_WORDS = 5;
 
 function skillNeedles(skill) {
   return [skill.id, String(skill.id || '').replace(/-/g, ' '), skill.name, ...(skill.aliases || [])]
@@ -156,7 +160,7 @@ export class SkillRouter {
       index: this.registry.index?.generatedAt,
       catalog: this.discovery.catalog().length,
       taxonomy: this.taxonomy.version || 1,
-      router: 4,
+      router: 5,
       feedback: this.feedback?.stats ? JSON.stringify(this.feedback.stats()) : null,
     });
     if (cache && !load && !userSelected.length) {
@@ -184,7 +188,7 @@ export class SkillRouter {
       conflicts: [],
       rejected: [],
       uncovered: [],
-      suggestions: { external: [], generate: null, approval: [] },
+      suggestions: { external: [], generate: null, approval: [], consider: [] },
       plan: { mode: 'none', steps: [] },
       project: project.traits,
       profile: profile?.id || null,
@@ -192,7 +196,11 @@ export class SkillRouter {
       retrieval,
     };
 
+    let trivial = false;
     const finish = () => {
+      // Keyword routing only knows the phrasings someone wrote down. When it picks nothing, offer the
+      // closest skills by plain text search and let the agent judge; nothing is loaded from this list.
+      if (!result.selected.length && !trivial) result.suggestions.consider = this.shortlist(task, { allowed, disabled: disabledSet });
       const entries = ledger.entries.slice(ledgerStart);
       const sum = (lvl) => entries.filter((e) => e.level.startsWith(lvl)).reduce((s, e) => s + e.tokens, 0);
       result.tokens = {
@@ -201,7 +209,7 @@ export class SkillRouter {
         loaded: sum('L2'),
         estimatedExecution: result.selected.reduce((s, x) => s + (x.tokens || 0), 0),
       };
-      result.tokens.routerOverhead = result.tokens.discovery + result.tokens.selection + estimateTokens(result.capabilities);
+      result.tokens.routerOverhead = result.tokens.discovery + result.tokens.selection + estimateTokens(result.capabilities) + (result.suggestions.consider.length ? estimateTokens(result.suggestions.consider) : 0);
       const selectedMeta = result.selected.map((s) => this.registry.get(s.id)).filter(Boolean);
       const full = selectedMeta.reduce((s, m) => s + (m.contextTokens?.full || 0), 0);
       const references = selectedMeta.reduce((s, m) => s + (m.contextTokens?.references || 0), 0);
@@ -256,6 +264,7 @@ export class SkillRouter {
         .all()
         .some((s) => allowed.has(s.trust) && metadataGated(s) && !disabledSet.has(s.id) && !revoked.has(s.id) && matchesRoutingMetadata(s, task));
     if (!userSelected.length && isTrivialTask(task, this.taxonomy) && !triggersSkill()) {
+      trivial = true;
       result.reason = 'Trivial task; base agent capabilities are sufficient.';
       result.outcome = 'NO_ROUTE';
       return finish();
@@ -474,6 +483,15 @@ export class SkillRouter {
       });
     }
     return finish();
+  }
+
+  shortlist(task, { allowed, disabled }, limit = 3) {
+    if (String(task).trim().split(/\s+/).length < SHORTLIST_MIN_WORDS) return [];
+    const pool = this.registry
+      .all()
+      .filter((s) => s.id !== ROUTER_SKILL && s.collection !== 'quarantine' && allowed.has(s.trust) && !disabled.has(s.id) && !negativeHit(s, task));
+    return bm25Search(pool, task, { limit })
+      .map((hit) => ({ id: hit.doc.id, description: String(hit.doc.summary || hit.doc.description || '').slice(0, 120), matched: hit.matched }));
   }
 
   async suggest(result, task, external) {

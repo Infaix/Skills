@@ -8,6 +8,12 @@ All notable changes to this project are recorded here. The format follows
 
 ### 2026-12-22
 
+- Added: when the router picks nothing, it offers up to three "possibly relevant" skills for the agent to judge. Nothing is loaded, and messages under five words get no list.
+
+- Fixed: everyday phrasings ("dockerize this", "takes 8 seconds to load", "which library should we pick") now reach the right skill; taxonomy entries can declare regex `patterns`.
+- Fixed: "user profiles" no longer loads performance profiling, and polishing a UI no longer loads the code review loop.
+- Fixed: index rebuilds reused records for unchanged skills, so indexing changes never applied; trigger phrases were cut at 12.
+
 - Added: `doctor` command, and "did you mean" hints for unknown commands and skill ids.
 - Fixed: cached routes ignored `disable`, revocation and profile changes.
 - Fixed: boolean CLI flags swallowed the next argument (`route --json <task>`), `--flag=a=b` was truncated, and `profile use <id> --project` crashed.

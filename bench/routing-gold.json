@@ -1,6 +1,6 @@
 {
   "description": "Manually reviewed routing gold set. Labels name the official skills a task should load. `none` means no skill. `outcome` is the expected router outcome when it matters. `tags` mark hard cases.",
-  "reviewed": "2026-12-21",
+  "reviewed": "2026-12-22",
   "tasks": [
     { "id": "godot-jump-tests", "task": "Add a double jump to the Godot player controller and write tests for it", "expect": ["godot-development", "unit-testing"], "outcome": "ROUTE", "tags": ["multi-requirement", "project-specific"] },
     { "id": "roblox-datastore", "task": "Create a Roblox DataStore system that saves player inventory safely", "expect": ["roblox-development"], "outcome": "ROUTE", "tags": ["specialist"] },
@@ -62,6 +62,16 @@
     { "id": "thanks", "task": "Thanks, that worked", "none": true, "outcome": "NO_ROUTE", "tags": ["no-skill"] },
     { "id": "format", "task": "Format the file", "none": true, "outcome": "NO_ROUTE", "tags": ["no-skill"] },
     { "id": "underspecified", "task": "Make it better", "none": true, "outcome": "AMBIGUOUS", "tags": ["ambiguity"] },
-    { "id": "no-capability", "task": "Explain what a monad is", "none": true, "outcome": "NO_ROUTE", "tags": ["no-skill"] }
+    { "id": "no-capability", "task": "Explain what a monad is", "none": true, "outcome": "NO_ROUTE", "tags": ["no-skill"] },
+    { "id": "plain-dockerize", "task": "dockerize this service", "expect": ["containerization"], "outcome": "ROUTE", "tags": ["plain-wording"] },
+    { "id": "plain-end-to-end", "task": "add end to end tests for checkout", "expect": ["e2e-testing"], "outcome": "ROUTE", "tags": ["plain-wording"] },
+    { "id": "plain-slow-page", "task": "the page takes 8 seconds to load, speed it up", "expect": ["performance-profiling"], "outcome": "ROUTE", "tags": ["plain-wording"] },
+    { "id": "plain-chatbot-docs", "task": "build a chatbot that answers from our PDF docs", "expect": ["rag-systems"], "outcome": "ROUTE", "tags": ["plain-wording"] },
+    { "id": "plain-which-model", "task": "evaluate which model is better for summarisation", "expect": ["model-evaluation"], "outcome": "ROUTE", "tags": ["plain-wording"] },
+    { "id": "plain-next-milestone", "task": "plan the next milestone for this project", "expect": ["project-planning"], "outcome": "ROUTE", "tags": ["plain-wording"] },
+    { "id": "plain-which-library", "task": "which state management library should we pick", "expect": ["technology-comparison"], "outcome": "ROUTE", "tags": ["plain-wording"] },
+    { "id": "plain-new-skill", "task": "create a new agent skill for release notes", "expect": ["skill-authoring"], "outcome": "ROUTE", "tags": ["plain-wording"] },
+    { "id": "plain-user-profiles", "task": "add a REST endpoint for user profiles", "expect": ["api-design"], "forbid": ["performance-profiling"], "outcome": "ROUTE", "tags": ["false-positive"] },
+    { "id": "plain-polish-ui", "task": "polish the ui of the settings page", "expect": [], "forbid": ["review-improve-loop", "code-review"], "tags": ["false-positive"] }
   ]
 }
