@@ -21,7 +21,7 @@ Skip the router for trivial edits, questions about the code in front of you, or 
    `node "D:\Infaix\Infaix-Projects\Skills\src\cli.js" route "<task in one sentence>"`
    Add `--select a,b` for skills the user named and `--disable a,b` for skills they ruled out.
 2. Read the decision.
-   - `NO_ROUTE` or `none`: proceed with your normal abilities. Do not load skills. If the output names a quarantined skill, tell the user it needs `inspect` and `approve` first.
+   - `NO_ROUTE` or `none`: proceed with your normal abilities. Do not load skills, unless the output lists "possibly relevant" skills (`suggestions.consider`) and one clearly fits the task: then load that one. The list comes from plain text search, so ignore it when nothing fits. If the output names a quarantined skill, tell the user it needs `inspect` and `approve` first.
    - `AMBIGUOUS`: ask the user to clarify. Do not load a skill until the task is specific.
    - `ROUTE` or `skills`: follow the plan order. Steps marked parallel can be handed to separate subagents.
 3. Load each selected skill exactly once: host load tool, or `node "D:\Infaix\Infaix-Projects\Skills\src\cli.js" load <id>`. Load a reference (`--ref <name>`) only when a step needs it.
