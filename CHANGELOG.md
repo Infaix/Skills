@@ -19,7 +19,7 @@ All notable changes to this project are recorded here. The format follows
 - Changed: route results are cached in memory only; writing the disk cache cost more than it saved.
 - Fixed: a failed reinstall, rollback or move could lose a skill; a corrupt lockfile was overwritten as empty; JSON state files are now written atomically.
 - Fixed: catalogue refresh dropped skills after a failed fetch; search synonyms never matched stemmed words; quoted frontmatter values kept their escape characters.
-- Security: an upstream `generated: true` skipped the licence check; fork, reinstall and rollback bypassed revocation; the scanner missed UTF-16 files, split commands, `node_modules` and extensionless scripts. The lockfile hash now covers `node_modules` too.
+- Security: an upstream `generated: true` skipped the licence check; fork, reinstall and rollback bypassed revocation; the scanner missed UTF-16 files, split commands, `node_modules` and extensionless scripts. The lockfile hash and symlink check now cover `node_modules` too.
 
 ### 2026-12-22
 

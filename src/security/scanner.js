@@ -56,37 +56,50 @@ const MAX_SCRIPT_SCAN_BYTES = 2 * 1024 * 1024;
 
 const SEVERITY_RANK = { low: 1, medium: 2, high: 3, critical: 4 };
 
-// Commands split with a trailing backslash, joined. Only the joined ones: applyRules also
-// checks every written line, because joining can hide a command (a comment ending in "\\").
-function continuedLines(lines) {
-  const out = [];
-  let open = null;
-  lines.forEach((raw, i) => {
-    const continues = raw.endsWith('\\');
-    const part = continues ? raw.slice(0, -1) : raw;
-    if (open) {
-      open.text += part;
-      open.end = i + 1;
-    } else if (continues) out.push((open = { text: part, line: i + 1, end: i + 1 }));
-    if (!continues) open = null;
-  });
-  return out;
+// A command can only start at the top of a backslash-continued group or after a comment, which
+// a backslash does not continue. "#" may also sit inside quotes, so every line holding one is
+// treated as a possible comment and the text after it is also read as a fresh command.
+const MAX_GROUP_STARTS = 20;
+
+/** Commands split with trailing backslashes, joined, with the line range each one spans. */
+function continuedCommands(lines) {
+  const commands = [];
+  let excessive = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const parts = [];
+    const first = i;
+    // An even number of backslashes is an escaped backslash, not a continuation.
+    while (i < lines.length && /\\*$/.exec(lines[i])[0].length % 2) parts.push(lines[i++].slice(0, -1));
+    if (!parts.length) continue;
+    if (i < lines.length) parts.push(lines[i]);
+    const starts = [0];
+    for (let n = 1; n < parts.length && starts.length <= MAX_GROUP_STARTS; n++) if (parts[n - 1].includes('#')) starts.push(n);
+    if (starts.length > MAX_GROUP_STARTS) {
+      excessive ||= first + 1;
+      starts.pop();
+    }
+    for (const n of starts) commands.push({ text: parts.slice(n).join(''), line: first + n + 1, end: first + parts.length });
+  }
+  return { commands, excessive };
 }
 
 function applyRules(rules, text, file) {
   const findings = [];
   const lines = text.split(/\r?\n/);
-  const joined = continuedLines(lines);
+  const { commands } = continuedCommands(lines);
   for (const rule of rules) {
     const hits = new Set();
     const add = (line, number) => {
       hits.add(number);
       findings.push({ rule: rule.id, severity: rule.severity, file, line: number, excerpt: line.trim().slice(0, 160) });
     };
+    // Every written line is checked too: joining must never hide a command.
     lines.forEach((line, i) => rule.re.test(line) && add(line, i + 1));
-    for (const j of joined) {
-      const reported = [...hits].some((n) => n >= j.line && n <= j.end);
-      if (!reported && rule.re.test(j.text)) add(j.text, j.line);
+    for (const c of commands) {
+      if (!rule.re.test(c.text)) continue;
+      let reported = false;
+      for (let n = c.line; n <= c.end && !reported; n++) reported = hits.has(n);
+      if (!reported) add(c.text, c.line);
     }
   }
   return findings;
@@ -97,6 +110,9 @@ export function scanContent(file, text) {
   // UTF-16 decoded as UTF-8 puts a NUL between characters, which would hide every match.
   if (text.includes('\0')) text = text.replace(/[\0\uFFFD]/g, '');
   const findings = applyRules(SECRET_RULES, text, file);
+  // Beyond the limit some command starts go unread, so a person has to look.
+  const { excessive } = continuedCommands(text.split(/\r?\n/));
+  if (excessive) findings.push({ rule: 'excessive-continuations', severity: 'high', file, line: excessive, excerpt: 'too many commented lines joined by trailing backslashes to read reliably' });
   if (ext === '.md' || ext === '.txt' || ext === '') findings.push(...applyRules(INSTRUCTION_RULES, text, file));
   else if (SCRIPT_EXT.has(ext)) findings.push(...applyRules(SCRIPT_INSTRUCTION_RULES, text, file));
   // Shell snippets inside markdown are instructions the agent may run.

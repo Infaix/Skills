@@ -6,7 +6,7 @@ export function findSymlinks(dir) {
   if (!fs.existsSync(dir)) return found;
   const walk = (current) => {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
-      if (entry.name === 'node_modules' || entry.name === '.git') continue;
+      if (entry.name === '.git') continue;
       const full = path.join(current, entry.name);
       const stat = fs.lstatSync(full);
       if (stat.isSymbolicLink()) {

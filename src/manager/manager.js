@@ -289,10 +289,12 @@ export class SkillManager {
       // Record who accepted an unverified licence so validation can tell it from an oversight.
       writeJson(path.join(loc.dir, 'skill.json'), { ...meta, licenceAcceptance: { by, at: new Date().toISOString(), licence: meta.license || null } });
     }
+    // The reviewed copy, including any licence acceptance, is what the lock will describe.
+    // Hashed before the move, so unreadable files stop the approval while it is still quarantined.
+    const hashes = stamp({}, loc.dir);
     this.move(id, dest);
-    // The reviewed copy, including any licence acceptance, is what the lock now describes.
     const lock = this.lock();
-    stamp(lock.skills[id], this.locate(id).dir);
+    Object.assign(lock.skills[id], hashes);
     lock.skills[id].scan = scan.verdict;
     this.saveLock(lock);
     fs.mkdirSync(path.dirname(this.state.approvals), { recursive: true });
