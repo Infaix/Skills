@@ -24,7 +24,8 @@ export function hashSkillDir(dir) {
   const walk = (current, prefix) => {
     if (!fs.existsSync(current)) return;
     for (const entry of fs.readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-      if (entry.name === 'node_modules' || entry.name === '.git') continue;
+      // node_modules counts: the hash must cover everything the scanner reads.
+      if (entry.name === '.git') continue;
       const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
       const full = path.join(current, entry.name);
       if (entry.isSymbolicLink() || fs.lstatSync(full).isSymbolicLink()) {

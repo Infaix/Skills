@@ -40,7 +40,7 @@ function discard(dir) {
 // Per-file hashes, so a later relock can name what changed. Same files as hashSkillDir.
 function fileHashes(dir, prefix = '', out = {}) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name === 'node_modules' || e.name === '.git') continue;
+    if (e.name === '.git') continue;
     const rel = prefix ? `${prefix}/${e.name}` : e.name;
     const full = path.join(dir, e.name);
     if (e.isDirectory()) fileHashes(full, rel, out);

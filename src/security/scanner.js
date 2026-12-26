@@ -56,28 +56,37 @@ const MAX_SCRIPT_SCAN_BYTES = 2 * 1024 * 1024;
 
 const SEVERITY_RANK = { low: 1, medium: 2, high: 3, critical: 4 };
 
-// A trailing backslash continues a command, so it is matched as one line.
-function logicalLines(text) {
+// Commands split with a trailing backslash, joined. Only the joined ones: applyRules also
+// checks every written line, because joining can hide a command (a comment ending in "\\").
+function continuedLines(lines) {
   const out = [];
-  let open = false;
-  text.split(/\r?\n/).forEach((raw, i) => {
+  let open = null;
+  lines.forEach((raw, i) => {
     const continues = raw.endsWith('\\');
     const part = continues ? raw.slice(0, -1) : raw;
-    if (open) out[out.length - 1].text += part;
-    else out.push({ text: part, line: i + 1 });
-    open = continues;
+    if (open) {
+      open.text += part;
+      open.end = i + 1;
+    } else if (continues) out.push((open = { text: part, line: i + 1, end: i + 1 }));
+    if (!continues) open = null;
   });
   return out;
 }
 
 function applyRules(rules, text, file) {
   const findings = [];
-  const lines = logicalLines(text);
+  const lines = text.split(/\r?\n/);
+  const joined = continuedLines(lines);
   for (const rule of rules) {
-    for (const { text: line, line: number } of lines) {
-      if (rule.re.test(line)) {
-        findings.push({ rule: rule.id, severity: rule.severity, file, line: number, excerpt: line.trim().slice(0, 160) });
-      }
+    const hits = new Set();
+    const add = (line, number) => {
+      hits.add(number);
+      findings.push({ rule: rule.id, severity: rule.severity, file, line: number, excerpt: line.trim().slice(0, 160) });
+    };
+    lines.forEach((line, i) => rule.re.test(line) && add(line, i + 1));
+    for (const j of joined) {
+      const reported = [...hits].some((n) => n >= j.line && n <= j.end);
+      if (!reported && rule.re.test(j.text)) add(j.text, j.line);
     }
   }
   return findings;
