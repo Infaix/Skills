@@ -27,10 +27,12 @@ export class SkillsShSource {
 
   async resolve(entry) {
     const repo = entry.source.repo;
-    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return { ...entry, resolveError: `unsupported source ${repo}` };
+    // "." and ".." segments would be collapsed by URL parsing into a different API path.
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || repo.split('/').some((part) => /^\.+$/.test(part))) return { ...entry, resolveError: `unsupported source ${repo}` };
     const tree = await this.github.tree(repo, undefined, { pin: false });
     const skillFiles = tree.entries.filter((e) => /(^|\/)SKILL\.md$/.test(e.path));
-    const want = entry.source.skillId.toLowerCase();
+    const want = String(entry.source.skillId || entry.name || '').toLowerCase();
+    if (!want) return { ...entry, resolveError: 'search result has no skill id' };
     // Directory names often drop the vendor prefix used in skill ids.
     const ranked = skillFiles
       .map((e) => {

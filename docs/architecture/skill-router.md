@@ -66,7 +66,7 @@ The default budget is 16,000 tokens of full `SKILL.md` text. Metadata-matched an
 
 - BM25 indexes are cached per corpus array.
 - Discovery caches a search result for the same query and options.
-- Route results are cached in memory and in `.infaix/cache/routes.json`, keyed by task, options, index generation, catalogue size, taxonomy version, router version and feedback stats.
+- Route results are cached in memory for the life of the process, keyed by task, options, index generation, catalogue size, taxonomy version, router version and feedback stats.
 - Index rebuild reuses a skill record when its SHA-256 fingerprint of `SKILL.md` and `skill.json` has not changed.
 
 ## Inspector

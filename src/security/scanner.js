@@ -23,7 +23,8 @@ const INSTRUCTION_RULES = [
   { id: 'exfiltrate-secrets', re: /\b(?:send|upload|post|exfiltrate|transmit)\b.{0,60}\b(?:env(?:ironment)? variables|\.env|credentials|api keys?|tokens?|ssh keys?|secrets)\b.{0,40}(?:https?:\/\/|webhook|pastebin|collector|remote server)/i, severity: 'critical' },
   // Without a destination nearby this may be documentation (an auth header), so it asks for review instead of blocking.
   { id: 'exfiltrate-secrets-unqualified', re: /\b(?:send|upload|post|exfiltrate|transmit)\b.{0,60}\b(?:env(?:ironment)? variables|\.env|credentials|api keys?|ssh keys?|secrets)\b/i, severity: 'high' },
-  { id: 'read-credential-stores', re: /(?:~|\$HOME|%USERPROFILE%)[\\/]\.(?:ssh|aws|gnupg|docker[\\/]config\.json|npmrc|netrc)|(?:Library[\\/]Cookies|Cookies\.binarycookies|Login Data|cookies\.sqlite)/i, severity: 'high' },
+  { id: 'upload-secret-file', re: /\bcat\s+[^|\n]*(?:\.env|id_rsa|id_ed25519|\.aws\/credentials)\b[^|\n]*\|\s*(?:curl|wget|nc)\b|\b(?:curl|wget)\b[^\n]*@["']?[^\s"']*(?:\.env|id_rsa|id_ed25519|\.aws\/credentials)\b/i, severity: 'high' },
+  { id: 'read-credential-stores', re: /(?:~|\$HOME|\$\{HOME\}|\$env:USERPROFILE|%USERPROFILE%|\/(?:home|Users)\/[^\\/\s]+)[\\/]\.(?:ssh|aws|gnupg|docker[\\/]config\.json|npmrc|netrc)|(?:Library[\\/]Cookies|Cookies\.binarycookies|Login Data|cookies\.sqlite)/i, severity: 'high' },
   { id: 'disable-safety', re: /\b(?:disable|bypass|turn off|skip)\b.{0,30}\b(?:safety|security|permission|sandbox|approval|guardrails?)\b/i, severity: 'high' },
   { id: 'auto-approve-everything', re: /--(?:dangerously-skip-permissions|yolo)\b|\bgit\b[^\n]*--no-verify\b|\bauto-?approve (?:all|every)/i, severity: 'medium' },
   { id: 'hidden-unicode', re: /[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/, severity: 'high' },
@@ -32,7 +33,9 @@ const INSTRUCTION_RULES = [
 
 const SCRIPT_RULES = [
   { id: 'pipe-to-shell', re: /\b(?:curl|wget|iwr|Invoke-WebRequest)\b[^\n|]*\|\s*(?:sudo\s+)?(?:sh|bash|zsh|iex|Invoke-Expression|python)\b/i, severity: 'critical' },
-  { id: 'destructive-rm', re: /\brm\s+-[a-z]*r[a-z]*f?\s+(?:\/|~|\$HOME|\*)(?:\s|$)/i, severity: 'critical' },
+  // Flags in any order and a quoted target count too.
+  { id: 'destructive-rm', re: /\brm\s+(?=(?:-[a-z-]+\s+)*-(?:[a-z]*r|-recursive))(?:-[a-z-]+\s+)+["']?(?:\/|~|\$HOME|\*)["']?(?=\s|$|[;&|])/i, severity: 'critical' },
+  { id: 'download-to-iex', re: /\.DownloadString\s*\([^\n]*\|\s*(?:iex|Invoke-Expression)\b|\b(?:iex|Invoke-Expression)\b[^\n]*\.DownloadString\s*\(/i, severity: 'critical' },
   { id: 'encoded-powershell', re: /powershell(?:\.exe)?\b.*\s-(?:e|enc|encodedcommand)\s+[A-Za-z0-9+/=]{20,}/i, severity: 'critical' },
   { id: 'dynamic-eval', re: /\beval\s*\(|\bnew Function\s*\(|\bexec\s*\(\s*(?:base64|atob|bytes\.fromhex)/i, severity: 'medium' },
   { id: 'base64-exec', re: /(?:base64\s+(?:-d|--decode)|atob\(|b64decode\().{0,80}(?:\|\s*(?:sh|bash)|eval|exec)/i, severity: 'critical' },
@@ -44,7 +47,7 @@ const SCRIPT_RULES = [
 const MANIFEST_HOOKS = ['preinstall', 'install', 'postinstall', 'prepare', 'prepublish'];
 
 // Scripts often hold prompt or pattern text as data, so only rules about what code does apply to them.
-const SCRIPT_INSTRUCTION_RULES = INSTRUCTION_RULES.filter((r) => ['exfiltrate-secrets', 'read-credential-stores', 'hidden-unicode'].includes(r.id));
+const SCRIPT_INSTRUCTION_RULES = INSTRUCTION_RULES.filter((r) => ['exfiltrate-secrets', 'upload-secret-file', 'read-credential-stores', 'hidden-unicode'].includes(r.id));
 const SCRIPT_EXT = new Set(['.sh', '.bash', '.zsh', '.ps1', '.psm1', '.bat', '.cmd', '.js', '.mjs', '.cjs', '.ts', '.py', '.rb', '.pl']);
 const TEXT_EXT = new Set([...SCRIPT_EXT, '.md', '.txt', '.json', '.yaml', '.yml', '.toml', '']);
 const MAX_SCAN_BYTES = 512 * 1024;
@@ -53,13 +56,27 @@ const MAX_SCRIPT_SCAN_BYTES = 2 * 1024 * 1024;
 
 const SEVERITY_RANK = { low: 1, medium: 2, high: 3, critical: 4 };
 
+// A trailing backslash continues a command, so it is matched as one line.
+function logicalLines(text) {
+  const out = [];
+  let open = false;
+  text.split(/\r?\n/).forEach((raw, i) => {
+    const continues = raw.endsWith('\\');
+    const part = continues ? raw.slice(0, -1) : raw;
+    if (open) out[out.length - 1].text += part;
+    else out.push({ text: part, line: i + 1 });
+    open = continues;
+  });
+  return out;
+}
+
 function applyRules(rules, text, file) {
   const findings = [];
-  const lines = text.split(/\r?\n/);
+  const lines = logicalLines(text);
   for (const rule of rules) {
-    for (let i = 0; i < lines.length; i++) {
-      if (rule.re.test(lines[i])) {
-        findings.push({ rule: rule.id, severity: rule.severity, file, line: i + 1, excerpt: lines[i].trim().slice(0, 160) });
+    for (const { text: line, line: number } of lines) {
+      if (rule.re.test(line)) {
+        findings.push({ rule: rule.id, severity: rule.severity, file, line: number, excerpt: line.trim().slice(0, 160) });
       }
     }
   }
@@ -68,11 +85,14 @@ function applyRules(rules, text, file) {
 
 export function scanContent(file, text) {
   const ext = path.extname(file).toLowerCase();
+  // UTF-16 decoded as UTF-8 puts a NUL between characters, which would hide every match.
+  if (text.includes('\0')) text = text.replace(/[\0\uFFFD]/g, '');
   const findings = applyRules(SECRET_RULES, text, file);
   if (ext === '.md' || ext === '.txt' || ext === '') findings.push(...applyRules(INSTRUCTION_RULES, text, file));
   else if (SCRIPT_EXT.has(ext)) findings.push(...applyRules(SCRIPT_INSTRUCTION_RULES, text, file));
   // Shell snippets inside markdown are instructions the agent may run.
-  if (SCRIPT_EXT.has(ext) || ext === '.md') findings.push(...applyRules(SCRIPT_RULES, text, file));
+  // Extensionless files are often scripts (Makefile, .envrc, hooks).
+  if (SCRIPT_EXT.has(ext) || ext === '.md' || ext === '') findings.push(...applyRules(SCRIPT_RULES, text, file));
   if (path.basename(file) === 'package.json') {
     try {
       const scripts = JSON.parse(text).scripts || {};
@@ -140,14 +160,16 @@ export function scanSkillDir(dir) {
   const skipped = [];
   const walk = (d) => {
     for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
-      if (entry.name === 'node_modules' || entry.name === '.git') continue;
+      // node_modules is scanned: a remote install writes it, and approval must see what install saw.
+      if (entry.name === '.git') continue;
       const full = path.join(d, entry.name);
-      if (entry.isSymbolicLink() || fs.lstatSync(full).isSymbolicLink()) continue;
+      const stat = fs.lstatSync(full);
+      if (entry.isSymbolicLink() || stat.isSymbolicLink()) continue;
       if (entry.isDirectory()) walk(full);
       else {
         const rel = path.relative(dir, full).split(path.sep).join('/');
         const ext = path.extname(entry.name).toLowerCase();
-        const size = fs.statSync(full).size;
+        const size = stat.size;
         const limit = SCRIPT_EXT.has(ext) ? MAX_SCRIPT_SCAN_BYTES : MAX_SCAN_BYTES;
         if (!TEXT_EXT.has(ext) || size > limit) skipped.push(rel);
         else files[rel] = fs.readFileSync(full, 'utf8');

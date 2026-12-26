@@ -141,6 +141,7 @@ export class GitHubSource {
       layout: detectSkillLayout(paths),
       skills: results.filter((r) => !r.error),
       errors: results.filter((r) => r.error),
+      truncated: Boolean(tree.truncated),
     };
   }
 

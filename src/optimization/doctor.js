@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { readJson, statePaths } from '../core/paths.js';
-import { hashSkillDir } from '../registry/metadata.js';
+import { readJson } from '../core/paths.js';
 import { scanSkillDir } from '../security/scanner.js';
 import { hostStatus } from '../integrations/hosts.js';
 
@@ -25,17 +24,19 @@ export function runDoctor(eco, { projectDir = process.cwd() } = {}) {
   if (invalid.length) add('metadata', 'error', invalid.map((p) => `${p.id}: ${p.errors.join(', ')}`).join('; '), 'infaix-skills validate');
   else add('metadata', 'ok', 'no metadata errors');
 
-  const lock = readJson(statePaths(root).lock, { skills: {} });
-  const drift = [];
-  for (const [id, entry] of Object.entries(lock.skills || {})) {
-    if (entry.removed || !entry.contentHash) continue;
-    const dir = path.join(root, 'skills', entry.collection, id);
-    if (!fs.existsSync(dir)) drift.push(`${id}: directory missing`);
-    else if (hashSkillDir(dir) !== entry.contentHash) drift.push(`${id}: files changed since install`);
+  try {
+    // Moved and missing skills first: they are rarer than edits and must not hide in "and N more".
+    const weight = (d) => (d.missing ? 0 : d.moved ? 1 : 2);
+    const drift = eco.manager
+      .drift()
+      .sort((a, b) => weight(a) - weight(b))
+      .map((d) => `${d.id}: ${d.missing ? 'directory missing' : d.moved ? `moved ${d.moved.from} -> ${d.moved.to} outside the manager` : 'files changed since install'}`);
+    const shown = drift.slice(0, 5).join('; ') + (drift.length > 5 ? `; and ${drift.length - 5} more` : '');
+    if (drift.length) add('lockfile', 'warn', `${drift.length} drifted from the lockfile (update will refuse edited ones): ${shown}`, 'infaix-skills relock --all to review, then relock <id> --yes to keep edits, or rollback <id>');
+    else add('lockfile', 'ok', 'installed files match the lockfile');
+  } catch (err) {
+    add('lockfile', 'error', err.message);
   }
-  const shown = drift.slice(0, 5).join('; ') + (drift.length > 5 ? `; and ${drift.length - 5} more` : '');
-  if (drift.length) add('lockfile', 'warn', `${drift.length} drifted from the lockfile (update will refuse them): ${shown}`, 'review the files, then infaix-skills update <id> --force or rollback <id>');
-  else add('lockfile', 'ok', 'installed files match the lockfile');
 
   const blocked = [];
   let review = 0;

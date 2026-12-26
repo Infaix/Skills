@@ -42,7 +42,7 @@ export async function runBenchmark({ root = REPO_ROOT, tasks } = {}) {
   }
   const avg = (k) => Math.round(perTask.reduce((s, x) => s + x[k], 0) / (perTask.length || 1));
   const selectiveAvg = avg('selective');
-  const pct = (a, b) => Number(((1 - a / b) * 100).toFixed(2));
+  const pct = (a, b) => (b ? Number(((1 - a / b) * 100).toFixed(2)) : null);
 
   return {
     tasks: perTask.length,

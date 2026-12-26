@@ -15,11 +15,13 @@ export function normalize(text) {
 
 // Light suffix stripping; enough to match "tests"/"testing"/"tested".
 export function stem(word) {
-  if (word.length <= 4) return word.replace(/s$/, '');
-  return word
-    .replace(/(ies)$/, 'y')
-    .replace(/(ing|ed|es|s)$/, '')
-    .replace(/(ation)$/, 'ate');
+  if (word.length <= 4) return word.replace(/(?<!s)s$/, '');
+  // Only a sibilant plural drops "es": "crashes" -> "crash", but "files" -> "file".
+  const out = /ies$/.test(word)
+    ? word.replace(/ies$/, 'y')
+    : word.replace(/(ing|ed|(?<=ss|x|z|ch|sh)es|(?<!s)s)$/, '');
+  // Four letters before "ation" keeps "station" apart from "state".
+  return out.replace(/(?<=[a-z]{4})ation$/, 'ate');
 }
 
 export function tokenize(text, { keepStopwords = false } = {}) {
@@ -30,12 +32,22 @@ export function tokenize(text, { keepStopwords = false } = {}) {
     .map(stem);
 }
 
-export function containsPhrase(normalizedText, phrase) {
+// Routing tests the same few thousand phrases against every task, so each is compiled once.
+const PHRASES = new Map();
+
+function phrasePattern(phrase) {
+  let re = PHRASES.get(phrase);
+  if (re !== undefined) return re;
   const p = normalize(phrase).trim();
-  if (!p) return false;
-  if (p.includes(' ')) return normalizedText.includes(` ${p} `) || normalizedText.includes(` ${p}`);
-  const re = new RegExp(`(^|[\\s\\-])${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(s|es|ing|ed)?(?=$|[\\s\\-.,])`);
-  return re.test(normalizedText);
+  // Plurals and verb endings may follow, but "code review" must not match "code reviewer".
+  re = p ? new RegExp(`(^|[\\s\\-])${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(s|es|(?<=e)d|ed|ing)?(?=$|[\\s\\-.,])`) : null;
+  PHRASES.set(phrase, re);
+  return re;
+}
+
+export function containsPhrase(normalizedText, phrase) {
+  const re = phrasePattern(phrase);
+  return re !== null && re.test(normalizedText);
 }
 
 export function jaccard(a, b) {

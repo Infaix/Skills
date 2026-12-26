@@ -38,8 +38,13 @@ export async function refreshCatalog({ root, github, repos, log = () => {} }) {
         errors: h.errors.length,
         harvestedAt: new Date().toISOString(),
       };
-      skills = skills.filter((s) => s.source?.repo !== target.repo).concat(h.skills.map((s) => normalizeCatalogSkill({ ...s, pushedAt: h.pushedAt })));
-      log(`  ${h.skills.length} skills, ${h.errors.length} errors`);
+      // A failed fetch or a truncated listing does not mean a skill was removed.
+      const failed = new Set(h.errors.map((e) => e.path && path.posix.dirname(e.path)));
+      const fresh = h.skills.map((s) => normalizeCatalogSkill({ ...s, pushedAt: h.pushedAt }));
+      const freshIds = new Set(fresh.map((s) => s.id));
+      const keep = (s) => s.source?.repo !== target.repo || (!freshIds.has(s.id) && (h.truncated || failed.has(s.source.path)));
+      skills = skills.filter(keep).concat(fresh);
+      log(`  ${h.skills.length} skills, ${h.errors.length} errors${h.truncated ? ' (tree listing truncated; unlisted entries kept)' : ''}`);
     } catch (err) {
       repositories[target.repo] = { ...(repositories[target.repo] || {}), error: String(err.message || err) };
       log(`  failed: ${err.message || err}; keeping previous catalogue entries`);

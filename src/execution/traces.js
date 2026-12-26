@@ -1,7 +1,7 @@
 function lastUserText(record) {
   const messages = record.messages || record.turns || [];
   for (let i = messages.length - 1; i >= 0; i--) {
-    const msg = messages[i];
+    const msg = messages[i] || {};
     const role = msg.role || msg.author;
     if (role === 'user' || role === 'human') return msg.content || msg.text || msg.prompt || '';
   }
@@ -14,13 +14,20 @@ export function parseTraceRecords(raw) {
   try {
     const data = JSON.parse(text);
     if (Array.isArray(data)) return data;
-    return data.traces || data.runs || data.events || data.sessions || [data];
+    const list = data.traces || data.runs || data.events || data.sessions;
+    return Array.isArray(list) ? list : [data];
   } catch {
-    return text
-      .split(/\r?\n/)
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .map((line) => JSON.parse(line));
+    const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    // A torn or corrupt line costs that record only; a file with no JSON at all is still an error.
+    const records = lines.flatMap((line) => {
+      try {
+        return [JSON.parse(line)];
+      } catch {
+        return [];
+      }
+    });
+    if (!records.length) throw new Error('No JSON trace records found');
+    return records;
   }
 }
 
@@ -32,7 +39,7 @@ export function traceToFeedback(record, { host } = {}) {
   return {
     task: String(task),
     skills: Array.isArray(skills) ? skills : [skills],
-    succeeded: Boolean(record.succeeded ?? record.success ?? record.ok ?? record.passed),
+    succeeded: record.succeeded ?? record.success ?? record.ok ?? record.passed ?? null,
     useful: record.useful ?? null,
     followed: record.followed ?? null,
     testsPassed: record.testsPassed ?? record.tests_passed ?? null,

@@ -95,7 +95,14 @@ export class SkillBenchmark {
           } catch (err) {
             r = { error: String(err.message || err) };
           }
-          const checks = runChecks(task, workdir, runCommand);
+          r ||= { error: 'runner returned no result' };
+          let checks;
+          try {
+            checks = runChecks(task, workdir, runCommand);
+          } catch (err) {
+            checks = { checksPassed: null, manual: false };
+            r = { ...r, error: r.error || `check failed to run: ${err.message || err}` };
+          }
           runs.push({
             task: task.id,
             condition,
@@ -196,8 +203,12 @@ export class SkillBenchmark {
   latestBySkill() {
     if (!fs.existsSync(this.dir)) return {};
     const out = {};
-    for (const f of fs.readdirSync(this.dir).filter((n) => n.endsWith('.json')).sort()) {
-      const r = readJson(path.join(this.dir, f), null);
+    const results = fs
+      .readdirSync(this.dir)
+      .filter((n) => n.endsWith('.json'))
+      .map((f) => readJson(path.join(this.dir, f), null))
+      .sort((a, b) => String(a?.at || '').localeCompare(String(b?.at || '')));
+    for (const r of results) {
       if (r?.skill) out[r.skill] = { verdict: r.comparison?.verdict, at: r.at, conflicts: r.comparison?.conflicts || [] };
     }
     return out;

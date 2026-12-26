@@ -127,7 +127,9 @@ The lockfile records the source, ref, commit and content hash.
 
 ## Execution feedback (`src/execution/feedback.js`)
 
-Outcomes are appended to `.infaix/feedback.jsonl`: success, usefulness, whether instructions were followed, tests passed, unnecessary skills and better alternatives. A skill enters the review queue after at least 5 runs with a success rate below 50%, or when it was marked unnecessary in most runs. The store never edits skills.
+Outcomes are appended to `.infaix/feedback.jsonl`: success, usefulness, whether instructions were followed, tests passed, unnecessary skills and better alternatives. A skill enters the review queue after at least 5 runs with a success rate below 50%, or when it was marked unnecessary in most runs. An outcome nobody stated is stored as unknown and never affects ranking or review. The store never edits skills.
+
+To record which skills each Claude Code session loaded, opt in by adding a `SessionEnd` hook that runs `node <repo>/src/integrations/feedback-hook.js`. It stores the first prompt (up to 300 characters) locally.
 
 ## Workflows (`src/workflows`, `workflows/`)
 

@@ -1,7 +1,9 @@
 // Flags that never take a value, so they cannot swallow the next positional argument.
-const BOOLEAN_FLAGS = new Set(['all', 'allow-dirty', 'allow-partial', 'accept-licence', 'enable', 'exhaustive', 'experimental', 'force', 'help', 'inspect', 'json', 'load', 'offline', 'one-off']);
+const BOOLEAN_FLAGS = new Set(['all', 'allow-dirty', 'allow-partial', 'accept-licence', 'yes', 'enable', 'exhaustive', 'experimental', 'force', 'help', 'inspect', 'json', 'load', 'offline', 'one-off']);
 // Flags that may be followed by an explicit true/false.
 const OPTIONAL_BOOLEAN = new Set(['success', 'useful', 'followed', 'tests-passed']);
+// A bare one of these would read as `true` and silently become 1 or be ignored.
+const VALUE_FLAGS = new Set(['budget', 'limit', 'port', 'project', 'root', 'dir', 'repetitions', 'runs', 'runner']);
 const BOOLEAN_WORD = /^(true|false|yes|no)$/i;
 
 export function parseArgs(argv) {
@@ -27,7 +29,8 @@ export function parseArgs(argv) {
     if (takesNext) {
       args[key] = next;
       i++;
-    } else args[key] = true;
+    } else if (VALUE_FLAGS.has(key) && !isSwitch) throw new Error(`--${key} needs a value`);
+    else args[key] = true;
   }
   return args;
 }

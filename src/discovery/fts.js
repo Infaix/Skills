@@ -106,7 +106,8 @@ function openPersistent(mod, file, texts, fingerprint) {
 
 /**
  * Optional FTS5 candidate retrieval. Ranking still goes through BM25 so
- * coverage semantics stay stable. Returns null when SQLite FTS5 is unavailable.
+ * coverage semantics stay stable. Returns null when SQLite FTS5 is unavailable
+ * or the query has no indexable term, so the caller searches the whole corpus.
  *
  * With `cacheFile`, the index is kept on disk and reused by later processes
  * while the corpus fingerprint is unchanged; otherwise it lives in memory for
@@ -130,7 +131,7 @@ export async function ftsCandidates(docs, query, { limit = 40, cacheFile } = {})
     indexes.set(docs, index);
   }
   const match = ftsQuery(query);
-  if (!match) return [];
+  if (!match) return null;
   try {
     return index.search.all(match, limit).map((row) => docs[Number(row.rowid) - 1]).filter(Boolean);
   } catch {

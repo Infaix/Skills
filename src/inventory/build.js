@@ -97,7 +97,8 @@ export function buildFromClones({ root, clonesDir, linksFile }) {
     let tree = [];
     try {
       commit = git(repoDir, ['rev-parse', 'HEAD']);
-      tree = git(repoDir, ['ls-tree', '-r', '--name-only', 'HEAD']).split(/\r?\n/).filter(Boolean);
+      // -z: without it git quotes non-ASCII paths and their SKILL.md is skipped.
+      tree = git(repoDir, ['ls-tree', '-r', '-z', '--name-only', 'HEAD']).split('\0').filter(Boolean);
     } catch {
       tree = walkSkills(repoDir);
     }
@@ -330,7 +331,7 @@ export function buildFromClones({ root, clonesDir, linksFile }) {
       ref: 'main',
       commit: repo.commit,
       license: repo.license,
-      skills: catalogAdds.filter((s) => s.source.repo === repo.repo).length,
+      skills: catalogSkills.filter((s) => s.source?.repo === repo.repo).length,
       harvestedAt: inventory.generatedAt,
       method: 'local-sparse-clone',
     };

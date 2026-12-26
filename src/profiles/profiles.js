@@ -28,7 +28,8 @@ export function activeProfileId(root, projectDir) {
 export function setActiveProfile(root, projectDir, id, { project = false } = {}) {
   getProfile(root, id);
   const file = project ? path.join(projectDir, '.infaix', 'profile.json') : path.join(statePaths(root).base, 'profile.json');
-  writeJson(file, { profile: id, updatedAt: new Date().toISOString() });
+  // Keep other keys: pins live in this file too.
+  writeJson(file, { ...readJson(file, {}), profile: id, updatedAt: new Date().toISOString() });
   return { profile: id, file };
 }
 

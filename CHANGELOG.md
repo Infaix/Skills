@@ -6,6 +6,21 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### 2026-12-27
+
+- Added: `relock <id>` shows local edits to an installed skill, and `--yes` accepts them into the lockfile. It is a dry run by default, refuses blocked scans and hand-made promotions, and backs up the lockfile.
+- Added: `gaps` lists tasks no skill matched. They are logged in `.infaix/gaps.jsonl` with secrets redacted; `INFAIX_GAP_LOG=0` turns this off.
+- Added: an opt-in Claude Code `SessionEnd` hook (`src/integrations/feedback-hook.js`) that records the first prompt and the skills loaded, with outcome unknown.
+- Changed: feedback without a stated result is stored as unknown and does not affect ranking. It used to count as a failure.
+- Changed: `worktrees-clean` keeps worktrees holding uncommitted or unmerged work. It used to force-delete them.
+- Changed: the routing benchmark's recall@k now looks only at the first k skills, so recall@1 reads 0.905 instead of 0.984 for the same routing.
+- Changed: catalogue search prefers strong matches over long descriptions that happen to contain every query word. The router skill is about 9% shorter.
+- Fixed: routing understands symptom wording ("stutters", "failing login test", "inject SQL"); confidence ignored the chosen skill's score when a dependency came first; dependencies could load after the skill needing them.
+- Changed: route results are cached in memory only; writing the disk cache cost more than it saved.
+- Fixed: a failed reinstall, rollback or move could lose a skill; a corrupt lockfile was overwritten as empty; JSON state files are now written atomically.
+- Fixed: catalogue refresh dropped skills after a failed fetch; search synonyms never matched stemmed words; quoted frontmatter values kept their escape characters.
+- Security: an upstream `generated: true` skipped the licence check; fork, reinstall and rollback bypassed revocation; the scanner missed UTF-16 files, split commands, `node_modules` and extensionless scripts.
+
 ### 2026-12-22
 
 - Added: when the router picks nothing, it offers up to three "possibly relevant" skills for the agent to judge. Nothing is loaded, and messages under five words get no list.

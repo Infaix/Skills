@@ -3,10 +3,15 @@ import path from 'node:path';
 import { readJson } from '../core/paths.js';
 import { extractCapabilities, isTrivialTask, loadTaxonomy } from '../router/capabilities.js';
 
+// Keyword must start a word: "test" matches "tests", "fix" does not match "prefix".
+function startsWord(text, word) {
+  return new RegExp(`(?<![a-z0-9])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(text);
+}
+
 function stageApplies(stage, task, taskCaps) {
   if (!stage.when) return true;
   const text = String(task || '').toLowerCase();
-  if (stage.when.keywords?.length && !stage.when.keywords.some((k) => text.includes(String(k).toLowerCase()))) return false;
+  if (stage.when.keywords?.length && !stage.when.keywords.some((k) => startsWord(text, String(k).toLowerCase()))) return false;
   if (stage.when.capabilities?.length && !stage.when.capabilities.some((c) => taskCaps.some((cap) => cap.id === c))) return false;
   return true;
 }
@@ -154,7 +159,8 @@ export class FileOwnership {
   }
 
   static overlaps(a, b) {
-    const norm = (p) => p.replace(/\\/g, '/').replace(/\/\*\*$|\/\*$/, '').replace(/\/$/, '');
+    const fold = process.platform === 'win32' || process.platform === 'darwin';
+    const norm = (p) => (fold ? p.toLowerCase() : p).replace(/\\/g, '/').replace(/\/\*\*$|\/\*$/, '').replace(/\/$/, '');
     const x = norm(a);
     const y = norm(b);
     return x === y || x.startsWith(`${y}/`) || y.startsWith(`${x}/`);
@@ -189,6 +195,7 @@ export class FileOwnership {
 export class LoopController {
   constructor({ maxIterations = 5, noProgressLimit = 2, budgetTokens = Infinity } = {}) {
     if (!Number.isFinite(maxIterations) || maxIterations < 1) throw new Error('maxIterations must be a positive finite number');
+    if (!(noProgressLimit >= 1)) throw new Error('noProgressLimit must be at least 1');
     this.maxIterations = maxIterations;
     this.noProgressLimit = noProgressLimit;
     this.budgetTokens = budgetTokens;

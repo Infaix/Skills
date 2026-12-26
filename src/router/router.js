@@ -135,7 +135,7 @@ export class SkillRouter {
 
     this.registry.load();
     const disabledSet = new Set([...disabled, ...readDisabled(this.registry.root)]);
-    const revoked = new Set(Object.entries(readJson(statePaths(this.registry.root).lock, { skills: {} }).skills || {}).filter(([, entry]) => entry.revoked).map(([id]) => id));
+    const revoked = new Set(Object.entries(readJson(statePaths(this.registry.root).lock, { skills: {} }).skills || {}).filter(([, entry]) => entry?.revoked).map(([id]) => id));
     for (const id of revoked) disabledSet.add(id);
     const profileName = profileId || activeProfileId(this.registry.root, projectDir);
     const profile = profileName ? getProfile(this.registry.root, profileName) : null;
@@ -157,10 +157,11 @@ export class SkillRouter {
       minScore,
       requiredCapabilities,
       inspect,
+      ambiguityGap,
       index: this.registry.index?.generatedAt,
       catalog: this.discovery.catalog().length,
       taxonomy: this.taxonomy.version || 1,
-      router: 5,
+      router: 6,
       feedback: this.feedback?.stats ? JSON.stringify(this.feedback.stats()) : null,
     });
     if (cache && !load && !userSelected.length) {
@@ -265,6 +266,7 @@ export class SkillRouter {
         .some((s) => allowed.has(s.trust) && metadataGated(s) && !disabledSet.has(s.id) && !revoked.has(s.id) && matchesRoutingMetadata(s, task));
     if (!userSelected.length && isTrivialTask(task, this.taxonomy) && !triggersSkill()) {
       trivial = true;
+      result.trivial = true; // callers must not log it as a gap
       result.reason = 'Trivial task; base agent capabilities are sufficient.';
       result.outcome = 'NO_ROUTE';
       return finish();
@@ -306,7 +308,8 @@ export class SkillRouter {
     for (const skill of this.registry.all()) {
       if (!allowed.has(skill.trust) || disabledSet.has(skill.id) || revoked.has(skill.id)) continue;
       if (!metadataGated(skill)) continue;
-      if (namedTrusted.includes(skill.id) || matchesRoutingMetadata(skill, task)) metadataMatched.push(skill.id);
+      // A negative trigger beats a trigger phrase; only naming the skill (or selecting it) overrides it.
+      if (namedTrusted.includes(skill.id) || (matchesRoutingMetadata(skill, task) && !negativeHit(skill, task))) metadataMatched.push(skill.id);
     }
 
     const forced = [];
@@ -352,8 +355,13 @@ export class SkillRouter {
     evaluations = new Map();
     for (const s of pool) {
       const blocked = negativeHit(s, task);
-      if (blocked) {
+      if (blocked && !forcedIds.has(s.id)) {
         result.rejected.push({ id: s.id, reason: `negative trigger: ${blocked}` });
+        continue;
+      }
+      // A text match alone can never be selected, so it is not scored or ranked.
+      if (!forcedIds.has(s.id) && !s.capabilities.some((c) => required.includes(c))) {
+        result.rejected.push({ id: s.id, reason: 'covers no required capability' });
         continue;
       }
       const ev = evaluateSkill(s, {
@@ -423,7 +431,7 @@ export class SkillRouter {
     result.conflicts.push(...deps.conflicts);
     result.dependencies = [...depOrder.map((d) => ({ id: d.id, requiredBy: chosen.filter((c) => c.dependencies.includes(d.id)).map((c) => c.id) })), ...missing.map((m) => ({ ...m, missing: true }))];
 
-    const finalSet = [...depOrder, ...chosen];
+    const finalSet = deps.sorted;
     result.selected = finalSet.map((meta) => {
       const ev = evaluations.get(meta.id);
       return {
@@ -459,7 +467,9 @@ export class SkillRouter {
     } else if (result.selected.length) {
       result.outcome = 'ROUTE';
       result.reason = `Selected ${result.selected.length} skill(s) covering ${[...covered].join(', ')}.`;
-      const top = result.selected[0]?.score ?? 0.5;
+      // Dependencies come first in `selected` and carry no score.
+      const scores = result.selected.map((s) => s.score).filter((s) => s != null);
+      const top = scores.length ? Math.max(...scores) : 0.5;
       result.confidence = Number(Math.min(1, top * (result.uncovered.length ? 0.7 : 1)).toFixed(3));
     } else {
       result.outcome = 'NO_ROUTE';

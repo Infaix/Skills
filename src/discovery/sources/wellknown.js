@@ -22,14 +22,15 @@ export class WellKnownSource {
         try {
           index = await this.http.get(url, { json: true });
           indexUrl = url;
-          break;
+          if (Array.isArray(index?.skills)) break;
         } catch {
           index = null;
         }
       }
       if (!index || !Array.isArray(index.skills)) continue;
       for (const skill of index.skills) {
-        if (!skill?.name) continue;
+        // The name becomes part of the skill id, so it must not look like a path.
+        if (typeof skill?.name !== 'string' || !skill.name || /[\\/]|\.\./.test(skill.name)) continue;
         const meta = {
           id: `${origin}/${skill.name}`,
           name: skill.name,

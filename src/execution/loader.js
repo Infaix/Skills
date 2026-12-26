@@ -55,7 +55,7 @@ export class SkillLoader {
       const { body } = parseFrontmatter(fs.readFileSync(path.join(backup, 'SKILL.md'), 'utf8'));
       return { id, version: pin.version, content: body.trim(), executes: false, pinned: true };
     }
-    if (ref) return this.registry.loadReference(id, ref);
+    if (ref) return { ...this.registry.loadReference(id, ref), executes: false };
     const loaded = this.registry.loadFull(id);
     return { ...loaded, executes: false };
   }

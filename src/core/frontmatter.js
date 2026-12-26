@@ -6,7 +6,13 @@ const FRONTMATTER_RE = /^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\
 
 const unquote = (value) => {
   const m = value.match(/^(["'])([\s\S]*)\1$/);
-  return m ? m[2] : value;
+  if (!m) return value;
+  if (m[1] === "'") return m[2].replace(/''/g, "'");
+  try {
+    return JSON.parse(value); // decodes \" \\ \n, which stringifyFrontmatter writes
+  } catch {
+    return m[2]; // hand-written, for example a Windows path with single backslashes
+  }
 };
 
 const parseScalar = (raw) => {
@@ -21,7 +27,8 @@ const parseScalar = (raw) => {
   }
   if (value === 'true') return true;
   if (value === 'false') return false;
-  if (/^-?\d+(\.\d+)?$/.test(value)) return Number(value);
+  // "1.10", "2.0" and "007" stay strings: converting them would change what was written.
+  if (/^-?(0|[1-9]\d*)(\.\d*[1-9])?$/.test(value)) return Number(value);
   return unquote(value);
 };
 
@@ -81,6 +88,8 @@ export function parseFrontmatter(text) {
       data[key] = readBlock(0, rest.startsWith('>'));
     } else if (rest === '' && i < lines.length && indentOf(lines[i]) > 0) {
       data[key] = readNested(0);
+    } else if (rest === '' && i < lines.length && lines[i].startsWith('- ')) {
+      data[key] = readNested(-1);
     } else {
       let value = rest;
       // Quoted value that continues on following indented lines.
@@ -106,7 +115,7 @@ export function stringifyFrontmatter(data) {
   const fmt = (v) => {
     if (Array.isArray(v)) return `[${v.map((x) => JSON.stringify(String(x))).join(', ')}]`;
     const s = String(v);
-    return /[:#\n"'{}[\],&*!|>%@`]/.test(s) || s !== s.trim() ? JSON.stringify(s) : s;
+    return /[:#\n"'{}[\],&*!|>%@`]/.test(s) || s !== s.trim() || (typeof v === 'string' && typeof parseScalar(s) !== 'string') || /^[-?] /.test(s) ? JSON.stringify(s) : s;
   };
   const out = ['---'];
   for (const [key, value] of Object.entries(data)) {

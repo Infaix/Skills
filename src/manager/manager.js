@@ -1,8 +1,9 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseFrontmatter } from '../core/frontmatter.js';
 import { COLLECTIONS } from '../core/schema.js';
-import { readJson, writeJson, statePaths } from '../core/paths.js';
+import { readJson, renameWithRetry as rename, statePaths, writeJson } from '../core/paths.js';
 import { checkLicence, isTextFile, scanFiles, scanSkillDir } from '../security/scanner.js';
 import { assertNoSymlinks } from '../security/symlinks.js';
 import { logSecurityEvent } from '../security/events.js';
@@ -23,6 +24,35 @@ function skillId(...candidates) {
     if (id) return id;
   }
   throw new Error(`Cannot derive a skill id from ${JSON.stringify(candidates.filter(Boolean))}; pass --as <name>.`);
+}
+
+// How much a collection is trusted; relock never lets a hand-moved skill gain trust.
+const TRUST_RANK = { quarantine: 0, experimental: 1, 'third-party': 2, community: 2, official: 3 };
+
+function discard(dir) {
+  try {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+  } catch {
+    // A leftover under .infaix/staging is harmless; failing a finished operation is not.
+  }
+}
+
+// Per-file hashes, so a later relock can name what changed. Same files as hashSkillDir.
+function fileHashes(dir, prefix = '', out = {}) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.name === 'node_modules' || e.name === '.git') continue;
+    const rel = prefix ? `${prefix}/${e.name}` : e.name;
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) fileHashes(full, rel, out);
+    else out[rel] = crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');
+  }
+  return out;
+}
+
+function stamp(entry, dir) {
+  entry.contentHash = hashSkillDir(dir);
+  entry.files = fileHashes(dir);
+  return entry;
 }
 
 function assertPartialAllowed({ omitted = [], truncated = false }, allowPartial) {
@@ -55,20 +85,56 @@ export class SkillManager {
     this.state = statePaths(this.root);
   }
 
+  // A missing lockfile is empty; an unreadable one must not be overwritten with an empty one.
   lock() {
-    return readJson(this.state.lock, { version: 1, skills: {} });
+    if (!fs.existsSync(this.state.lock)) return { version: 1, skills: {} };
+    const lock = readJson(this.state.lock, null);
+    if (!lock?.skills) throw new Error(`${this.state.lock} is corrupt; restore it from ${path.join(this.state.backups, '_lockfile')} or version control before changing skills.`);
+    return lock;
   }
 
   saveLock(lock) {
     writeJson(this.state.lock, lock);
   }
 
+  // Builds the new copy aside and swaps it in with renames, so a failed or locked
+  // write leaves the installed copy as it was. No `dest` means remove.
+  replaceDir(oldDir, dest, build) {
+    const staging = path.join(this.state.base, 'staging', crypto.randomBytes(8).toString('hex'));
+    const aside = `${staging}.old`;
+    fs.mkdirSync(path.dirname(staging), { recursive: true });
+    try {
+      if (dest) build(staging);
+      if (oldDir) rename(oldDir, aside);
+      try {
+        if (dest) this.renameInto(staging, dest);
+      } catch (err) {
+        if (oldDir) rename(aside, oldDir);
+        throw err;
+      }
+    } finally {
+      discard(staging);
+    }
+    discard(aside);
+  }
+
+  renameInto(from, dest) {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    if (fs.existsSync(dest)) {
+      if (fs.readdirSync(dest).length) throw new Error(`${dest} already exists; remove or rename it first.`);
+      fs.rmdirSync(dest);
+    }
+    rename(from, dest);
+  }
+
   collectionDir(collection) {
-    if (!(collection in COLLECTIONS)) throw new Error(`Unknown collection "${collection}"`);
+    if (!Object.hasOwn(COLLECTIONS, collection)) throw new Error(`Unknown collection "${collection}"`);
     return path.join(this.root, 'skills', collection);
   }
 
   locate(id) {
+    // An id is one directory name; anything else could reach outside the collections.
+    if (typeof id !== 'string' || !id || id === '.' || id === '..' || /[\\/]/.test(id)) return null;
     for (const collection of Object.keys(COLLECTIONS)) {
       const dir = path.join(this.collectionDir(collection), id);
       if (fs.existsSync(path.join(dir, 'SKILL.md'))) return { collection, dir };
@@ -169,12 +235,18 @@ export class SkillManager {
     } catch {
       upstreamMeta = {};
     }
+    // Only the generator and approve may set these; upstream could otherwise skip review.
+    delete upstreamMeta.generated;
+    delete upstreamMeta.licenceAcceptance;
     const licenceId = fm.license || upstreamMeta.license || source.repoLicense || null;
     const licence = checkLicence(licenceId);
     const target = scan.verdict === 'block' ? 'quarantine' : collection;
     if (target !== 'quarantine' && (scan.verdict !== 'pass' || !licence.compatible)) {
       throw new Error(`Direct install into "${collection}" requires a passing scan and compatible licence (scan: ${scan.verdict}, licence: ${licence.status}). Install to quarantine and approve after review.`);
     }
+
+    const prior = this.lock().skills[id];
+    if (prior?.revoked && target !== 'quarantine') throw new Error(`Skill "${id}" is revoked; it can only be reinstalled into quarantine.`);
 
     const sidecar = {
       ...upstreamMeta,
@@ -186,14 +258,14 @@ export class SkillManager {
     const dir = path.join(this.collectionDir(target), id);
     // A forced reinstall keeps the replaced copy as a backup in the lock history.
     const replaced = existing ? this.backup(id) : null;
-    if (existing) this.removeDir(id);
-    fs.mkdirSync(dir, { recursive: true });
-    this.writeFiles(dir, { ...files, 'skill.json': `${JSON.stringify(sidecar, null, 2)}\n` });
+    this.replaceDir(existing?.dir, dir, (staging) => this.writeFiles(staging, { ...files, 'skill.json': `${JSON.stringify(sidecar, null, 2)}\n` }));
 
     const lock = this.lock();
     const history = [...(lock.skills[id]?.history || [])];
     if (replaced) history.push({ version: replaced.version, collection: replaced.collection, backup: replaced.dest, at: new Date().toISOString(), action: 'force-install' });
-    lock.skills[id] = { collection: target, version: sidecar.version, source: sidecar.source, commit: sidecar.source.commit || null, contentHash: hashSkillDir(dir), pinned: false, installedAt: sidecar.source.fetchedAt, scan: scan.verdict, licence: licence.status, history };
+    lock.skills[id] = { collection: target, version: sidecar.version, source: sidecar.source, commit: sidecar.source.commit || null, pinned: false, installedAt: sidecar.source.fetchedAt, scan: scan.verdict, licence: licence.status, history };
+    if (prior?.revoked) Object.assign(lock.skills[id], { revoked: true, revokeReason: prior.revokeReason, revokedAt: prior.revokedAt });
+    stamp(lock.skills[id], dir);
     this.saveLock(lock);
     this.registry.rebuild();
     return { id, collection: target, scan, licence, scripts: scan.scripts, note: target === 'quarantine' ? 'Quarantined: run `infaix-skills approve` after review.' : undefined };
@@ -203,7 +275,7 @@ export class SkillManager {
     const loc = this.locate(id);
     if (!loc) throw new Error(`Skill "${id}" not installed`);
     if (!['quarantine', 'experimental'].includes(loc.collection)) throw new Error(`Skill "${id}" is already in "${loc.collection}"`);
-    if (this.lock().skills[id]?.revoked) throw new Error(`Skill "${id}" is revoked; clear the revocation before approval.`);
+    if (this.lock().skills[id]?.revoked) throw new Error(`Skill "${id}" is revoked; remove "revoked" from its entry in ${this.state.lock} before approval.`);
     const scan = scanSkillDir(loc.dir);
     if (scan.verdict === 'block') {
       logSecurityEvent(this.root, { type: 'approve-blocked', id, findings: scan.findings.filter((f) => f.severity === 'critical').map((f) => f.rule) });
@@ -218,6 +290,11 @@ export class SkillManager {
       writeJson(path.join(loc.dir, 'skill.json'), { ...meta, licenceAcceptance: { by, at: new Date().toISOString(), licence: meta.license || null } });
     }
     this.move(id, dest);
+    // The reviewed copy, including any licence acceptance, is what the lock now describes.
+    const lock = this.lock();
+    stamp(lock.skills[id], this.locate(id).dir);
+    lock.skills[id].scan = scan.verdict;
+    this.saveLock(lock);
     fs.mkdirSync(path.dirname(this.state.approvals), { recursive: true });
     fs.appendFileSync(this.state.approvals, `${JSON.stringify({ at: new Date().toISOString(), id, from: loc.collection, to: dest, by, scan: scan.verdict, findings: scan.findings.length })}\n`);
     logSecurityEvent(this.root, { type: 'approve', id, from: loc.collection, to: dest, by, scan: scan.verdict });
@@ -227,10 +304,8 @@ export class SkillManager {
   move(id, collection) {
     const loc = this.locate(id);
     const dest = path.join(this.collectionDir(collection), id);
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.cpSync(loc.dir, dest, { recursive: true });
-    fs.rmSync(loc.dir, { recursive: true, force: true });
-    const lock = this.lock();
+    const lock = this.lock(); // read first: a corrupt lockfile must fail before files move
+    if (loc.dir !== dest) this.renameInto(loc.dir, dest);
     if (lock.skills[id]) lock.skills[id].collection = collection;
     else lock.skills[id] = { collection, version: readJson(path.join(dest, 'skill.json'), {}).version, history: [] };
     this.saveLock(lock);
@@ -267,16 +342,16 @@ export class SkillManager {
 
   removeDir(id) {
     const loc = this.locate(id);
-    if (loc) fs.rmSync(loc.dir, { recursive: true, force: true });
+    if (loc) this.replaceDir(loc.dir, null);
   }
 
   uninstall(id) {
     const loc = this.locate(id);
     if (!loc) throw new Error(`Skill "${id}" not installed`);
     if (loc.collection === 'official') throw new Error('Official skills cannot be uninstalled; disable them per project instead.');
+    const lock = this.lock(); // before removal, so a corrupt lockfile leaves the skill in place
     const backup = this.backup(id);
     this.removeDir(id);
-    const lock = this.lock();
     const entry = lock.skills[id] || { history: [] };
     entry.history = [...(entry.history || []), { version: backup.version, collection: backup.collection, backup: backup.dest, at: new Date().toISOString(), action: 'uninstall' }];
     entry.removed = true;
@@ -312,7 +387,7 @@ export class SkillManager {
     if (entry.source?.type !== 'github') throw new Error('Only GitHub-sourced skills can be updated remotely');
     const currentHash = hashSkillDir(loc.dir);
     if (entry.contentHash && currentHash !== entry.contentHash && !force) {
-      throw new Error(`Skill "${id}" content hash mismatch: installed files changed since the lock was written.`);
+      throw new Error(`Skill "${id}" content hash mismatch: installed files changed since the lock was written. Review with \`infaix-skills relock ${id}\`.`);
     }
     const requested = ref || entry.source?.ref;
     const fetched = await this.fetch({ type: 'github', repo: entry.source.repo, path: entry.source.path, ref: requested });
@@ -338,19 +413,16 @@ export class SkillManager {
     const sidecar = { ...prev, version, source: { ...source, fetchedAt: new Date().toISOString(), originalName: fm.name || null } };
 
     const backup = this.backup(id);
-    this.removeDir(id);
     const dir = path.join(this.collectionDir(target), id);
     try {
-      fs.mkdirSync(dir, { recursive: true });
-      this.writeFiles(dir, { ...files, 'skill.json': `${JSON.stringify(sidecar, null, 2)}\n` });
+      this.replaceDir(loc.dir, dir, (staging) => this.writeFiles(staging, { ...files, 'skill.json': `${JSON.stringify(sidecar, null, 2)}\n` }));
     } catch (err) {
-      fs.rmSync(dir, { recursive: true, force: true });
-      fs.cpSync(backup.dest, loc.dir, { recursive: true });
       throw new Error(`Update of "${id}" failed and the previous version was restored: ${err.message}`);
     }
 
     const next = this.lock();
-    next.skills[id] = { ...entry, collection: target, version, source: sidecar.source, commit: sidecar.source.commit || null, contentHash: hashSkillDir(dir), scan: scan.verdict, history: [...(entry.history || []), { version: backup.version, collection: backup.collection, backup: backup.dest, at: new Date().toISOString(), action: 'update' }] };
+    next.skills[id] = { ...entry, collection: target, version, source: sidecar.source, commit: sidecar.source.commit || null, scan: scan.verdict, history: [...(entry.history || []), { version: backup.version, collection: backup.collection, backup: backup.dest, at: new Date().toISOString(), action: 'update' }] };
+    stamp(next.skills[id], dir);
     this.saveLock(next);
     this.registry.rebuild();
     return { id, updated: true, from: entry.version, to: version, collection: target, scan: scan.verdict };
@@ -362,17 +434,19 @@ export class SkillManager {
     const history = entry?.history || [];
     const point = version ? [...history].reverse().find((h) => h.version === version) : history[history.length - 1];
     if (!point || !fs.existsSync(point.backup)) throw new Error(`No backup available for "${id}"${version ? ` at ${version}` : ''}`);
-    const current = this.locate(id) ? this.backup(id) : null;
-    this.removeDir(id);
-    const dest = path.join(this.collectionDir(point.collection), id);
-    fs.cpSync(point.backup, dest, { recursive: true });
+    const installed = this.locate(id);
+    const current = installed ? this.backup(id) : null;
+    // Rolling back must not undo a revocation by restoring the copy into a trusted collection.
+    const collection = entry.revoked ? 'quarantine' : point.collection;
+    const dest = path.join(this.collectionDir(collection), id);
+    this.replaceDir(installed?.dir, dest, (staging) => fs.cpSync(point.backup, staging, { recursive: true }));
     entry.history = history.filter((h) => h !== point);
     if (current) entry.history.push({ version: current.version, collection: current.collection, backup: current.dest, at: new Date().toISOString(), action: 'rollback' });
-    entry.collection = point.collection;
+    entry.collection = collection;
     entry.version = point.version;
     // The lock must describe the restored files, or the next update refuses or no-ops.
     const restored = readJson(path.join(dest, 'skill.json'), {});
-    entry.contentHash = hashSkillDir(dest);
+    stamp(entry, dest);
     if (restored.source) {
       entry.source = restored.source;
       entry.commit = restored.source.commit || null;
@@ -381,12 +455,119 @@ export class SkillManager {
     lock.skills[id] = entry;
     this.saveLock(lock);
     this.registry.rebuild();
-    return { id, restored: point.version, collection: point.collection };
+    return { id, restored: point.version, collection };
+  }
+
+  /** Lock entries whose files or collection no longer match the disk. */
+  drift() {
+    const out = [];
+    for (const [id, entry] of Object.entries(this.lock().skills)) {
+      if (entry.removed) continue;
+      const loc = this.locate(id);
+      if (!loc) {
+        out.push({ id, missing: true });
+        continue;
+      }
+      const moved = loc.collection !== entry.collection ? { from: entry.collection, to: loc.collection } : null;
+      let changed = false;
+      try {
+        changed = Boolean(entry.contentHash) && hashSkillDir(loc.dir) !== entry.contentHash;
+      } catch {
+        changed = true; // symlinks cannot be hashed; the security scan reports them
+      }
+      if (moved || changed) out.push({ id, moved, changed });
+    }
+    return out;
+  }
+
+  // Null when unknown: older entries hold only a whole-directory hash, unless a backup still matches it.
+  changedFiles(id, entry, dir) {
+    let before = entry.files;
+    const backups = path.join(this.state.backups, id);
+    if (!before && entry.contentHash && fs.existsSync(backups)) {
+      const match = fs.readdirSync(backups).map((name) => path.join(backups, name)).find((b) => hashSkillDir(b) === entry.contentHash);
+      if (match) before = fileHashes(match);
+    }
+    if (!before) return null;
+    const after = fileHashes(dir);
+    return {
+      added: Object.keys(after).filter((f) => !Object.hasOwn(before, f)).sort(),
+      removed: Object.keys(before).filter((f) => !Object.hasOwn(after, f)).sort(),
+      modified: Object.keys(after).filter((f) => Object.hasOwn(before, f) && before[f] !== after[f]).sort(),
+    };
+  }
+
+  reviewRelock(id, { acceptLicence = false } = {}) {
+    const entry = this.lock().skills[id];
+    if (!entry || entry.removed) throw new Error(`Skill "${id}" is not a managed install`);
+    const loc = this.locate(id);
+    if (!loc) throw new Error(`Skill "${id}" is missing from disk; restore its files or use rollback.`);
+    const scan = scanSkillDir(loc.dir);
+    const linked = scan.findings.some((f) => f.rule === 'symlink');
+    const meta = readJson(path.join(loc.dir, 'skill.json'), {});
+    const moved = loc.collection !== entry.collection ? { from: entry.collection, to: loc.collection } : null;
+    const changed = !linked && Boolean(entry.contentHash) && hashSkillDir(loc.dir) !== entry.contentHash;
+    const blockers = [];
+    if (scan.verdict === 'block') blockers.push(`security scan blocks: ${scan.findings.filter((f) => f.severity === 'critical').map((f) => `${f.rule} (${f.file}:${f.line})`).join('; ')}`);
+    if (moved && TRUST_RANK[moved.to] > TRUST_RANK[moved.from]) blockers.push(`moved from ${moved.from} to ${moved.to} outside the manager; move it back and run approve`);
+    if (entry.revoked && loc.collection !== 'quarantine') blockers.push('revoked skills stay in quarantine');
+    if (!['quarantine', 'official'].includes(loc.collection) && !meta.generated && !meta.licenceAcceptance && !acceptLicence && !checkLicence(meta.license).compatible) {
+      blockers.push(`licence "${meta.license}" needs explicit acceptance (--accept-licence)`);
+    }
+    return {
+      id,
+      collection: loc.collection,
+      moved,
+      changed,
+      // A first hash for an entry that never had one is still worth recording.
+      stale: Boolean(moved || changed || !entry.contentHash),
+      files: linked ? null : this.changedFiles(id, entry, loc.dir),
+      scan: scan.verdict,
+      findings: scan.findings.filter((f) => f.severity !== 'low'),
+      blockers,
+    };
+  }
+
+  /**
+   * Accepts intentional local edits (or an outside move to a less trusted
+   * collection) into the lockfile. Writes nothing without `yes`, and never
+   * changes a skill file or a skill's trust.
+   */
+  relock(id, { all = false, yes = false, acceptLicence = false, by = process.env.USERNAME || process.env.USER || 'unknown' } = {}) {
+    if (!all && !id) throw new Error('relock needs a skill id, or --all');
+    const ids = all ? this.drift().filter((d) => !d.missing).map((d) => d.id) : [id];
+    const skills = ids.map((each) => this.reviewRelock(each, { acceptLicence }));
+    const ready = skills.filter((s) => s.stale && !s.blockers.length);
+    if (yes) {
+      for (const s of skills.filter((x) => x.blockers.length)) logSecurityEvent(this.root, { type: 'relock-blocked', id: s.id, reasons: s.blockers });
+      if (!all && skills[0].blockers.length) throw new Error(`Cannot relock "${id}": ${skills[0].blockers.join('; ')}`);
+    }
+    if (!yes || !ready.length) return { applied: false, skills };
+
+    const lock = this.lock();
+    const backup = path.join(this.state.backups, '_lockfile', `${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
+    fs.mkdirSync(path.dirname(backup), { recursive: true });
+    fs.copyFileSync(this.state.lock, backup);
+    for (const s of ready) {
+      const entry = lock.skills[s.id];
+      entry.collection = s.collection;
+      entry.scan = s.scan;
+      stamp(entry, this.locate(s.id).dir);
+    }
+    this.saveLock(lock);
+    fs.mkdirSync(path.dirname(this.state.approvals), { recursive: true });
+    for (const s of ready) {
+      const event = { id: s.id, from: s.moved?.from || s.collection, to: s.collection, by, scan: s.scan };
+      fs.appendFileSync(this.state.approvals, `${JSON.stringify({ at: new Date().toISOString(), action: 'relock', ...event, findings: s.findings.length, licenceAccepted: acceptLicence || undefined })}\n`);
+      logSecurityEvent(this.root, { type: 'relock', ...event });
+    }
+    return { applied: true, relocked: ready.map((s) => s.id), lockBackup: backup, skills };
   }
 
   fork(id, newId) {
     const loc = this.locate(id);
     if (!loc) throw new Error(`Skill "${id}" not installed`);
+    if (this.lock().skills[id]?.revoked) throw new Error(`Skill "${id}" is revoked and cannot be forked.`);
     const forkId = skillId(newId, `${id}-infaix`);
     if (this.locate(forkId)) throw new Error(`Skill "${forkId}" already exists`);
     const dest = path.join(this.collectionDir('experimental'), forkId);

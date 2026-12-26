@@ -21,10 +21,28 @@ export function loadSynonyms(file = path.join(REPO_ROOT, 'registry', 'synonyms.j
   return synonymsCache.map;
 }
 
+// Query terms arrive stemmed ("kubernetes" -> "kubernete", "ts" -> "t"), so the
+// lookup is keyed the same way. A Map also keeps words like "constructor" from
+// reaching Object.prototype.
+const synonymLookups = new WeakMap();
+function synonymLookup(map) {
+  let lookup = synonymLookups.get(map);
+  if (!lookup) {
+    lookup = new Map();
+    for (const [key, alts] of Object.entries(map)) {
+      const stems = tokenize(key);
+      if (stems.length === 1 && Array.isArray(alts)) lookup.set(stems[0], [...(lookup.get(stems[0]) || []), ...alts]);
+    }
+    synonymLookups.set(map, lookup);
+  }
+  return lookup;
+}
+
 export function expandSynonyms(terms, map = loadSynonyms()) {
+  const lookup = synonymLookup(map);
   const extra = [];
   for (const term of terms) {
-    for (const alt of map[term] || []) extra.push(...tokenize(alt));
+    for (const alt of lookup.get(term) || []) extra.push(...tokenize(alt));
   }
   return [...new Set(extra.filter((t) => !terms.includes(t)))];
 }
@@ -44,19 +62,18 @@ function buildIndex(docs) {
   const postings = new Map();
   const lengths = [];
   for (let i = 0; i < docs.length; i++) {
-    const tf = new Map();
     let len = 0;
     for (const [field, weight] of Object.entries(FIELD_WEIGHTS)) {
       for (const term of tokenize(fieldText(docs[i], field))) {
-        tf.set(term, (tf.get(term) || 0) + weight);
+        let list = postings.get(term);
+        if (!list) postings.set(term, (list = []));
+        const last = list[list.length - 1];
+        if (last?.[0] === i) last[1] += weight;
+        else list.push([i, weight]);
         len += weight;
       }
     }
     lengths.push(len);
-    for (const [term, f] of tf) {
-      if (!postings.has(term)) postings.set(term, []);
-      postings.get(term).push([i, f]);
-    }
   }
   const avgLen = lengths.reduce((a, b) => a + b, 0) / (lengths.length || 1);
   return { postings, lengths, avgLen, n: docs.length };

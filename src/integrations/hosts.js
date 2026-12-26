@@ -46,7 +46,7 @@ function copySkill(root, dest) {
         let content = fs.readFileSync(a, 'utf8');
         if (entry.name === 'SKILL.md') {
           const cli = `node "${CLI(root)}"`;
-          content = content.replaceAll('{{INFAIX_CLI}}', cli);
+          content = content.replaceAll('{{INFAIX_CLI}}', () => cli);
         }
         fs.writeFileSync(b, content);
         written.push(b);
@@ -78,11 +78,14 @@ export function hostStatus({ root, dir = process.cwd() }) {
     const skill = path.join(dest, 'SKILL.md');
     const present = fs.existsSync(skill);
     let cliFilled = false;
+    let current = false;
     if (present) {
       const text = fs.readFileSync(skill, 'utf8');
       cliFilled = text.includes('cli.js') && !text.includes('{{INFAIX_CLI}}');
+      // False after the registry moved: the installed copy points somewhere else.
+      current = text.includes(CLI(root));
     }
-    return { dest, router: present, cliFilled };
+    return { dest, router: present, cliFilled, current };
   };
   return {
     root,
@@ -97,5 +100,5 @@ export function renderRouterSkill(root) {
   const file = path.join(root, 'skills', 'official', 'infaix-router', 'SKILL.md');
   const raw = fs.readFileSync(file, 'utf8');
   const { body } = parseFrontmatter(raw);
-  return body.replaceAll('{{INFAIX_CLI}}', `node "${CLI(root)}"`).trim();
+  return body.replaceAll('{{INFAIX_CLI}}', () => `node "${CLI(root)}"`).trim();
 }

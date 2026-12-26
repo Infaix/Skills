@@ -25,28 +25,34 @@ export function createRoleWorktrees({ repoDir, workflowId, roles, allowDirty = f
   const writers = Object.entries(roles || {}).filter(([, role]) => !role.readOnly && (role.owns || []).length);
   const stamp = Date.now().toString(36);
   const created = [];
-  for (const [name] of writers) {
-    const dest = path.join(repoDir, '.infaix', 'worktrees', `${workflowId}-${name}`);
-    const branch = `infaix/${workflowId}-${name}-${stamp}`;
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    git(repoDir, ['worktree', 'add', '-b', branch, dest]);
-    created.push({ role: name, path: dest, branch });
+  try {
+    for (const [name] of writers) {
+      const dest = path.join(repoDir, '.infaix', 'worktrees', `${workflowId}-${name}`);
+      const branch = `infaix/${workflowId}-${name}-${stamp}`;
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      git(repoDir, ['worktree', 'add', '-b', branch, dest]);
+      created.push({ role: name, path: dest, branch });
+    }
+  } catch (err) {
+    // Callers only record a full result, so undo the partial one.
+    removeRoleWorktrees({ repoDir, worktrees: created });
+    throw err;
   }
   return created;
 }
 
 export function removeRoleWorktrees({ repoDir, worktrees }) {
+  const kept = [];
   for (const tree of worktrees || []) {
-    if (tree.path && fs.existsSync(tree.path)) git(repoDir, ['worktree', 'remove', '--force', tree.path]);
-    if (tree.branch) {
-      try {
-        git(repoDir, ['branch', '-D', tree.branch]);
-      } catch {
-        // Branch may already be gone after worktree removal.
-      }
+    try {
+      // No --force and no -D: uncommitted files and unmerged commits are agent work.
+      if (tree.path && fs.existsSync(tree.path)) git(repoDir, ['worktree', 'remove', tree.path]);
+      if (tree.branch && git(repoDir, ['branch', '--list', tree.branch])) git(repoDir, ['branch', '-d', tree.branch]);
+    } catch (err) {
+      kept.push({ ...tree, reason: String(err.message).split('\n')[0] });
     }
   }
   const root = path.join(repoDir, '.infaix', 'worktrees');
   if (fs.existsSync(root) && fs.readdirSync(root).length === 0) fs.rmSync(root, { recursive: true, force: true });
-  return { removed: (worktrees || []).length };
+  return { removed: (worktrees || []).length - kept.length, kept };
 }

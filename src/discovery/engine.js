@@ -127,7 +127,9 @@ export class DiscoveryEngine {
             continue;
           }
           const docs = await this.wellKnown.search();
-          hits = bm25Search(docs, fullQuery, { limit }).concat(docs.map((d) => ({ doc: d, score: 0, coverage: 0, matched: [] })));
+          // The index lists everything the origin publishes, so keep matches only:
+          // unrelated entries would count as candidates and stop later tiers.
+          hits = bm25Search(docs, fullQuery, { limit });
         } else if (tier === 'skills.sh') {
           if (this.sources.external?.skillsSh?.enabled === false) continue;
           const docs = await this.skillsSh.search(query, { limit });
@@ -155,6 +157,13 @@ export class DiscoveryEngine {
 
     // AI-assisted ranking is the last resort, used only when deterministic
     // matching produced nothing convincing.
+    // BM25 scores are not comparable across tiers (each corpus has its own
+    // idf), so order by whether the match is good enough, then tier priority,
+    // then score. Exact coverage is not used: it lets a long description that
+    // happens to contain every query word outrank a much stronger match.
+    const rank = (r) => (tiers.includes(r.tier) ? tiers.indexOf(r.tier) : tiers.length);
+    const lexical = (a, b) => (b.coverage >= goodCoverage) - (a.coverage >= goodCoverage) || rank(a) - rank(b) || b.score - a.score;
+
     let semanticUsed = false;
     let fusion = null;
     const best = Math.max(0, ...results.map((r) => r.coverage));
@@ -163,7 +172,7 @@ export class DiscoveryEngine {
       const ranked = await this.semantic(query, pool.map(toLevel0));
       semanticUsed = true;
       fusion = reciprocalRankFusion([
-        results.map((r) => ({ id: r.id, source: 'lexical' })),
+        [...results].sort(lexical).map((r) => ({ id: r.id, source: 'lexical' })),
         ranked.map((r) => ({ id: r.id, source: 'semantic' })),
       ], { limit });
       for (const { id, score } of ranked.slice(0, limit)) {
@@ -172,12 +181,9 @@ export class DiscoveryEngine {
       }
     }
 
-    // BM25 scores are not comparable across tiers (each corpus has its own
-    // idf), so equal coverage falls back to tier priority before raw score.
-    const rank = (r) => (tiers.includes(r.tier) ? tiers.indexOf(r.tier) : tiers.length);
     const fused = fusion ? new Map(fusion.map((f, i) => [f.id, fusion.length - i])) : null;
     const top = results
-      .sort((a, b) => (fused ? (fused.get(b.id) || 0) - (fused.get(a.id) || 0) : 0) || b.coverage - a.coverage || rank(a) - rank(b) || b.score - a.score)
+      .sort((a, b) => (fused ? (fused.get(b.id) || 0) - (fused.get(a.id) || 0) : 0) || lexical(a, b))
       .slice(0, limit);
     const payload = {
       query,

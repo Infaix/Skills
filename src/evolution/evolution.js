@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { jaccard, tokenize } from '../core/text.js';
@@ -15,6 +16,8 @@ export const EVOLUTION_DEFAULTS = {
 };
 
 const round = (n) => Number(n.toFixed(3));
+const ROUTABLE = ['official', 'third-party', 'community'];
+const hash = (text) => createHash('sha256').update(text).digest('hex');
 
 /**
  * Leader clustering of execution records by task-token Jaccard similarity.
@@ -42,8 +45,9 @@ export function clusterExecutions(entries, { similarity = EVOLUTION_DEFAULTS.sim
 }
 
 function summarise(cluster, minSupport) {
+  // Callers pass known outcomes only.
   const runs = cluster.members.length;
-  const successes = cluster.members.filter((m) => m.succeeded).length;
+  const successes = cluster.members.filter((m) => m.succeeded === true).length;
   const skillCounts = {};
   for (const m of cluster.members) for (const s of m.skills || []) skillCounts[s] = (skillCounts[s] || 0) + 1;
   const common = Object.entries(skillCounts)
@@ -91,7 +95,8 @@ export class SkillEvolution {
 
   /** Steps 1-5: observe, cluster, compare with existing skills, find gaps. */
   observe() {
-    const clusters = clusterExecutions(this.feedback.entries(), this.config)
+    const known = this.feedback.entries().filter((e) => typeof e.succeeded === 'boolean');
+    const clusters = clusterExecutions(known, this.config)
       .map((c) => ({ id: c.id, ...summarise(c, this.config.minSupport) }))
       .filter((c) => c.runs >= this.config.minSupport);
 
@@ -102,7 +107,7 @@ export class SkillEvolution {
         // Compare against existing skills before calling anything a gap: if
         // an installed skill covers the tasks, the fix is routing, not a new skill.
         const caps = [...new Set(c.representatives.flatMap((t) => extractCapabilities(t).map((x) => x.id)))];
-        const covering = caps.length ? this.registry.all().filter((s) => s.collection !== 'quarantine' && caps.every((id) => (s.capabilities || []).includes(id))) : [];
+        const covering = caps.length ? this.registry.all().filter((s) => ROUTABLE.includes(s.collection) && caps.every((id) => (s.capabilities || []).includes(id))) : [];
         if (covering.length) {
           findings.push({ ...base, type: 'routing-miss', capabilities: caps, skills: covering.map((s) => s.id), reason: 'Installed skills cover these recurring tasks but were not used; review routing rather than generating a skill.' });
         } else {
@@ -152,6 +157,7 @@ export class SkillEvolution {
           createdAt: new Date().toISOString(),
         };
         created.push(candidate);
+        this.save([...existing, ...created]);
       } else if (f.type === 'outdated') {
         if (existing.some((c) => c.kind === 'improvement' && c.baseSkill === f.skill && !['rejected', 'published'].includes(c.status))) continue;
         if (!this.registry.get(f.skill)) continue;
@@ -179,6 +185,7 @@ export class SkillEvolution {
           status: 'draft',
           createdAt: new Date().toISOString(),
         });
+        this.save([...existing, ...created]);
       }
     }
     this.save([...existing, ...created]);
@@ -216,7 +223,7 @@ export class SkillEvolution {
       const newTokens = estimateTokens(content);
       checks.push({ name: 'token-growth', pass: !baseTokens || newTokens <= baseTokens * this.config.maxTokenGrowth, detail: `${newTokens} vs base ${baseTokens}` });
     }
-    c.validation = { at: new Date().toISOString(), pass: checks.every((k) => k.pass), checks };
+    c.validation = { at: new Date().toISOString(), pass: checks.every((k) => k.pass), checks, contentHash: hash(content) };
     if (c.validation.pass && c.status === 'draft') c.status = 'validated';
     this.save(all);
     return c.validation;
@@ -244,8 +251,15 @@ export class SkillEvolution {
     if (!c) throw new Error(`Unknown candidate "${candidateId}"`);
     if (!by) throw new Error('Approval requires --by <name>');
     if (!c.validation?.pass) throw new Error(`Candidate "${candidateId}" has not passed static validation`);
+    if (['rejected', 'published'].includes(c.status)) throw new Error(`Candidate "${candidateId}" is already ${c.status}`);
+    this.registry.rebuild();
+    const dir = this.candidateDir(c);
+    if (c.validation.contentHash && dir && hash(fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8')) !== c.validation.contentHash) {
+      throw new Error(`Candidate "${candidateId}" changed since validation; validate it again`);
+    }
     const bench = benchmark || c.benchmark;
     if (!bench || bench.verdict === 'inconclusive') throw new Error(`Candidate "${candidateId}" needs a conclusive execution benchmark before approval`);
+    if (!['better', 'neutral', 'no-benefit-costly', 'worse'].includes(bench.verdict)) throw new Error(`Candidate "${candidateId}" needs a conclusive execution benchmark before approval`);
     if (bench.verdict === 'worse') throw new Error(`Candidate "${candidateId}" benchmarked worse than the baseline; not approved`);
     const published = this.manager.approve(c.skillId, { by });
     c.status = 'published';

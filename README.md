@@ -39,6 +39,8 @@ npm run bench                              # token benchmark
 
 ```powershell
 node src/cli.js doctor
+node src/cli.js relock <id>    # show local edits to an installed skill; --yes accepts them
+node src/cli.js gaps           # tasks no skill matched
 ```
 
 Read-only: reports a stale index, metadata errors, installed files that no longer match the lockfile, skills the security scan blocks, and host installs with no CLI path. It exits 1 on errors.

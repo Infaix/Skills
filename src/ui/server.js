@@ -123,7 +123,13 @@ export function createUiServer(eco, { host = '127.0.0.1', port = 4173 } = {}) {
   return {
     server,
     listen() {
-      return new Promise((resolve) => server.listen(port, host, () => resolve(server.address())));
+      return new Promise((resolve, reject) => {
+        server.once('error', reject);
+        server.listen(port, host, () => {
+          server.off('error', reject);
+          resolve(server.address());
+        });
+      });
     },
     close() {
       return new Promise((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())));

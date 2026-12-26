@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createEcosystem } from '../../index.js';
 import { parseFrontmatter } from '../../core/frontmatter.js';
+import { recordRouteGap } from '../../discovery/gap.js';
 import { evaluateSkill, renderReport } from '../../evaluator/evaluator.js';
 import { scanFiles, scanSkillDir } from '../../security/scanner.js';
 import { extractCapabilities } from '../../router/capabilities.js';
@@ -38,7 +39,7 @@ function nativeSkills(eco, exposure) {
     const file = path.join(eco.root, s.path, 'SKILL.md');
     const { body } = parseFrontmatter(fs.readFileSync(file, 'utf8'));
     // The router skill tells the agent how to reach the CLI on hosts without plugin tools.
-    const content = (s.id === ROUTER_SKILL ? body.replaceAll('{{INFAIX_CLI}}', `node "${CLI}"`) : body).trim();
+    const content = (s.id === ROUTER_SKILL ? body.replaceAll('{{INFAIX_CLI}}', () => `node "${CLI}"`) : body).trim();
     return { id: s.id, name: s.name, description: s.description, path: file, content };
   });
 }
@@ -79,6 +80,7 @@ async function buildTools(root) {
       async execute(args, ctx) {
         const eco = ecoFor(ctx.sessionID, ctx.directory);
         const r = await eco.router.route(args.task, { projectDir: ctx.directory, load: args.load, userSelected: args.select, disabled: args.disable, external: 'auto' });
+        recordRouteGap(eco.root, args.task, r);
         return { title: `route: ${r.decision}`, output: JSON.stringify({ ...r, loaded: undefined }, null, 1) + (r.loaded ? `\n\n${r.loaded.map((l) => `===== ${l.id} =====\n${l.error ? `(not loaded: ${l.error})` : (l.content ?? '(already loaded)')}`).join('\n\n')}` : ''), metadata: { tokens: r.tokens } };
       },
     }),
@@ -135,7 +137,7 @@ async function buildTools(root) {
       },
       async execute(args, ctx) {
         const data = JSON.parse(args.payload);
-        if (!Array.isArray(data.runs)) return 'payload.runs must be an array of recorded runs';
+        if (!Array.isArray(data?.runs)) return 'payload.runs must be an array of recorded runs';
         const result = ecoFor(ctx.sessionID, ctx.directory).benchmark.analyseRuns(data.runs, {
           skill: data.skill || null,
           suite: data.suite || 'imported',
@@ -148,7 +150,7 @@ async function buildTools(root) {
       args: {
         task: z.string(),
         skills: z.array(z.string()),
-        succeeded: z.boolean(),
+        succeeded: z.boolean().optional().describe('Omit unless the result was verified'),
         useful: z.boolean().optional(),
         testsPassed: z.boolean().optional(),
         unnecessary: z.array(z.string()).optional(),
@@ -157,7 +159,7 @@ async function buildTools(root) {
       async execute(args, ctx) {
         const eco = ecoFor(ctx.sessionID, ctx.directory);
         eco.feedback.record({ ...args, unnecessaryContext: args.unnecessary, tokens: eco.ledger.summary() });
-        return 'recorded';
+        return args.succeeded === undefined ? 'recorded with unknown outcome (does not affect ranking)' : 'recorded';
       },
     }),
   };

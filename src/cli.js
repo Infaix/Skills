@@ -8,6 +8,7 @@ import { evaluateSkill, renderReport } from './evaluator/evaluator.js';
 import { scanFiles, scanSkillDir } from './security/scanner.js';
 import { readSecurityEvents } from './security/events.js';
 import { classifyTree } from './discovery/sources/github.js';
+import { recordRouteGap, summarizeGaps } from './discovery/gap.js';
 import { refreshCatalog } from './discovery/catalog.js';
 import { parseSpec } from './manager/manager.js';
 import { listWorkflows, loadWorkflow, planWorkflow } from './workflows/engine.js';
@@ -53,6 +54,8 @@ Management
   approve <id>            Promote after review (--to collection, --accept-licence)
   uninstall | update | pin | unpin | rollback [--version v] | fork <id> [newId] | export <id> <dir>
                           pin --scope project [--version v] stores a project-level version pin
+  relock <id> | --all     Show local edits to installed skills; --yes accepts them into the lockfile
+                          (--accept-licence, --by name)
 
 Generation
   generate <need>         Generate a skill if nothing suitable exists (--name, --category, --one-off, --force)
@@ -93,6 +96,7 @@ Library
   gaps [question]         Same coverage lookup used before generating a skill
 
 Maintenance
+  gaps                    Tasks no skill matched, most frequent first (--all includes one-offs)
   doctor                  Check the index, lockfile, installed skills and host installs
   index                   Rebuild registry/index.json
   catalog refresh [repo]  Harvest external skill metadata
@@ -106,7 +110,25 @@ Maintenance
 Global: --root <dir> (registry root), --project <dir>, --offline, --json`;
 
 const list = (v) => (v && v !== true ? String(v).split(',').map((s) => s.trim()).filter(Boolean) : []);
-const bool = (v) => (v === undefined ? undefined : v === true || v === 'true' || v === 'yes');
+const bool = (v) => (v === undefined ? undefined : v === true || /^(true|yes|1)$/i.test(v));
+
+// Commands whose first argument is required.
+const NEEDS_ARG = { show: 'id', load: 'id', evaluate: 'id|spec', inspect: 'spec', classify: 'owner/repo', scan: 'id|dir', install: 'spec', approve: 'id', uninstall: 'id', update: 'id', pin: 'id', unpin: 'id', rollback: 'id', fork: 'id', export: 'id', revoke: 'id', reject: 'id', enable: 'id', disable: 'id' };
+
+function renderRelock(r) {
+  if (!r.skills.length) return 'Nothing to relock: installed skills match the lockfile.';
+  const lines = [];
+  for (const s of r.skills) {
+    lines.push(`${s.id} [${s.collection}] scan=${s.scan}${s.moved ? ` moved ${s.moved.from} -> ${s.moved.to}` : ''}${s.stale ? '' : ' (matches the lockfile)'}`);
+    if (s.files) for (const [kind, names] of Object.entries(s.files)) for (const name of names) lines.push(`  ${kind}: ${name}`);
+    else if (s.changed) lines.push(`  changed files unknown (no per-file record); try: git log -p -- skills/${s.collection}/${s.id}`);
+    for (const f of s.findings) lines.push(`  finding ${f.severity} ${f.rule} ${f.file}:${f.line}`);
+    for (const b of s.blockers) lines.push(`  BLOCKED: ${b}`);
+  }
+  if (r.applied) lines.push(`Relocked ${r.relocked.length}. Lockfile backup: ${r.lockBackup}`);
+  else lines.push('Nothing written. Review the changes, then re-run with --yes to accept them.');
+  return lines.join('\n');
+}
 
 function out(data, json, text) {
   if (json) console.log(JSON.stringify(data, null, 2));
@@ -163,6 +185,7 @@ async function main() {
   const [cmd, ...rest] = args._;
   const json = Boolean(args.json);
   if (!cmd || args.help || cmd === 'help') return console.log(HELP);
+  if (Object.hasOwn(NEEDS_ARG, cmd) && !rest[0]) throw new Error(`${cmd} needs <${NEEDS_ARG[cmd]}>`);
 
   const projectDir = path.resolve(typeof args.project === 'string' ? args.project : process.cwd());
   const eco = createEcosystem({ root: args.root, projectDir, offline: Boolean(args.offline) });
@@ -183,6 +206,7 @@ async function main() {
         profile: args.profile,
         inspect: Boolean(args.inspect),
       });
+      recordRouteGap(eco.root, task, r);
       return out(r, json, renderRoute);
     }
     case 'resolve': {
@@ -261,6 +285,8 @@ async function main() {
     case 'pin':
     case 'unpin':
       return out(manager.pin(rest[0], cmd === 'pin', { projectDir: args.scope === 'project' ? projectDir : undefined, version: args.version }), true);
+    case 'relock':
+      return out(manager.relock(rest[0], { all: Boolean(args.all), yes: Boolean(args.yes), acceptLicence: Boolean(args['accept-licence']), by: typeof args.by === 'string' ? args.by : undefined }), json, renderRelock);
     case 'rollback':
       return out(manager.rollback(rest[0], { version: args.version }), true);
     case 'fork':
@@ -293,7 +319,7 @@ async function main() {
         feedback.record({
           task: args.task,
           skills: list(args.skills),
-          succeeded: bool(args.success) ?? false,
+          succeeded: bool(args.success) ?? null,
           useful: bool(args.useful) ?? null,
           followed: bool(args.followed) ?? null,
           testsPassed: bool(args['tests-passed']) ?? null,
@@ -333,6 +359,7 @@ async function main() {
         return out(await runRoutingBenchmark({ root: eco.root }), true);
       }
       if (rest[0] === 'import') {
+        if (!rest[1]) throw new Error('bench import needs a runs file');
         const data = JSON.parse(fs.readFileSync(path.resolve(rest[1]), 'utf8'));
         return out(eco.benchmark.analyseRuns(data.runs, { skill: data.skill || null, suite: data.suite || 'imported' }), true);
       }
@@ -363,17 +390,24 @@ async function main() {
         const plan = await planWorkflow(rest.slice(2).join(' '), wf, router, { projectDir });
         if (plan.refused) return out(plan, true);
         const created = createRoleWorktrees({ repoDir: projectDir, workflowId: wf.id, roles: plan.roles, allowDirty: Boolean(args['allow-dirty']) });
-        writeJson(path.join(projectDir, '.infaix', 'worktrees.json'), { workflow: wf.id, createdAt: new Date().toISOString(), worktrees: created });
+        const file = path.join(projectDir, '.infaix', 'worktrees.json');
+        // Earlier runs stay recorded, or worktrees-clean could no longer remove them.
+        const earlier = readJson(file, { worktrees: [] }).worktrees || [];
+        writeJson(file, { workflow: wf.id, createdAt: new Date().toISOString(), worktrees: [...earlier, ...created] });
         return out({ plan, worktrees: created }, true);
       }
       if (rest[0] === 'worktrees-clean') {
         const recorded = readJson(path.join(projectDir, '.infaix', 'worktrees.json'), { worktrees: [] });
         const result = removeRoleWorktrees({ repoDir: projectDir, worktrees: recorded.worktrees });
-        writeJson(path.join(projectDir, '.infaix', 'worktrees.json'), { worktrees: [] });
+        // Worktrees holding uncommitted or unmerged work are kept, so keep their record too.
+        writeJson(path.join(projectDir, '.infaix', 'worktrees.json'), { worktrees: result.kept });
         return out(result, true);
       }
       throw new Error(`Unknown workflow subcommand "${rest[0]}"`);
     }
+    case 'gaps':
+      return out(summarizeGaps(eco.root, { minCount: args.all ? 1 : 2, limit: Number(args.limit) || 10 }), json, (gaps) =>
+        gaps.map((g) => `${g.count}x ${g.task} (last ${g.lastSeen.slice(0, 10)})`).join('\n') || 'No repeated gaps recorded.');
     case 'doctor': {
       const report = runDoctor(eco, { projectDir });
       if (report.status === 'error') process.exitCode = 1;
@@ -398,6 +432,7 @@ async function main() {
       return out(compareSkills(eco.root, rest), true);
     case 'profile': {
       if (rest[0] === 'list' || !rest[0]) return out(loadProfiles(eco.root).map((p) => ({ id: p.id, description: p.description, source: p.source })), true);
+      if (rest[0] === 'use' && !rest[1]) throw new Error('profile use needs <id>');
       if (rest[0] === 'use') return out(setActiveProfile(eco.root, projectDir, rest[1], { project: Boolean(args.project) }), true);
       if (rest[0] === 'save') return out(saveCustomProfile(eco.root, JSON.parse(rest.slice(1).join(' ') || '{}')), true);
       throw new Error('Usage: profile list | profile use <id> | profile save <json>');

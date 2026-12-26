@@ -9,7 +9,9 @@ export function chooseWithinBudget({ forced, shortlist, evaluations, get, requir
   const covered = new Set();
   const dropped = [];
   let budget = budgetTokens;
-  const over = (id, tokens) => dropped.push({ id, reason: `needs ~${tokens} tokens, ${Math.max(0, budget)} remain` });
+  const over = (id, tokens) => {
+    if (!dropped.some((d) => d.id === id)) dropped.push({ id, reason: `needs ~${tokens} tokens, ${Math.max(0, budget)} remain` });
+  };
   for (const meta of forced) {
     if (!userSelected.includes(meta.id) && meta.contextTokens.full > budget) {
       over(meta.id, meta.contextTokens.full);
@@ -81,6 +83,7 @@ export function resolveDependencies({ chosen, get, allowed, disabled }) {
   const order = [];
   const missing = [];
   const conflicts = [];
+  const sorted = [];
   const visit = (meta, stack = []) => {
     for (const dep of meta.dependencies || []) {
       if (stack.includes(dep)) {
@@ -92,13 +95,14 @@ export function resolveDependencies({ chosen, get, allowed, disabled }) {
         missing.push({ skill: meta.id, dependency: dep, reason: !d ? 'not installed' : disabled.has(dep) ? 'disabled' : `trust ${d.trust}` });
         continue;
       }
-      if (chosen.includes(d) || order.includes(d)) continue;
+      if (sorted.includes(d)) continue;
       visit(d, [...stack, meta.id]);
-      order.push(d);
+      if (!chosen.includes(d) && !order.includes(d)) order.push(d);
     }
+    if (!sorted.includes(meta)) sorted.push(meta);
   };
   chosen.forEach((m) => visit(m));
-  return { order, missing, conflicts };
+  return { order, sorted, missing, conflicts };
 }
 
 /** Groups the selected skills into ordered phases. */

@@ -26,10 +26,11 @@ export function readSkillMeta(dir, { collection, root } = {}) {
   const head = readHead(skillFile);
   const { data: fm, body } = parseFrontmatter(head);
   const sidecar = { ...readInfaixMetadata(fm), ...readJson(path.join(dir, 'skill.json'), {}) };
-  const id = sidecar.id || fm.name || path.basename(dir);
+  const id = String(sidecar.id || fm.name || path.basename(dir));
 
   const references = {};
   for (const [name, ref] of Object.entries(sidecar.references || {})) {
+    if (typeof ref?.file !== 'string') continue;
     const file = resolveInside(dir, ref.file);
     references[name] = {
       file: ref.file,

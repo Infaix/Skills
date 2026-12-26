@@ -35,6 +35,13 @@ export function skillFolder(file) {
   return parts[parts.length - 2];
 }
 
+// Mirrors share their path below the last "skills/" folder. Keying on the parent
+// folder alone merged distinct skills such as react/testing and vue/testing.
+function mirrorKey(file) {
+  const below = file.match(/^(?:.*\/)?skills\/(.+)\/SKILL\.md$/);
+  return below ? below[1] : skillFolder(file);
+}
+
 // files: repository-relative SKILL.md paths. Returns canonical paths and the
 // rejected mirrors, each with the path that was kept.
 export function selectCanonical(files) {
@@ -52,7 +59,7 @@ export function selectCanonical(files) {
       rejected.push({ path: file, reason: 'agent-folder copy beside the canonical skills/ tree' });
       continue;
     }
-    const name = skillFolder(file);
+    const name = mirrorKey(file);
     const prev = byName.get(name);
     if (!prev) {
       byName.set(name, file);

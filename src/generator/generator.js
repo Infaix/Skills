@@ -64,7 +64,8 @@ export class SkillGenerator {
     const id = named || slugFrom(need);
     if (this.registry.get(id)) return { status: 'error', reason: `A skill named "${id}" already exists` };
 
-    const description = (opts.description || `Use when ${need.replace(/\.$/, '')}. Provides a repeatable procedure with validation steps.`).slice(0, 1024);
+    // One line: a newline would break the frontmatter value and the markdown list below.
+    const description = String(opts.description || `Use when ${need.replace(/\.$/, '')}. Provides a repeatable procedure with validation steps.`).replace(/\s+/g, ' ').trim().slice(0, 1024);
     const category = CATEGORIES.includes(opts.category) ? opts.category : inferCategory({ capabilities: caps, name: id, description });
 
     // Duplication check against everything we know about, not just installed.
@@ -85,7 +86,7 @@ export class SkillGenerator {
       procedure = text.split('\n').map((l) => l.replace(/^\s*\d+[.)]\s*/, '').trim()).filter(Boolean);
     }
     const draft = !procedure?.length;
-    procedure ||= ['TODO: describe the first concrete action.', 'TODO: describe the core steps.', 'TODO: describe how to verify the result.'];
+    if (draft) procedure = ['TODO: describe the first concrete action.', 'TODO: describe the core steps.', 'TODO: describe how to verify the result.'];
 
     const skillMd = [
       stringifyFrontmatter({ name: id, description, license: opts.license || undefined }),
@@ -139,6 +140,11 @@ export class SkillGenerator {
     };
 
     const dir = path.join(this.registry.root, 'skills', 'experimental', id);
+    // The index keys skills by their declared id, so a folder can be taken while the id looks free.
+    if (fs.existsSync(dir)) return { status: 'error', reason: `The folder skills/experimental/${id} already exists` };
+    // Reject bad script names before anything is written, so no half-made skill is left behind.
+    const badScript = Object.keys(opts.scripts || {}).find((name) => ['', '.', '..'].includes(path.basename(name)));
+    if (badScript !== undefined) return { status: 'error', reason: `Invalid script name "${badScript}"` };
     fs.mkdirSync(path.join(dir, 'references'), { recursive: true });
     fs.mkdirSync(path.join(dir, 'tests'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'SKILL.md'), skillMd);

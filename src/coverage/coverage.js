@@ -13,11 +13,14 @@ const SYNONYMS = {
   api: ['api', 'rest', 'authentication'],
 };
 
+// Whole words only (an optional plural): "rig" must not match "trigger".
+const mentions = (text, word) => new RegExp(`(^|[^a-z0-9])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?(?![a-z0-9])`).test(text);
+
 export function expandQuery(query) {
   const q = String(query || '').toLowerCase();
   const extra = [];
   for (const [key, words] of Object.entries(SYNONYMS)) {
-    if (words.some((w) => q.includes(w)) || q.includes(key)) extra.push(...words);
+    if (words.some((w) => mentions(q, w)) || mentions(q, key)) extra.push(...words);
   }
   return [...new Set([q, ...extra])].join(' ');
 }
@@ -46,8 +49,9 @@ function matches(doc, terms) {
     if (set.has(term)) hits += 2;
     else if (term.length >= 5 && [...set].some((token) => token.length >= 5 && (token.startsWith(term) || term.startsWith(token)))) hits += 1;
   }
-  const id = `${doc.id} ${doc.name || ''}`.toLowerCase();
-  if (terms.some((term) => term.length >= 4 && id.includes(term))) hits += 3;
+  // Compare with the start of each id word: "test" must not match "latest".
+  const id = tokenize(`${doc.id} ${doc.name || ''}`);
+  if (terms.some((term) => term.length >= 4 && id.some((word) => word.startsWith(term)))) hits += 3;
   return hits;
 }
 

@@ -17,7 +17,7 @@ export function scoreRoutingCase(task, result) {
   const hitAt = (k) => {
     if (task.none) return outcome === 'NO_ROUTE' || result.decision === 'none' ? 1 : 0;
     const pool = ranked.length ? ranked.slice(0, k) : selected.slice(0, k);
-    return [...relevant].some((id) => pool.includes(id) || selected.includes(id)) ? 1 : 0;
+    return [...relevant].some((id) => pool.includes(id)) ? 1 : 0;
   };
   const precisionAt = (k) => {
     if (task.none) return selected.length === 0 ? 1 : 0;
